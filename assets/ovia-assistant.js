@@ -1,7 +1,9 @@
 /* OVIA Inc Studio Lab, site assistant.
-   Static and self contained: no backend, no external service, no network calls.
-   Nothing typed in the panel is sent anywhere; answers are produced on the device.
-   Scope: OVIA only. Anything else is answered with the house line. */
+   Two layers, both on the visitor's device. The knowledge matcher answers
+   instantly. On first open, an open source model (Qwen2.5, open weights) is
+   fetched from a public model hub and then runs entirely on the device, for
+   answers in the visitor's own words. Nothing typed in the panel is ever
+   sent anywhere. Scope: OVIA only. Anything else gets the house line. */
 (function () {
   "use strict";
 
@@ -399,6 +401,7 @@
     ".oa-row{display:flex;gap:.5rem;padding:.7rem 1rem;border-top:1px solid #e5e5e5}",
     ".oa-row input{flex:1;border:1px solid #000;border-radius:999px;padding:.5rem .9rem;font:inherit;color:#000;background:#fff}",
     ".oa-row button{background:#000;color:#fff;border:1px solid #000;border-radius:999px;padding:.5rem 1rem;cursor:pointer;font:600 .9rem system-ui,sans-serif}",
+    ".oa-status{padding:0 1rem .4rem;color:#555;font-size:.78rem;display:none}",
     ".oa-priv{padding:0 1rem .8rem;color:#555;font-size:.78rem}"
   ].join("");
 
@@ -423,7 +426,7 @@
     '<button class="oa-x" type="button" aria-label="Close">×</button></div>' +
     '<div class="oa-msgs"></div><div class="oa-chips"></div>' +
     '<form class="oa-row"><input type="text" autocomplete="off"><button type="submit"></button></form>' +
-    '<p class="oa-priv"></p>';
+    '<div class="oa-status"></div><p class="oa-priv"></p>';
   document.body.appendChild(btn);
   document.body.appendChild(panel);
 
@@ -446,7 +449,7 @@
       c.type = "button";
       c.className = "oa-chip";
       c.textContent = label;
-      c.addEventListener("click", function () { ask(CHIP_ASK[L][i]); });
+      c.addEventListener("click", function () { ask(CHIP_ASK[L][i], true); });
       chipsBox.appendChild(c);
     });
   }
@@ -457,11 +460,79 @@
     msgs.appendChild(d);
     return d;
   }
-  function ask(text) {
+
+  /* ---- Open source model layer (Qwen2.5, in the browser) ---- */
+  var MODEL_ID = "Qwen2.5-1.5B-Instruct-q4f16_1-MLC";
+  var MODEL_UI = {
+    en: { loading: "Loading the on-device model", ready: "On-device model ready: answers are generated on your device." },
+    fr: { loading: "Chargement du modèle sur l'appareil", ready: "Modèle prêt sur l'appareil : les réponses sont générées sur votre appareil." },
+    es: { loading: "Cargando el modelo en el dispositivo", ready: "Modelo listo en el dispositivo: las respuestas se generan en su dispositivo." }
+  };
+  var KNOWLEDGE = [
+    "OVIA is a studio and a lab that designs, builds and runs technology for anyone, in any domain: technology that answers, learns, creates, immerses, protects and lasts, all of it managed end to end.",
+    "Agents and autonomous workflows: the front desk, follow-up and bookings handled every day to the client's rules; calls and messages answered, appointments booked, quotes and invoices followed up; configured on the client's own tools, evaluated before launch, scored in live operation; a person can step in at any point.",
+    "Machine learning, in production: warnings drawn from the client's own ledgers, stock, workload, mismatched bills and subscriptions paying for unused seats; models validated on held-out records, monitored for drift, corrected when the data moves; the deliverable is an early warning system on the client's own records, checked daily.",
+    "Products people actually use: storefronts, booking flows, catalogues and internal screens, engineered to a written specification, verified against it at delivery and measured in use after; the product and its source are delivered and managed after launch.",
+    "Immersive and connected: simulation used as evidence; a space, a stage or a training run walked through and judged before anything is built, in any modern browser on ordinary hardware.",
+    "Cloud, security and IT: infrastructure under continuous verification; backups restore tested rather than merely scheduled; access audited; protection against intrusion and fraud maintained continuously; one call reaches the engineers behind it.",
+    "Sustainable design: design reduced to a documented system, measured rules, source files, and standards anyone can apply and check.",
+    "Carte Blanche: the whole operation as one engagement; the front desk, the alerts, the presence and the underpinnings, conceived, gathered and run end to end.",
+    "Method: every engagement opens with an audit, proceeds on a written plan at a fixed price, and runs as a managed system; nothing is handed over and hoped for; timing is set in the written plan, before anything starts.",
+    "Pricing: OVIA is premium by design. The only public figure is the audit at $495, credited in full against a first engagement. There is no public price list and no hourly rate; the audit produces the fixed price in writing.",
+    "Safeguards: client data stays the client's, used only for their business, never shared, never used to help anyone else; ownership is agreed in plain writing before anything starts; a person can check, correct or step in at any time; the Privacy and AI Transparency page documents the handling in full.",
+    "Contact: the contact section reaches the studio and the lab directly; every serious inquiry is answered within one business day; every engagement is contracted in writing, with a fixed price and a named person responsible.",
+    "The Magazine is quarterly, one issue at a time, every piece with its references in the open. The menus are seasonal editions. Merchandise is made to order by request."
+  ].join("\n");
+  var engine = null, engineState = "idle", history = [];
+  function statusEl() { return panel.querySelector(".oa-status"); }
+  function setStatus(text) {
+    var el = statusEl(); if (!el) return;
+    el.textContent = text || "";
+    el.style.display = text ? "block" : "none";
+  }
+  function sysPrompt(lang) {
+    var wall = (KB[lang] && KB[lang].ui.fallback) || KB.en.ui.fallback;
+    return "You are the assistant of OVIA Inc Studio Lab, answering on the OVIA website. Answer ONLY questions about OVIA, using the knowledge below. If the question is not about OVIA, reply with exactly this line and nothing else: " + wall +
+      "\nRules: reply in the language of the question; be direct, concrete and warm; keep the answer under 120 words; never state any price except the $495 audit; never invent clients, figures, dates or services; when the knowledge does not cover a point, say the contact section reaches the studio and the lab directly." +
+      "\nKnowledge:\n" + KNOWLEDGE;
+  }
+  function priceOK(t) {
+    var m = t.match(/\$\s?[\d][\d,.]*/g);
+    if (!m) return true;
+    return m.every(function (x) { return /\$\s?495(\.00)?\b/.test(x); });
+  }
+  function startModel() {
+    if (engineState !== "idle") return;
+    if (!("gpu" in navigator) || typeof importScripts === "function") { engineState = "failed"; return; }
+    engineState = "loading";
+    var ui = MODEL_UI[pageLang()] || MODEL_UI.en;
+    setStatus(ui.loading + "…");
+    import("https://esm.run/@mlc-ai/web-llm").then(function (webllm) {
+      return webllm.CreateMLCEngine(MODEL_ID, {
+        initProgressCallback: function (p) {
+          if (engineState === "loading" && p && typeof p.progress === "number")
+            setStatus(ui.loading + "… " + Math.round(p.progress * 100) + "%");
+        }
+      });
+    }).then(function (e) {
+      engine = e; engineState = "ready";
+      setStatus(ui.ready);
+    }).catch(function () {
+      engineState = "failed";
+      setStatus("");
+    });
+  }
+
+  function ask(text, viaChip) {
     var res = answer(text), L = res.lang;
     addMsg(text, "user");
     if (!res.hit) {
       addMsg(KB[L].ui.fallback, "bot");
+    } else if (!viaChip && engineState === "ready" && engine) {
+      modelAsk(text, res);
+      input.value = "";
+      input.focus();
+      return;
     } else {
       var hit = res.hit, d = addMsg(hit.a, "bot");
       if (hit.link) {
@@ -514,12 +585,76 @@
     input.value = "";
     input.focus();
   }
+  function modelAsk(text, res) {
+    var L = res.lang, hit = res.hit;
+    var d = addMsg("...", "bot");
+    msgs.scrollTop = msgs.scrollHeight;
+    var messages = [{ role: "system", content: sysPrompt(L) }].concat(history, [{ role: "user", content: text }]);
+    engine.chat.completions.create({ messages: messages, temperature: 0.35, max_tokens: 380 }).then(function (r) {
+      var out = (r && r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content || "").trim();
+      if (!out || !priceOK(out)) { d.remove(); askDeterministic(text, res); return; }
+      d.textContent = out;
+      if (SERVICE_IDS[hit.id]) {
+        var sl = document.createElement("a");
+        sl.className = "oa-link";
+        sl.href = base + "#services";
+        sl.textContent = SERVICE_LABEL[L] || SERVICE_LABEL.en;
+        d.appendChild(document.createElement("br"));
+        d.appendChild(sl);
+      }
+      history.push({ role: "user", content: text }, { role: "assistant", content: out });
+      if (history.length > 8) history = history.slice(-8);
+      msgs.scrollTop = msgs.scrollHeight;
+    }).catch(function () { d.remove(); askDeterministic(text, res); });
+  }
+  function askDeterministic(text, res) {
+    /* The matcher answer, rendered without re-adding the user line. */
+    var L = res.lang, hit = res.hit;
+    var d = addMsg(hit.a, "bot");
+    if (hit.link) {
+      var a = document.createElement("a");
+      a.className = "oa-link";
+      a.href = base + hit.link.href;
+      a.textContent = hit.link.label;
+      d.appendChild(document.createElement("br"));
+      d.appendChild(a);
+    }
+    if (SERVICE_IDS[hit.id]) {
+      var sl = document.createElement("a");
+      sl.className = "oa-link";
+      sl.href = base + "#services";
+      sl.textContent = SERVICE_LABEL[L] || SERVICE_LABEL.en;
+      sl.addEventListener("click", function (e) {
+        var target = document.querySelector("#services");
+        if (target) { e.preventDefault(); panel.classList.remove("open"); window.location.hash = "services"; setTimeout(function () { target.scrollIntoView({ behavior: "smooth" }); }, 350); }
+      });
+      d.appendChild(document.createElement("br"));
+      d.appendChild(sl);
+    }
+    if (hit.contact) {
+      var g = document.createElement("button");
+      g.type = "button";
+      g.className = "oa-go";
+      g.textContent = KB[L].ui.contactBtn;
+      g.addEventListener("click", function () {
+        panel.classList.remove("open");
+        if (document.querySelector("#contact") || document.querySelector("#view-contact")) {
+          window.location.hash = "contact";
+          setTimeout(function () { var t = document.querySelector("#contact"); if (t) t.scrollIntoView({ behavior: "smooth" }); }, 350);
+        } else { window.location.href = base + "#contact"; }
+      });
+      d.appendChild(document.createElement("br"));
+      d.appendChild(g);
+    }
+    msgs.scrollTop = msgs.scrollHeight;
+  }
   btn.addEventListener("click", function () {
     render();
     panel.classList.toggle("open");
     if (panel.classList.contains("open") && !opened) {
       opened = true;
       addMsg(KB[pageLang()].ui.welcome, "bot");
+      startModel();
     }
     if (panel.classList.contains("open")) input.focus();
   });
