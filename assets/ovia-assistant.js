@@ -380,6 +380,21 @@
     ko: "서비스 페이지 열기", ar: "فتح صفحة الخدمات"
   };
 
+  var PRODUCT_SLUGS = { "esprit-de-la-maison": 1, "outil-du-metier": 1, "modele-sur-mesure": 1, "licence-du-moteur": 1, "agent-au-nom-demprunt": 1 };
+  var SOLUTION_LABEL = {
+    en: "Open the solution page", fr: "Ouvrir la page de la solution", es: "Abrir la página de la solución",
+    pt: "Abrir a página da solução", de: "Die Lösungsseite öffnen", it: "Aprire la pagina della soluzione",
+    nl: "Open de oplossingspagina", zh: "打开解决方案页面", ja: "ソリューションページを開く",
+    ko: "솔루션 페이지 열기", ar: "فتح صفحة الحل"
+  };
+  function serviceTarget(hit, L) {
+    if (hit.id.indexOf("sol-") === 0) {
+      var slug = hit.id.slice(4);
+      return { href: (PRODUCT_SLUGS[slug] ? "products/" : "services/") + slug + "/", label: SOLUTION_LABEL[L] || SOLUTION_LABEL.en, anchor: false };
+    }
+    return { href: "#services", label: SERVICE_LABEL[L] || SERVICE_LABEL.en, anchor: true };
+  }
+
   function pageLang() {
     var l = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
     var keys = Object.keys(KB);
@@ -693,10 +708,11 @@
       if (SERVICE_IDS[hit.id]) {
         var sl = document.createElement("a");
         sl.className = "oa-link";
-        sl.href = base + "#services";
-        sl.textContent = SERVICE_LABEL[L] || SERVICE_LABEL.en;
+        var tgt = serviceTarget(hit, L);
+        sl.href = base + tgt.href;
+        sl.textContent = tgt.label;
         sl.addEventListener("click", function (e) {
-          var target = document.querySelector("#services");
+          var target = tgt.anchor ? document.querySelector("#services") : null;
           if (target) {
             e.preventDefault();
             panel.classList.remove("open");
@@ -744,8 +760,9 @@
       if (SERVICE_IDS[hit.id]) {
         var sl = document.createElement("a");
         sl.className = "oa-link";
-        sl.href = base + "#services";
-        sl.textContent = SERVICE_LABEL[L] || SERVICE_LABEL.en;
+        var tgt = serviceTarget(hit, L);
+        sl.href = base + tgt.href;
+        sl.textContent = tgt.label;
         d.appendChild(document.createElement("br"));
         d.appendChild(sl);
       }
@@ -784,10 +801,11 @@
     if (SERVICE_IDS[hit.id]) {
       var sl = document.createElement("a");
       sl.className = "oa-link";
-      sl.href = base + "#services";
-      sl.textContent = SERVICE_LABEL[L] || SERVICE_LABEL.en;
+      var tgt = serviceTarget(hit, L);
+      sl.href = base + tgt.href;
+      sl.textContent = tgt.label;
       sl.addEventListener("click", function (e) {
-        var target = document.querySelector("#services");
+        var target = tgt.anchor ? document.querySelector("#services") : null;
         if (target) { e.preventDefault(); panel.classList.remove("open"); window.location.hash = "services"; setTimeout(function () { target.scrollIntoView({ behavior: "smooth" }); }, 350); }
       });
       d.appendChild(document.createElement("br"));
