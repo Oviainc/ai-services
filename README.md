@@ -24,7 +24,7 @@ Quarterly, one issue at a time. Every piece lives on the site, multilingual as s
 ## Working with us
 
 Start from the site contact form: https://oviainc.github.io/ai-services/#contact
-Every engagement opens with an audit, proceeds on a written plan at a fixed price, and runs as a managed system.
+Every engagement opens with a review, proceeds on a written plan at a fixed price, and runs as a managed system.
 
 ---
 Ovia Inc - AI operations and context engineering, managed end to end. Fully remote, wherever the work is.
