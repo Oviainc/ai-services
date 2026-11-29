@@ -20,6 +20,9 @@
   main ol { margin: 0 0 1.1rem; padding-left: 1.4rem; }
   main li { font-size: 1rem; line-height: 1.7; margin-bottom: .55rem; }
   code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .92em; background: #f2f2f2; padding: .08em .35em; border-radius: 4px; }
+  .head-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .langbar { display: flex; align-items: center; gap: .5rem; font-size: .9rem; }
+  .langbar select { font: inherit; padding: .35rem .5rem; border: 1px solid #111; background: #fff; color: #111; max-width: 11rem; }
   a { color: #111; }
   .cta { display: inline-block; border: 1.5px solid #111; padding: .65rem 1.3rem; text-decoration: none; font-weight: 700; }
   footer.site { border-top: 1px solid #e5e5e5; padding: 2rem 0 2.4rem; margin-top: 2rem; text-align: center; color: #666; font-size: .88rem; }
@@ -27,12 +30,12 @@
 </style>
 </head>
 <body>
-<header class="site"><div class="wrap"><a href="https://oviainc.github.io/ai-services/"><img src="../../assets/ovia-inc-logo.webp" alt="OVIA Inc Studio Lab"></a></div></header>
+<header class="site"><div class="wrap head-row"><a href="https://oviainc.github.io/ai-services/"><img src="../../assets/ovia-inc-logo.webp" alt="OVIA Inc Studio Lab"></a><div class="langbar notranslate" translate="no"><label for="langPick">Language</label><select id="langPick" aria-label="Choose your language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="sv">Svenska</option><option value="nb">Norsk</option><option value="da">Dansk</option><option value="fi">Suomi</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="sk">Slovenčina</option><option value="sl">Slovenščina</option><option value="hr">Hrvatski</option><option value="sr">Srpski</option><option value="uk">Українська</option><option value="ru">Русский</option><option value="bg">Български</option><option value="el">Ελληνικά</option><option value="tr">Türkçe</option><option value="ro">Română</option><option value="hu">Magyar</option><option value="et">Eesti</option><option value="lv">Latviešu</option><option value="lt">Lietuvių</option><option value="ga">Gaeilge</option><option value="cy">Cymraeg</option><option value="is">Íslenska</option><option value="ca">Català</option><option value="eu">Euskara</option><option value="gl">Galego</option><option value="sq">Shqip</option><option value="mk">Македонски</option><option value="az">Azərbaycan</option><option value="ka">ქართული</option><option value="hy">Հայերեն</option><option value="kk">Қазақша</option><option value="uz">Oʻzbek</option><option value="ar">العربية</option><option value="he">עברית</option><option value="fa">فارسی</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="pa">ਪੰਜਾਬੀ</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="ml">മലയാളം</option><option value="mr">मराठी</option><option value="gu">ગુજરાતી</option><option value="kn">ಕನ್ನಡ</option><option value="ne">नेपाली</option><option value="si">සිංහල</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="fil">Filipino</option><option value="zh-CN">中文 (简体)</option><option value="zh-TW">中文 (繁體)</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="sw">Kiswahili</option><option value="am">አማርኛ</option><option value="ha">Hausa</option><option value="yo">Yorùbá</option><option value="ig">Igbo</option><option value="zu">IsiZulu</option><option value="af">Afrikaans</option><option value="my">မြန်မာ</option><option value="km">ខ្មែរ</option><option value="lo">ລາວ</option><option value="mn">Монгол</option></select></div></div></header>
 <main><div class="wrap">
-<h1>La Bibliothèque en Partage</h1>
+<h1 class="notranslate" translate="no">La Bibliothèque en Partage</h1>
 <p class="deliverable">The client's own magazine, produced quarter by quarter under the client's own brand.</p>
 <h2>What it is</h2>
-<p>La Bibliothèque en Partage gives a client a magazine of its own, produced quarter by quarter under the client's own brand and in the shape of the OVIA Magazine. The core in this home, <code>edition_planner.py</code>, turns a client masthead profile into a quarterly edition plan and a piece slate skeleton. The Magazine pipeline itself stays in its code home; this package plans a client edition for that pipeline and duplicates none of it.</p>
+<p>La Bibliothèque en Partage gives a client a magazine of its own, produced quarter by quarter under the client's own brand and in the shape of the OVIA Magazine. The core in this home, <code class="notranslate" translate="no">edition_planner.py</code>, turns a client masthead profile into a quarterly edition plan and a piece slate skeleton. The Magazine pipeline itself stays in its code home; this package plans a client edition for that pipeline and duplicates none of it.</p>
 <h2>The point</h2>
 <p>A firm with real expertise often has no credible way to publish it. Building a newsroom is out of the question, and occasional posts carry no weight. A planned quarterly edition under the firm's own brand, with a masthead, sections and a slate settled in advance, gives the firm a publication with editorial discipline behind it, without the firm staffing one.</p>
 <h2>How it works</h2>
@@ -43,5 +46,56 @@
 <p><a href="https://oviainc.github.io/ai-services/#services">All solutions</a></p>
 </div></main>
 <footer class="site"><div class="wrap"><div>OVIA Inc Studio Lab</div><div class="tag">#toyoursatisfaction</div></div></footer>
+<script>
+/* Language policy, OVIA solution pages: the page text is hand-set in English,
+   French and Spanish in the dictionary below and swaps in place; the picker
+   offers 76 languages, the remaining ones translating the whole page
+   automatically through the same mechanism the menus use. */
+(function () {
+  "use strict";
+  var DICT = {"g131": {"en": "La Bibliothèque en Partage", "fr": "La Bibliothèque en Partage", "es": "La Bibliothèque en Partage"}, "g132": {"en": "The client's own magazine, produced quarter by quarter under the client's own brand.", "fr": "Le magazine propre du client, produit trimestre par trimestre sous la marque propre du client.", "es": "La revista propia del cliente, producida trimestre a trimestre bajo la marca propia del cliente."}, "g2": {"en": "What it is", "fr": "Ce que c'est", "es": "Qué es"}, "g133": {"en": "La Bibliothèque en Partage gives a client a magazine of its own, produced quarter by quarter under the client's own brand and in the shape of the OVIA Magazine. The core in this home,", "fr": "La Bibliothèque en Partage donne au client un magazine bien à lui, produit trimestre par trimestre sous la marque propre du client et dans la forme du Magazine OVIA. Le noyau de ce domicile,", "es": "La Bibliothèque en Partage da al cliente una revista propia, producida trimestre a trimestre bajo la marca propia del cliente y con la forma de la Magazine de OVIA. El núcleo de esta sede,"}, "g134": {"en": ", turns a client masthead profile into a quarterly edition plan and a piece slate skeleton. The Magazine pipeline itself stays in its code home; this package plans a client edition for that pipeline and duplicates none of it.", "fr": ", transforme un profil de manchette du client en un plan d'édition trimestrielle et en un squelette de sommaire. Le pipeline du Magazine lui-même reste dans son domicile du code; ce paquet planifie une édition client pour ce pipeline et n'en duplique rien.", "es": ", convierte un perfil de cabecera del cliente en un plan de edición trimestral y un esqueleto de sumario. El propio pipeline de la Magazine permanece en su sede del código; este paquete planifica una edición del cliente para ese pipeline y no duplica nada de él."}, "g5": {"en": "The point", "fr": "L'essentiel", "es": "Lo esencial"}, "g135": {"en": "A firm with real expertise often has no credible way to publish it. Building a newsroom is out of the question, and occasional posts carry no weight. A planned quarterly edition under the firm's own brand, with a masthead, sections and a slate settled in advance, gives the firm a publication with editorial discipline behind it, without the firm staffing one.", "fr": "Une entreprise dotée d'une véritable expertise n'a souvent aucun moyen crédible de la publier. Monter une salle de rédaction est hors de question, et des publications occasionnelles n'ont aucun poids. Une édition trimestrielle planifiée sous la marque propre de l'entreprise, avec une manchette, des rubriques et un sommaire arrêtés d'avance, donne à l'entreprise une publication adossée à une discipline éditoriale, sans que l'entreprise ait à en constituer une.", "es": "Una empresa con experiencia real a menudo no tiene ninguna vía creíble para publicarla. Montar una redacción está fuera de cuestión, y las publicaciones ocasionales no tienen peso. Una edición trimestral planificada bajo la marca propia de la empresa, con cabecera, secciones y un sumario fijados de antemano, le da una publicación respaldada por disciplina editorial, sin que la empresa tenga que dotarla de personal."}, "g7": {"en": "How it works", "fr": "Comment cela fonctionne", "es": "Cómo funciona"}, "g136": {"en": "Masthead profile recorded.", "fr": "Profil de manchette consigné.", "es": "Perfil de cabecera registrado."}, "g137": {"en": "The client's brand name, sections and cadence are set down in a masthead profile.", "fr": "Le nom de marque du client, ses rubriques et sa cadence sont consignés dans un profil de manchette.", "es": "El nombre de marca del cliente, sus secciones y su cadencia se registran en un perfil de cabecera."}, "g138": {"en": "Edition plan generated.", "fr": "Plan d'édition généré.", "es": "Plan de edición generado."}, "g139": {"en": "The planner produces the quarterly edition plan from the profile.", "fr": "Le planificateur produit le plan d'édition trimestrielle à partir du profil.", "es": "El planificador produce el plan de edición trimestral a partir del perfil."}, "g140": {"en": "Piece slate skeleton produced.", "fr": "Squelette de sommaire produit.", "es": "Esqueleto de sumario producido."}, "g141": {"en": "The slate is emitted in structured form, ready for titles, authors and photography to be set at commissioning.", "fr": "Le sommaire est émis sous forme structurée, prêt à recevoir titres, auteurs et photographie au moment de la commande.", "es": "El sumario se emite en forma estructurada, listo para fijar títulos, autores y fotografía en el momento del encargo."}, "g142": {"en": "Edition commissioned.", "fr": "Édition commandée.", "es": "Edición encargada."}, "g143": {"en": "Titles, authors and photography are settled for the quarter, and editorial sign-off stays human by design.", "fr": "Les titres, les auteurs et la photographie sont arrêtés pour le trimestre, et la validation éditoriale reste humaine par conception.", "es": "Los títulos, los autores y la fotografía se fijan para el trimestre, y la aprobación editorial sigue siendo humana por diseño."}, "g144": {"en": "Edition produced.", "fr": "Édition produite.", "es": "Edición producida."}, "g145": {"en": "The client edition is produced through the Magazine pipeline in the code home, quarter by quarter under the client's brand.", "fr": "L'édition du client est produite par le pipeline du Magazine dans le domicile du code, trimestre par trimestre sous la marque du client.", "es": "La edición del cliente se produce a través del pipeline de la Magazine en la sede del código, trimestre a trimestre bajo la marca del cliente."}, "g18": {"en": "What the client is told", "fr": "Ce qui est dit au client", "es": "Lo que se dice al cliente"}, "g146": {"en": "The client receives the edition plan and the piece slate in writing before production. It is stated plainly in this home that no client edition is in production yet, and that editorial sign-off remains a human act. Pricing appears in the written quote on a live engagement only.", "fr": "Le client reçoit le plan d'édition et le sommaire par écrit avant la production. Il est énoncé clairement dans ce domicile qu'aucune édition client n'est encore en production, et que la validation éditoriale reste un acte humain. Les prix figurent dans le devis écrit, uniquement dans le cadre d'un engagement réel.", "es": "El cliente recibe el plan de edición y el sumario por escrito antes de la producción. En esta sede se enuncia con claridad que aún no hay ninguna edición de cliente en producción, y que la aprobación editorial sigue siendo un acto humano. Los precios figuran en la cotización escrita, solo en el marco de un encargo en curso."}, "g20": {"en": "Got questions?", "fr": "Des questions ?", "es": "¿Tiene preguntas?"}, "g21": {"en": "All solutions", "fr": "Toutes les solutions", "es": "Todas las soluciones"}, "language": {"en": "Language", "fr": "Langue", "es": "Idioma"}};
+  var LOOKUP = {};
+  Object.keys(DICT).forEach(function (k) {
+    ["en", "fr", "es"].forEach(function (l) { LOOKUP[DICT[k][l]] = k; });
+  });
+  function swapNode(node, target) {
+    var raw = node.nodeValue, trimmed = raw.trim();
+    if (!trimmed) return;
+    var key = LOOKUP[trimmed];
+    if (key) { node.nodeValue = raw.replace(trimmed, DICT[key][target]); }
+  }
+  function applyLang(target) {
+    document.querySelectorAll("header, main, .langbar").forEach(function (scope) {
+      var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (n) {
+          var p = n.parentElement;
+          if (p && (p.closest(".notranslate") || p.closest("code"))) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (n) { swapNode(n, target); });
+    });
+    document.documentElement.setAttribute("lang", target);
+  }
+  var sel = document.getElementById("langPick");
+  if (!sel) return;
+  var start = "en";
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (q && DICT.language[q]) start = q;
+    else { var s = localStorage.getItem("ovia-lang"); if (s && DICT.language[s]) start = s; }
+  } catch (e) {}
+  sel.value = start;
+  if (start !== "en") applyLang(start);
+  sel.addEventListener("change", function () { if (DICT.language[sel.value]) applyLang(sel.value); });
+})();
+</script>
+<div id="google_translate_element" style="display:none"></div>
+<script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:"en",autoDisplay:false},"google_translate_element");}</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<style>.goog-te-banner-frame,.goog-te-gadget-icon{display:none!important}body{top:0!important}.skiptranslate iframe{display:none!important}</style>
+<script>(function(){var sel=document.getElementById("langPick");if(!sel)return;var DICT3={en:1,fr:1,es:1};function setGT(l){var d=new Date();d.setFullYear(d.getFullYear()+1);var exp="expires="+d.toUTCString();if(l){document.cookie="googtrans=/en/"+l+";path=/;"+exp;document.cookie="googtrans=/en/"+l+";path=/;domain="+location.hostname+";"+exp;}else{document.cookie="googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT";document.cookie="googtrans=;path=/;domain="+location.hostname+";expires=Thu, 01 Jan 1970 00:00:00 GMT";}}function gtLang(){var m=document.cookie.match(/googtrans=\/en\/([a-zA-Z-]+)/);return m?m[1]:null;}sel.addEventListener("change",function(){var v=sel.value;try{localStorage.setItem("ovia-lang",v);}catch(e){}if(DICT3[v]){if(gtLang()){setGT(null);location.reload();}}else{setGT(v);location.reload();}});var gl=gtLang();if(gl&&!DICT3[gl])sel.value=gl;else{try{var s=localStorage.getItem("ovia-lang");if(s&&!DICT3[s]&&!gl){setGT(s);location.reload();}}catch(e){}}})();</script>
 </body>
 </html>

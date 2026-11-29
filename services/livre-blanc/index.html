@@ -20,6 +20,9 @@
   main ol { margin: 0 0 1.1rem; padding-left: 1.4rem; }
   main li { font-size: 1rem; line-height: 1.7; margin-bottom: .55rem; }
   code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .92em; background: #f2f2f2; padding: .08em .35em; border-radius: 4px; }
+  .head-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .langbar { display: flex; align-items: center; gap: .5rem; font-size: .9rem; }
+  .langbar select { font: inherit; padding: .35rem .5rem; border: 1px solid #111; background: #fff; color: #111; max-width: 11rem; }
   a { color: #111; }
   .cta { display: inline-block; border: 1.5px solid #111; padding: .65rem 1.3rem; text-decoration: none; font-weight: 700; }
   footer.site { border-top: 1px solid #e5e5e5; padding: 2rem 0 2.4rem; margin-top: 2rem; text-align: center; color: #666; font-size: .88rem; }
@@ -27,12 +30,12 @@
 </style>
 </head>
 <body>
-<header class="site"><div class="wrap"><a href="https://oviainc.github.io/ai-services/"><img src="../../assets/ovia-inc-logo.webp" alt="OVIA Inc Studio Lab"></a></div></header>
+<header class="site"><div class="wrap head-row"><a href="https://oviainc.github.io/ai-services/"><img src="../../assets/ovia-inc-logo.webp" alt="OVIA Inc Studio Lab"></a><div class="langbar notranslate" translate="no"><label for="langPick">Language</label><select id="langPick" aria-label="Choose your language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="sv">Svenska</option><option value="nb">Norsk</option><option value="da">Dansk</option><option value="fi">Suomi</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="sk">Slovenčina</option><option value="sl">Slovenščina</option><option value="hr">Hrvatski</option><option value="sr">Srpski</option><option value="uk">Українська</option><option value="ru">Русский</option><option value="bg">Български</option><option value="el">Ελληνικά</option><option value="tr">Türkçe</option><option value="ro">Română</option><option value="hu">Magyar</option><option value="et">Eesti</option><option value="lv">Latviešu</option><option value="lt">Lietuvių</option><option value="ga">Gaeilge</option><option value="cy">Cymraeg</option><option value="is">Íslenska</option><option value="ca">Català</option><option value="eu">Euskara</option><option value="gl">Galego</option><option value="sq">Shqip</option><option value="mk">Македонски</option><option value="az">Azərbaycan</option><option value="ka">ქართული</option><option value="hy">Հայերեն</option><option value="kk">Қазақша</option><option value="uz">Oʻzbek</option><option value="ar">العربية</option><option value="he">עברית</option><option value="fa">فارسی</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="pa">ਪੰਜਾਬੀ</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="ml">മലയാളം</option><option value="mr">मराठी</option><option value="gu">ગુજરાતી</option><option value="kn">ಕನ್ನಡ</option><option value="ne">नेपाली</option><option value="si">සිංහල</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="fil">Filipino</option><option value="zh-CN">中文 (简体)</option><option value="zh-TW">中文 (繁體)</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="sw">Kiswahili</option><option value="am">አማርኛ</option><option value="ha">Hausa</option><option value="yo">Yorùbá</option><option value="ig">Igbo</option><option value="zu">IsiZulu</option><option value="af">Afrikaans</option><option value="my">မြန်မာ</option><option value="km">ខ្មែរ</option><option value="lo">ລາວ</option><option value="mn">Монгол</option></select></div></div></header>
 <main><div class="wrap">
-<h1>Le Livre Blanc</h1>
+<h1 class="notranslate" translate="no">Le Livre Blanc</h1>
 <p class="deliverable">The paper, a two-page executive summary, and the source pack.</p>
 <h2>What it is</h2>
-<p>Le Livre Blanc is a paper on one question buyers actually ask, delivered with a two-page executive summary and the source pack: every reference linked and archived with the paper. The production package in this home, <code>paper_pack.py</code>, assembles the paper outline, the summary skeleton and the source pack index from the question and its sources, and refuses any claim slot that arrives without a source.</p>
+<p>Le Livre Blanc is a paper on one question buyers actually ask, delivered with a two-page executive summary and the source pack: every reference linked and archived with the paper. The production package in this home, <code class="notranslate" translate="no">paper_pack.py</code>, assembles the paper outline, the summary skeleton and the source pack index from the question and its sources, and refuses any claim slot that arrives without a source.</p>
 <h2>The point</h2>
 <p>Position papers usually fail on evidence: strong claims, no sources, nothing a sceptical buyer can check. A paper built so that every claim carries its source, with the sources archived alongside, survives scrutiny and keeps working after the meeting ends. The summary gives executives the argument in two pages; the pack gives the rest of the firm the proof.</p>
 <h2>How it works</h2>
@@ -43,5 +46,56 @@
 <p><a href="https://oviainc.github.io/ai-services/#services">All solutions</a></p>
 </div></main>
 <footer class="site"><div class="wrap"><div>OVIA Inc Studio Lab</div><div class="tag">#toyoursatisfaction</div></div></footer>
+<script>
+/* Language policy, OVIA solution pages: the page text is hand-set in English,
+   French and Spanish in the dictionary below and swaps in place; the picker
+   offers 76 languages, the remaining ones translating the whole page
+   automatically through the same mechanism the menus use. */
+(function () {
+  "use strict";
+  var DICT = {"g378": {"en": "Le Livre Blanc", "fr": "Le Livre Blanc", "es": "Le Livre Blanc"}, "g379": {"en": "The paper, a two-page executive summary, and the source pack.", "fr": "Le livre blanc, un résumé exécutif de deux pages, et le dossier de sources.", "es": "El libro blanco, un resumen ejecutivo de dos páginas, y el paquete de fuentes."}, "g2": {"en": "What it is", "fr": "Ce que c'est", "es": "Qué es"}, "g380": {"en": "Le Livre Blanc is a paper on one question buyers actually ask, delivered with a two-page executive summary and the source pack: every reference linked and archived with the paper. The production package in this home,", "fr": "Le Livre Blanc est un livre blanc sur une question que les acheteurs posent réellement, livré avec un résumé exécutif de deux pages et le dossier de sources : chaque référence liée et archivée avec le livre blanc. Le paquet de production dans cette page,", "es": "Le Livre Blanc es un libro blanco sobre una pregunta que los compradores realmente hacen, entregado con un resumen ejecutivo de dos páginas y el paquete de fuentes: cada referencia enlazada y archivada con el libro blanco. El paquete de producción en esta página,"}, "g381": {"en": ", assembles the paper outline, the summary skeleton and the source pack index from the question and its sources, and refuses any claim slot that arrives without a source.", "fr": ", assemble le plan du livre blanc, le squelette du résumé et l'index du dossier de sources à partir de la question et de ses sources, et refuse tout emplacement d'affirmation qui arrive sans source.", "es": ", ensambla el esquema del libro blanco, el esqueleto del resumen y el índice del paquete de fuentes a partir de la pregunta y sus fuentes, y rechaza cualquier espacio de afirmación que llegue sin una fuente."}, "g5": {"en": "The point", "fr": "L'essentiel", "es": "Lo esencial"}, "g382": {"en": "Position papers usually fail on evidence: strong claims, no sources, nothing a sceptical buyer can check. A paper built so that every claim carries its source, with the sources archived alongside, survives scrutiny and keeps working after the meeting ends. The summary gives executives the argument in two pages; the pack gives the rest of the firm the proof.", "fr": "Les livres blancs échouent habituellement sur les preuves : des affirmations fortes, aucune source, rien qu'un acheteur sceptique puisse vérifier. Un livre blanc construit de sorte que chaque affirmation porte sa source, avec les sources archivées à côté, survit à l'examen et continue de travailler après la fin de la réunion. Le résumé donne aux dirigeants l'argument en deux pages ; le dossier donne au reste de l'entreprise la preuve.", "es": "Los libros blancos suelen fallar en la evidencia: afirmaciones fuertes, ninguna fuente, nada que un comprador escéptico pueda comprobar. Un libro blanco construido de modo que cada afirmación lleve su fuente, con las fuentes archivadas junto a él, sobrevive al escrutinio y sigue trabajando después de que termina la reunión. El resumen da a los ejecutivos el argumento en dos páginas; el paquete da al resto de la empresa la prueba."}, "g7": {"en": "How it works", "fr": "Comment cela fonctionne", "es": "Cómo funciona"}, "g383": {"en": "Question and sources recorded.", "fr": "Question et sources enregistrées.", "es": "Pregunta y fuentes registradas."}, "g384": {"en": "The question, the claim slots and the sources file are set down together.", "fr": "La question, les emplacements d'affirmation et le fichier de sources sont consignés ensemble.", "es": "La pregunta, los espacios de afirmación y el archivo de fuentes se consignan juntos."}, "g385": {"en": "Source discipline enforced.", "fr": "Discipline des sources appliquée.", "es": "Disciplina de fuentes aplicada."}, "g386": {"en": "The generator refuses any claim slot without a matching source, and any source without a link and an archive listing. The refusal is the product's spine.", "fr": "Le générateur refuse tout emplacement d'affirmation sans source correspondante, et toute source sans lien ni inscription d'archive. Ce refus est la colonne vertébrale du produit.", "es": "El generador rechaza cualquier espacio de afirmación sin una fuente correspondiente, y cualquier fuente sin un enlace y un registro de archivo. El rechazo es la columna vertebral del producto."}, "g387": {"en": "Outline assembled.", "fr": "Plan assemblé.", "es": "Esquema ensamblado."}, "g388": {"en": "The paper outline is generated from the question and the sourced claims.", "fr": "Le plan du livre blanc est généré à partir de la question et des affirmations sourcées.", "es": "El esquema del libro blanco se genera a partir de la pregunta y las afirmaciones con fuente."}, "g389": {"en": "Summary skeleton assembled.", "fr": "Squelette du résumé assemblé.", "es": "Esqueleto del resumen ensamblado."}, "g390": {"en": "The two-page executive summary skeleton is generated alongside the outline.", "fr": "Le squelette du résumé exécutif de deux pages est généré en même temps que le plan.", "es": "El esqueleto del resumen ejecutivo de dos páginas se genera junto con el esquema."}, "g391": {"en": "Paper written.", "fr": "Livre blanc rédigé.", "es": "Libro blanco redactado."}, "g392": {"en": "Research and drafting are the engagement’s own writing; the generator assembles and polices the pack skeleton the writing fills.", "fr": "La recherche et la rédaction sont l'écriture propre à l'engagement ; le générateur assemble et contrôle le squelette du dossier que l'écriture remplit.", "es": "La investigación y la redacción son la escritura propia del encargo; el generador ensambla y supervisa el esqueleto del paquete que la escritura completa."}, "g18": {"en": "What the client is told", "fr": "Ce qui est dit au client", "es": "Lo que se dice al cliente"}, "g393": {"en": "The client receives the paper, the two-page executive summary and the source pack. Pricing appears in the written quote on a live engagement only. The stated limit: the prose itself is engagement writing; what this home guarantees is the structure and the source discipline around it.", "fr": "Le client reçoit le livre blanc, le résumé exécutif de deux pages et le dossier de sources. Les prix n'apparaissent que dans le devis écrit d'un engagement en cours. La limite énoncée : la prose elle-même est une écriture d'engagement ; ce que cette page garantit, c'est la structure et la discipline des sources qui l'entourent.", "es": "El cliente recibe el libro blanco, el resumen ejecutivo de dos páginas y el paquete de fuentes. Los precios aparecen solo en la cotización escrita de un encargo activo. El límite indicado: la prosa en sí es escritura del encargo; lo que esta página garantiza es la estructura y la disciplina de fuentes que la rodea."}, "g20": {"en": "Got questions?", "fr": "Des questions ?", "es": "¿Tiene preguntas?"}, "g21": {"en": "All solutions", "fr": "Toutes les solutions", "es": "Todas las soluciones"}, "language": {"en": "Language", "fr": "Langue", "es": "Idioma"}};
+  var LOOKUP = {};
+  Object.keys(DICT).forEach(function (k) {
+    ["en", "fr", "es"].forEach(function (l) { LOOKUP[DICT[k][l]] = k; });
+  });
+  function swapNode(node, target) {
+    var raw = node.nodeValue, trimmed = raw.trim();
+    if (!trimmed) return;
+    var key = LOOKUP[trimmed];
+    if (key) { node.nodeValue = raw.replace(trimmed, DICT[key][target]); }
+  }
+  function applyLang(target) {
+    document.querySelectorAll("header, main, .langbar").forEach(function (scope) {
+      var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (n) {
+          var p = n.parentElement;
+          if (p && (p.closest(".notranslate") || p.closest("code"))) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (n) { swapNode(n, target); });
+    });
+    document.documentElement.setAttribute("lang", target);
+  }
+  var sel = document.getElementById("langPick");
+  if (!sel) return;
+  var start = "en";
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (q && DICT.language[q]) start = q;
+    else { var s = localStorage.getItem("ovia-lang"); if (s && DICT.language[s]) start = s; }
+  } catch (e) {}
+  sel.value = start;
+  if (start !== "en") applyLang(start);
+  sel.addEventListener("change", function () { if (DICT.language[sel.value]) applyLang(sel.value); });
+})();
+</script>
+<div id="google_translate_element" style="display:none"></div>
+<script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:"en",autoDisplay:false},"google_translate_element");}</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<style>.goog-te-banner-frame,.goog-te-gadget-icon{display:none!important}body{top:0!important}.skiptranslate iframe{display:none!important}</style>
+<script>(function(){var sel=document.getElementById("langPick");if(!sel)return;var DICT3={en:1,fr:1,es:1};function setGT(l){var d=new Date();d.setFullYear(d.getFullYear()+1);var exp="expires="+d.toUTCString();if(l){document.cookie="googtrans=/en/"+l+";path=/;"+exp;document.cookie="googtrans=/en/"+l+";path=/;domain="+location.hostname+";"+exp;}else{document.cookie="googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT";document.cookie="googtrans=;path=/;domain="+location.hostname+";expires=Thu, 01 Jan 1970 00:00:00 GMT";}}function gtLang(){var m=document.cookie.match(/googtrans=\/en\/([a-zA-Z-]+)/);return m?m[1]:null;}sel.addEventListener("change",function(){var v=sel.value;try{localStorage.setItem("ovia-lang",v);}catch(e){}if(DICT3[v]){if(gtLang()){setGT(null);location.reload();}}else{setGT(v);location.reload();}});var gl=gtLang();if(gl&&!DICT3[gl])sel.value=gl;else{try{var s=localStorage.getItem("ovia-lang");if(s&&!DICT3[s]&&!gl){setGT(s);location.reload();}}catch(e){}}})();</script>
 </body>
 </html>

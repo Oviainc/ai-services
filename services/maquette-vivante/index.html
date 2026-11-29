@@ -20,6 +20,9 @@
   main ol { margin: 0 0 1.1rem; padding-left: 1.4rem; }
   main li { font-size: 1rem; line-height: 1.7; margin-bottom: .55rem; }
   code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .92em; background: #f2f2f2; padding: .08em .35em; border-radius: 4px; }
+  .head-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .langbar { display: flex; align-items: center; gap: .5rem; font-size: .9rem; }
+  .langbar select { font: inherit; padding: .35rem .5rem; border: 1px solid #111; background: #fff; color: #111; max-width: 11rem; }
   a { color: #111; }
   .cta { display: inline-block; border: 1.5px solid #111; padding: .65rem 1.3rem; text-decoration: none; font-weight: 700; }
   footer.site { border-top: 1px solid #e5e5e5; padding: 2rem 0 2.4rem; margin-top: 2rem; text-align: center; color: #666; font-size: .88rem; }
@@ -27,9 +30,9 @@
 </style>
 </head>
 <body>
-<header class="site"><div class="wrap"><a href="https://oviainc.github.io/ai-services/"><img src="../../assets/ovia-inc-logo.webp" alt="OVIA Inc Studio Lab"></a></div></header>
+<header class="site"><div class="wrap head-row"><a href="https://oviainc.github.io/ai-services/"><img src="../../assets/ovia-inc-logo.webp" alt="OVIA Inc Studio Lab"></a><div class="langbar notranslate" translate="no"><label for="langPick">Language</label><select id="langPick" aria-label="Choose your language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="sv">Svenska</option><option value="nb">Norsk</option><option value="da">Dansk</option><option value="fi">Suomi</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="sk">Slovenčina</option><option value="sl">Slovenščina</option><option value="hr">Hrvatski</option><option value="sr">Srpski</option><option value="uk">Українська</option><option value="ru">Русский</option><option value="bg">Български</option><option value="el">Ελληνικά</option><option value="tr">Türkçe</option><option value="ro">Română</option><option value="hu">Magyar</option><option value="et">Eesti</option><option value="lv">Latviešu</option><option value="lt">Lietuvių</option><option value="ga">Gaeilge</option><option value="cy">Cymraeg</option><option value="is">Íslenska</option><option value="ca">Català</option><option value="eu">Euskara</option><option value="gl">Galego</option><option value="sq">Shqip</option><option value="mk">Македонски</option><option value="az">Azərbaycan</option><option value="ka">ქართული</option><option value="hy">Հայերեն</option><option value="kk">Қазақша</option><option value="uz">Oʻzbek</option><option value="ar">العربية</option><option value="he">עברית</option><option value="fa">فارسی</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="pa">ਪੰਜਾਬੀ</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="ml">മലയാളം</option><option value="mr">मराठी</option><option value="gu">ગુજરાતી</option><option value="kn">ಕನ್ನಡ</option><option value="ne">नेपाली</option><option value="si">සිංහල</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="fil">Filipino</option><option value="zh-CN">中文 (简体)</option><option value="zh-TW">中文 (繁體)</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="sw">Kiswahili</option><option value="am">አማርኛ</option><option value="ha">Hausa</option><option value="yo">Yorùbá</option><option value="ig">Igbo</option><option value="zu">IsiZulu</option><option value="af">Afrikaans</option><option value="my">မြန်မာ</option><option value="km">ខ្មែរ</option><option value="lo">ລາວ</option><option value="mn">Монгол</option></select></div></div></header>
 <main><div class="wrap">
-<h1>La Maquette Vivante</h1>
+<h1 class="notranslate" translate="no">La Maquette Vivante</h1>
 <p class="deliverable">A guided, walkable preview of the space or offering.</p>
 <h2>What it is</h2>
 <p>La Maquette Vivante is a guided, walkable preview of a space or an offering: a tour a prospect can move through room by room, ready ahead of the earliest brick, built for prospects and for sign-off. The core in this home is the preview itself, a single self-contained page with room-by-room navigation and no external assets, together with the sign-off checklist the preview is built to earn.</p>
@@ -43,5 +46,56 @@
 <p><a href="https://oviainc.github.io/ai-services/#services">All solutions</a></p>
 </div></main>
 <footer class="site"><div class="wrap"><div>OVIA Inc Studio Lab</div><div class="tag">#toyoursatisfaction</div></div></footer>
+<script>
+/* Language policy, OVIA solution pages: the page text is hand-set in English,
+   French and Spanish in the dictionary below and swaps in place; the picker
+   offers 76 languages, the remaining ones translating the whole page
+   automatically through the same mechanism the menus use. */
+(function () {
+  "use strict";
+  var DICT = {"g426": {"en": "La Maquette Vivante", "fr": "La Maquette Vivante", "es": "La Maquette Vivante"}, "g427": {"en": "A guided, walkable preview of the space or offering.", "fr": "Un aperçu guidé et parcourable de l'espace ou de l'offre.", "es": "Una vista previa guiada y recorrible del espacio o la oferta."}, "g2": {"en": "What it is", "fr": "Ce que c'est", "es": "Qué es"}, "g428": {"en": "La Maquette Vivante is a guided, walkable preview of a space or an offering: a tour a prospect can move through room by room, ready ahead of the earliest brick, built for prospects and for sign-off. The core in this home is the preview itself, a single self-contained page with room-by-room navigation and no external assets, together with the sign-off checklist the preview is built to earn.", "fr": "La Maquette Vivante est un aperçu guidé et parcourable d'un espace ou d'une offre : une visite qu'un prospect peut traverser pièce par pièce, prête avant la première brique, construite pour les prospects et pour l'approbation. Le cœur présent dans cette page est l'aperçu lui-même, une seule page autonome avec une navigation pièce par pièce et aucun actif externe, avec la liste de contrôle d'approbation que l'aperçu est construit pour mériter.", "es": "La Maquette Vivante es una vista previa guiada y recorrible de un espacio o una oferta: un recorrido que un prospecto puede atravesar habitación por habitación, listo antes del primer ladrillo, construido para prospectos y para la aprobación. El núcleo en esta página es la vista previa en sí, una sola página autónoma con navegación habitación por habitación y ningún activo externo, junto con la lista de verificación de aprobación que la vista previa está construida para ganar."}, "g5": {"en": "The point", "fr": "L'essentiel", "es": "Lo esencial"}, "g429": {"en": "Plans, elevations and still renders ask a buyer to imagine the space, and imagination disagrees: the sign-off meeting is where misunderstandings surface, late and expensively. A walkable preview lets the prospect stand in each room in sequence and lets the builder earn sign-off on something both sides have actually seen.", "fr": "Les plans, les élévations et les rendus fixes demandent à un acheteur d'imaginer l'espace, et les imaginations divergent : la réunion d'approbation est là où les malentendus surgissent, tard et à grand coût. Un aperçu parcourable permet au prospect de se tenir dans chaque pièce en séquence et permet au constructeur d'obtenir l'approbation sur quelque chose que les deux parties ont réellement vu.", "es": "Los planos, las elevaciones y los renders fijos piden a un comprador que imagine el espacio, y las imaginaciones difieren: la reunión de aprobación es donde surgen los malentendidos, tarde y con un coste elevado. Una vista previa recorrible permite al prospecto situarse en cada habitación en secuencia y permite al constructor ganar la aprobación sobre algo que ambas partes han visto realmente."}, "g7": {"en": "How it works", "fr": "Comment cela fonctionne", "es": "Cómo funciona"}, "g430": {"en": "Preview shape proven.", "fr": "Forme de l'aperçu éprouvée.", "es": "Forma de la vista previa probada."}, "g431": {"en": "The demonstration preview in this home walks a fictional residence room by room, through door navigation and the room list, in one self-contained file: no libraries, no external assets, nothing fetched.", "fr": "L'aperçu de démonstration dans cette page parcourt une résidence fictive pièce par pièce, par la navigation des portes et la liste des pièces, dans un seul fichier autonome : aucune bibliothèque, aucun actif externe, rien de récupéré.", "es": "La vista previa de demostración en esta página recorre una residencia ficticia habitación por habitación, mediante la navegación por puertas y la lista de habitaciones, en un solo archivo autónomo: ninguna biblioteca, ningún activo externo, nada descargado."}, "g432": {"en": "Client preview built per engagement.", "fr": "Aperçu client construit par engagement.", "es": "Vista previa del cliente construida por encargo."}, "g433": {"en": "For a real space, the preview is built from that space's own plan set; dimensions, finishes and routes come from the client's plans, not from the demonstration.", "fr": "Pour un espace réel, l'aperçu est construit à partir de l'ensemble de plans de cet espace ; les dimensions, les finitions et les parcours viennent des plans du client, pas de la démonstration.", "es": "Para un espacio real, la vista previa se construye a partir del conjunto de planos de ese espacio; las dimensiones, los acabados y las rutas vienen de los planos del cliente, no de la demostración."}, "g434": {"en": "Prospects walk the space.", "fr": "Les prospects parcourent l'espace.", "es": "Los prospectos recorren el espacio."}, "g435": {"en": "The guided tour carries the prospect through the rooms in order, at their own pace.", "fr": "La visite guidée mène le prospect à travers les pièces dans l'ordre, à son propre rythme.", "es": "El recorrido guiado lleva al prospecto a través de las habitaciones en orden, a su propio ritmo."}, "g436": {"en": "Sign-off worked through.", "fr": "Approbation traitée point par point.", "es": "Aprobación trabajada punto por punto."}, "g437": {"en": "The sign-off checklist disciplines the decision the preview exists to earn.", "fr": "La liste de contrôle d'approbation encadre la décision que l'aperçu existe pour mériter.", "es": "La lista de verificación de aprobación disciplina la decisión que la vista previa existe para ganar."}, "g18": {"en": "What the client is told", "fr": "Ce qui est dit au client", "es": "Lo que se dice al cliente"}, "g438": {"en": "The client receives the walkable preview and the sign-off checklist. The limits are stated plainly in this home: before this build, no openable demonstration existed anywhere in the organisation; the fictional walkthrough proves the shape only, and a client preview is built per engagement from the client's plans. Pricing is quoted in writing.", "fr": "Le client reçoit l'aperçu parcourable et la liste de contrôle d'approbation. Les limites sont énoncées clairement dans cette page : avant cette construction, aucune démonstration ouvrable n'existait nulle part dans l'organisation ; la visite fictive ne prouve que la forme, et un aperçu client est construit par engagement à partir des plans du client. Les prix sont devisés par écrit.", "es": "El cliente recibe la vista previa recorrible y la lista de verificación de aprobación. Los límites se indican con claridad en esta página: antes de esta construcción, no existía ninguna demostración abrible en ninguna parte de la organización; el recorrido ficticio prueba solo la forma, y una vista previa del cliente se construye por encargo a partir de los planos del cliente. Los precios se cotizan por escrito."}, "g20": {"en": "Got questions?", "fr": "Des questions ?", "es": "¿Tiene preguntas?"}, "g21": {"en": "All solutions", "fr": "Toutes les solutions", "es": "Todas las soluciones"}, "language": {"en": "Language", "fr": "Langue", "es": "Idioma"}};
+  var LOOKUP = {};
+  Object.keys(DICT).forEach(function (k) {
+    ["en", "fr", "es"].forEach(function (l) { LOOKUP[DICT[k][l]] = k; });
+  });
+  function swapNode(node, target) {
+    var raw = node.nodeValue, trimmed = raw.trim();
+    if (!trimmed) return;
+    var key = LOOKUP[trimmed];
+    if (key) { node.nodeValue = raw.replace(trimmed, DICT[key][target]); }
+  }
+  function applyLang(target) {
+    document.querySelectorAll("header, main, .langbar").forEach(function (scope) {
+      var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (n) {
+          var p = n.parentElement;
+          if (p && (p.closest(".notranslate") || p.closest("code"))) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (n) { swapNode(n, target); });
+    });
+    document.documentElement.setAttribute("lang", target);
+  }
+  var sel = document.getElementById("langPick");
+  if (!sel) return;
+  var start = "en";
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (q && DICT.language[q]) start = q;
+    else { var s = localStorage.getItem("ovia-lang"); if (s && DICT.language[s]) start = s; }
+  } catch (e) {}
+  sel.value = start;
+  if (start !== "en") applyLang(start);
+  sel.addEventListener("change", function () { if (DICT.language[sel.value]) applyLang(sel.value); });
+})();
+</script>
+<div id="google_translate_element" style="display:none"></div>
+<script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:"en",autoDisplay:false},"google_translate_element");}</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<style>.goog-te-banner-frame,.goog-te-gadget-icon{display:none!important}body{top:0!important}.skiptranslate iframe{display:none!important}</style>
+<script>(function(){var sel=document.getElementById("langPick");if(!sel)return;var DICT3={en:1,fr:1,es:1};function setGT(l){var d=new Date();d.setFullYear(d.getFullYear()+1);var exp="expires="+d.toUTCString();if(l){document.cookie="googtrans=/en/"+l+";path=/;"+exp;document.cookie="googtrans=/en/"+l+";path=/;domain="+location.hostname+";"+exp;}else{document.cookie="googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT";document.cookie="googtrans=;path=/;domain="+location.hostname+";expires=Thu, 01 Jan 1970 00:00:00 GMT";}}function gtLang(){var m=document.cookie.match(/googtrans=\/en\/([a-zA-Z-]+)/);return m?m[1]:null;}sel.addEventListener("change",function(){var v=sel.value;try{localStorage.setItem("ovia-lang",v);}catch(e){}if(DICT3[v]){if(gtLang()){setGT(null);location.reload();}}else{setGT(v);location.reload();}});var gl=gtLang();if(gl&&!DICT3[gl])sel.value=gl;else{try{var s=localStorage.getItem("ovia-lang");if(s&&!DICT3[s]&&!gl){setGT(s);location.reload();}}catch(e){}}})();</script>
 </body>
 </html>

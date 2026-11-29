@@ -20,6 +20,9 @@
   main ol { margin: 0 0 1.1rem; padding-left: 1.4rem; }
   main li { font-size: 1rem; line-height: 1.7; margin-bottom: .55rem; }
   code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .92em; background: #f2f2f2; padding: .08em .35em; border-radius: 4px; }
+  .head-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .langbar { display: flex; align-items: center; gap: .5rem; font-size: .9rem; }
+  .langbar select { font: inherit; padding: .35rem .5rem; border: 1px solid #111; background: #fff; color: #111; max-width: 11rem; }
   a { color: #111; }
   .cta { display: inline-block; border: 1.5px solid #111; padding: .65rem 1.3rem; text-decoration: none; font-weight: 700; }
   footer.site { border-top: 1px solid #e5e5e5; padding: 2rem 0 2.4rem; margin-top: 2rem; text-align: center; color: #666; font-size: .88rem; }
@@ -27,12 +30,12 @@
 </style>
 </head>
 <body>
-<header class="site"><div class="wrap"><a href="https://oviainc.github.io/ai-services/"><img src="../../assets/ovia-inc-logo.webp" alt="OVIA Inc Studio Lab"></a></div></header>
+<header class="site"><div class="wrap head-row"><a href="https://oviainc.github.io/ai-services/"><img src="../../assets/ovia-inc-logo.webp" alt="OVIA Inc Studio Lab"></a><div class="langbar notranslate" translate="no"><label for="langPick">Language</label><select id="langPick" aria-label="Choose your language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="sv">Svenska</option><option value="nb">Norsk</option><option value="da">Dansk</option><option value="fi">Suomi</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="sk">Slovenčina</option><option value="sl">Slovenščina</option><option value="hr">Hrvatski</option><option value="sr">Srpski</option><option value="uk">Українська</option><option value="ru">Русский</option><option value="bg">Български</option><option value="el">Ελληνικά</option><option value="tr">Türkçe</option><option value="ro">Română</option><option value="hu">Magyar</option><option value="et">Eesti</option><option value="lv">Latviešu</option><option value="lt">Lietuvių</option><option value="ga">Gaeilge</option><option value="cy">Cymraeg</option><option value="is">Íslenska</option><option value="ca">Català</option><option value="eu">Euskara</option><option value="gl">Galego</option><option value="sq">Shqip</option><option value="mk">Македонски</option><option value="az">Azərbaycan</option><option value="ka">ქართული</option><option value="hy">Հայերեն</option><option value="kk">Қазақша</option><option value="uz">Oʻzbek</option><option value="ar">العربية</option><option value="he">עברית</option><option value="fa">فارسی</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="pa">ਪੰਜਾਬੀ</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="ml">മലയാളം</option><option value="mr">मराठी</option><option value="gu">ગુજરાતી</option><option value="kn">ಕನ್ನಡ</option><option value="ne">नेपाली</option><option value="si">සිංහල</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="fil">Filipino</option><option value="zh-CN">中文 (简体)</option><option value="zh-TW">中文 (繁體)</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="sw">Kiswahili</option><option value="am">አማርኛ</option><option value="ha">Hausa</option><option value="yo">Yorùbá</option><option value="ig">Igbo</option><option value="zu">IsiZulu</option><option value="af">Afrikaans</option><option value="my">မြန်မာ</option><option value="km">ខ្មែរ</option><option value="lo">ລາວ</option><option value="mn">Монгол</option></select></div></div></header>
 <main><div class="wrap">
-<h1>La Voix du Dirigeant</h1>
+<h1 class="notranslate" translate="no">La Voix du Dirigeant</h1>
 <p class="deliverable">A produced presence, recurring: profile, content rhythm, network.</p>
 <h2>What it is</h2>
-<p>La Voix du Dirigeant is a produced presence, recurring. The founder's profile is kept current, content is published on a steady rhythm in one persona, and the network is tended, month by month. The package in this home, built around <code>planner.py</code>, generates the weekly slate, the profile-currency checklist and the network-tending log from a founder profile. The deliverable is the published stream itself; there is no end-of-engagement artefact, and none is implied.</p>
+<p>La Voix du Dirigeant is a produced presence, recurring. The founder's profile is kept current, content is published on a steady rhythm in one persona, and the network is tended, month by month. The package in this home, built around <code class="notranslate" translate="no">planner.py</code>, generates the weekly slate, the profile-currency checklist and the network-tending log from a founder profile. The deliverable is the published stream itself; there is no end-of-engagement artefact, and none is implied.</p>
 <h2>The point</h2>
 <p>A founder's presence is an asset that compounds when it is steady and decays when it is sporadic: profiles go stale, publishing stops for months, contacts cool. Producing the presence as a service, with a slate, a currency checklist and a tending log, keeps the founder's voice in the market in one persona without consuming the founder's week.</p>
 <h2>How it works</h2>
@@ -43,5 +46,56 @@
 <p><a href="https://oviainc.github.io/ai-services/#services">All solutions</a></p>
 </div></main>
 <footer class="site"><div class="wrap"><div>OVIA Inc Studio Lab</div><div class="tag">#toyoursatisfaction</div></div></footer>
+<script>
+/* Language policy, OVIA solution pages: the page text is hand-set in English,
+   French and Spanish in the dictionary below and swaps in place; the picker
+   offers 76 languages, the remaining ones translating the whole page
+   automatically through the same mechanism the menus use. */
+(function () {
+  "use strict";
+  var DICT = {"g594": {"en": "La Voix du Dirigeant", "fr": "La Voix du Dirigeant", "es": "La Voix du Dirigeant"}, "g595": {"en": "A produced presence, recurring: profile, content rhythm, network.", "fr": "Une présence produite, récurrente : profil, rythme de contenu, réseau.", "es": "Una presencia producida, recurrente: perfil, ritmo de contenido, red."}, "g2": {"en": "What it is", "fr": "Ce que c'est", "es": "Qué es"}, "g596": {"en": "La Voix du Dirigeant is a produced presence, recurring. The founder's profile is kept current, content is published on a steady rhythm in one persona, and the network is tended, month by month. The package in this home, built around", "fr": "La Voix du Dirigeant est une présence produite, récurrente. Le profil du fondateur est tenu à jour, le contenu est publié à un rythme régulier dans une seule persona, et le réseau est entretenu, mois après mois. Le pack de cette page, construit autour de", "es": "La Voix du Dirigeant es una presencia producida, recurrente. El perfil del fundador se mantiene al día, el contenido se publica a un ritmo regular en una sola persona, y la red se atiende, mes tras mes. El paquete de esta página, construido alrededor de"}, "g597": {"en": ", generates the weekly slate, the profile-currency checklist and the network-tending log from a founder profile. The deliverable is the published stream itself; there is no end-of-engagement artefact, and none is implied.", "fr": ", génère l'ardoise hebdomadaire, la liste de contrôle de l'actualité du profil et le journal d'entretien du réseau à partir d'un profil de fondateur. Le livrable est le flux publié lui-même ; il n'y a aucun artefact de fin d'engagement, et aucun n'est sous-entendu.", "es": ", genera la pizarra semanal, la lista de control de la actualidad del perfil y el registro de atención de la red a partir de un perfil de fundador. El entregable es el propio flujo publicado; no hay ningún artefacto de fin de encargo, y ninguno se da a entender."}, "g5": {"en": "The point", "fr": "L'essentiel", "es": "Lo esencial"}, "g598": {"en": "A founder's presence is an asset that compounds when it is steady and decays when it is sporadic: profiles go stale, publishing stops for months, contacts cool. Producing the presence as a service, with a slate, a currency checklist and a tending log, keeps the founder's voice in the market in one persona without consuming the founder's week.", "fr": "La présence d'un fondateur est un actif qui se compose lorsqu'elle est régulière et qui se dégrade lorsqu'elle est sporadique : les profils vieillissent, la publication s'arrête pendant des mois, les contacts refroidissent. Produire la présence comme un service, avec une ardoise, une liste de contrôle d'actualité et un journal d'entretien, garde la voix du fondateur dans le marché sous une seule persona sans consommer la semaine du fondateur.", "es": "La presencia de un fundador es un activo que se compone cuando es regular y decae cuando es esporádica: los perfiles se quedan obsoletos, la publicación se detiene durante meses, los contactos se enfrían. Producir la presencia como un servicio, con una pizarra, una lista de control de actualidad y un registro de atención, mantiene la voz del fundador en el mercado en una sola persona sin consumir la semana del fundador."}, "g7": {"en": "How it works", "fr": "Comment cela fonctionne", "es": "Cómo funciona"}, "g599": {"en": "Founder profile recorded.", "fr": "Profil du fondateur consigné.", "es": "Perfil del fundador consignado."}, "g600": {"en": "The founder's profile is set down in the fixture shape the planner runs on.", "fr": "Le profil du fondateur est consigné dans la forme de gabarit sur laquelle tourne le planificateur.", "es": "El perfil del fundador se consigna en la forma de plantilla sobre la que funciona el planificador."}, "g601": {"en": "Weekly slate generated.", "fr": "Ardoise hebdomadaire générée.", "es": "Pizarra semanal generada."}, "g602": {"en": "The slate fixes the week's publishing rhythm across the week.", "fr": "L'ardoise fixe le rythme de publication de la semaine sur la semaine.", "es": "La pizarra fija el ritmo de publicación de la semana a lo largo de la semana."}, "g603": {"en": "Profile currency checked.", "fr": "Actualité du profil vérifiée.", "es": "Actualidad del perfil comprobada."}, "g604": {"en": "The checklist runs the currency checks that keep the profile accurate and complete.", "fr": "La liste de contrôle fait tourner les vérifications d'actualité qui gardent le profil exact et complet.", "es": "La lista de control ejecuta las comprobaciones de actualidad que mantienen el perfil exacto y completo."}, "g605": {"en": "Network tended.", "fr": "Réseau entretenu.", "es": "Red atendida."}, "g606": {"en": "The tending log tracks the contacts and the touches the network rhythm requires.", "fr": "Le journal d'entretien suit les contacts et les touches que le rythme du réseau exige.", "es": "El registro de atención sigue los contactos y los toques que el ritmo de la red exige."}, "g607": {"en": "Sign-off stays human.", "fr": "L'approbation reste humaine.", "es": "La aprobación sigue siendo humana."}, "g608": {"en": "Editorial sign-off on every piece stays human by design; the planner schedules and records, it does not publish.", "fr": "L'approbation éditoriale de chaque pièce reste humaine par conception ; le planificateur planifie et consigne, il ne publie pas.", "es": "La aprobación editorial de cada pieza sigue siendo humana por diseño; el planificador planifica y consigna, no publica."}, "g18": {"en": "What the client is told", "fr": "Ce qui est dit au client", "es": "Lo que se dice al cliente"}, "g609": {"en": "The client receives the weekly slate, the profile-currency checklist and the network-tending log, at the package rate recorded in the preserved build note. The defining limit is stated exactly as the delivery map states it: the deliverable is a recurring published stream, a produced service rather than a handed-over artefact.", "fr": "Le client reçoit l'ardoise hebdomadaire, la liste de contrôle de l'actualité du profil et le journal d'entretien du réseau, au tarif du pack consigné dans la note de construction préservée. La limite définissante est énoncée exactement comme la carte de livraison l'énonce : le livrable est un flux publié récurrent, un service produit plutôt qu'un artefact remis.", "es": "El cliente recibe la pizarra semanal, la lista de control de la actualidad del perfil y el registro de atención de la red, a la tarifa del paquete consignada en la nota de construcción preservada. El límite definitorio se enuncia exactamente como lo enuncia el mapa de entrega: el entregable es un flujo publicado recurrente, un servicio producido más que un artefacto entregado."}, "g20": {"en": "Got questions?", "fr": "Des questions ?", "es": "¿Tiene preguntas?"}, "g21": {"en": "All solutions", "fr": "Toutes les solutions", "es": "Todas las soluciones"}, "language": {"en": "Language", "fr": "Langue", "es": "Idioma"}};
+  var LOOKUP = {};
+  Object.keys(DICT).forEach(function (k) {
+    ["en", "fr", "es"].forEach(function (l) { LOOKUP[DICT[k][l]] = k; });
+  });
+  function swapNode(node, target) {
+    var raw = node.nodeValue, trimmed = raw.trim();
+    if (!trimmed) return;
+    var key = LOOKUP[trimmed];
+    if (key) { node.nodeValue = raw.replace(trimmed, DICT[key][target]); }
+  }
+  function applyLang(target) {
+    document.querySelectorAll("header, main, .langbar").forEach(function (scope) {
+      var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (n) {
+          var p = n.parentElement;
+          if (p && (p.closest(".notranslate") || p.closest("code"))) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (n) { swapNode(n, target); });
+    });
+    document.documentElement.setAttribute("lang", target);
+  }
+  var sel = document.getElementById("langPick");
+  if (!sel) return;
+  var start = "en";
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (q && DICT.language[q]) start = q;
+    else { var s = localStorage.getItem("ovia-lang"); if (s && DICT.language[s]) start = s; }
+  } catch (e) {}
+  sel.value = start;
+  if (start !== "en") applyLang(start);
+  sel.addEventListener("change", function () { if (DICT.language[sel.value]) applyLang(sel.value); });
+})();
+</script>
+<div id="google_translate_element" style="display:none"></div>
+<script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:"en",autoDisplay:false},"google_translate_element");}</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<style>.goog-te-banner-frame,.goog-te-gadget-icon{display:none!important}body{top:0!important}.skiptranslate iframe{display:none!important}</style>
+<script>(function(){var sel=document.getElementById("langPick");if(!sel)return;var DICT3={en:1,fr:1,es:1};function setGT(l){var d=new Date();d.setFullYear(d.getFullYear()+1);var exp="expires="+d.toUTCString();if(l){document.cookie="googtrans=/en/"+l+";path=/;"+exp;document.cookie="googtrans=/en/"+l+";path=/;domain="+location.hostname+";"+exp;}else{document.cookie="googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT";document.cookie="googtrans=;path=/;domain="+location.hostname+";expires=Thu, 01 Jan 1970 00:00:00 GMT";}}function gtLang(){var m=document.cookie.match(/googtrans=\/en\/([a-zA-Z-]+)/);return m?m[1]:null;}sel.addEventListener("change",function(){var v=sel.value;try{localStorage.setItem("ovia-lang",v);}catch(e){}if(DICT3[v]){if(gtLang()){setGT(null);location.reload();}}else{setGT(v);location.reload();}});var gl=gtLang();if(gl&&!DICT3[gl])sel.value=gl;else{try{var s=localStorage.getItem("ovia-lang");if(s&&!DICT3[s]&&!gl){setGT(s);location.reload();}}catch(e){}}})();</script>
 </body>
 </html>

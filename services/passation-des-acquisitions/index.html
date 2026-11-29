@@ -20,6 +20,9 @@
   main ol { margin: 0 0 1.1rem; padding-left: 1.4rem; }
   main li { font-size: 1rem; line-height: 1.7; margin-bottom: .55rem; }
   code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .92em; background: #f2f2f2; padding: .08em .35em; border-radius: 4px; }
+  .head-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .langbar { display: flex; align-items: center; gap: .5rem; font-size: .9rem; }
+  .langbar select { font: inherit; padding: .35rem .5rem; border: 1px solid #111; background: #fff; color: #111; max-width: 11rem; }
   a { color: #111; }
   .cta { display: inline-block; border: 1.5px solid #111; padding: .65rem 1.3rem; text-decoration: none; font-weight: 700; }
   footer.site { border-top: 1px solid #e5e5e5; padding: 2rem 0 2.4rem; margin-top: 2rem; text-align: center; color: #666; font-size: .88rem; }
@@ -27,12 +30,12 @@
 </style>
 </head>
 <body>
-<header class="site"><div class="wrap"><a href="https://oviainc.github.io/ai-services/"><img src="../../assets/ovia-inc-logo.webp" alt="OVIA Inc Studio Lab"></a></div></header>
+<header class="site"><div class="wrap head-row"><a href="https://oviainc.github.io/ai-services/"><img src="../../assets/ovia-inc-logo.webp" alt="OVIA Inc Studio Lab"></a><div class="langbar notranslate" translate="no"><label for="langPick">Language</label><select id="langPick" aria-label="Choose your language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="sv">Svenska</option><option value="nb">Norsk</option><option value="da">Dansk</option><option value="fi">Suomi</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="sk">Slovenčina</option><option value="sl">Slovenščina</option><option value="hr">Hrvatski</option><option value="sr">Srpski</option><option value="uk">Українська</option><option value="ru">Русский</option><option value="bg">Български</option><option value="el">Ελληνικά</option><option value="tr">Türkçe</option><option value="ro">Română</option><option value="hu">Magyar</option><option value="et">Eesti</option><option value="lv">Latviešu</option><option value="lt">Lietuvių</option><option value="ga">Gaeilge</option><option value="cy">Cymraeg</option><option value="is">Íslenska</option><option value="ca">Català</option><option value="eu">Euskara</option><option value="gl">Galego</option><option value="sq">Shqip</option><option value="mk">Македонски</option><option value="az">Azərbaycan</option><option value="ka">ქართული</option><option value="hy">Հայերեն</option><option value="kk">Қазақша</option><option value="uz">Oʻzbek</option><option value="ar">العربية</option><option value="he">עברית</option><option value="fa">فارسی</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="pa">ਪੰਜਾਬੀ</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="ml">മലയാളം</option><option value="mr">मराठी</option><option value="gu">ગુજરાતી</option><option value="kn">ಕನ್ನಡ</option><option value="ne">नेपाली</option><option value="si">සිංහල</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="fil">Filipino</option><option value="zh-CN">中文 (简体)</option><option value="zh-TW">中文 (繁體)</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="sw">Kiswahili</option><option value="am">አማርኛ</option><option value="ha">Hausa</option><option value="yo">Yorùbá</option><option value="ig">Igbo</option><option value="zu">IsiZulu</option><option value="af">Afrikaans</option><option value="my">မြန်မာ</option><option value="km">ខ្មែរ</option><option value="lo">ລາວ</option><option value="mn">Монгол</option></select></div></div></header>
 <main><div class="wrap">
-<h1>La Passation des Acquisitions</h1>
+<h1 class="notranslate" translate="no">La Passation des Acquisitions</h1>
 <p class="deliverable">A six-week integration artefact set per acquired site.</p>
 <h2>What it is</h2>
-<p>La Passation des Acquisitions is a six-week integration artefact set for each acquired site: an integration checklist, a records transfer log, a staff runbook and an integration report, with thirty days of cover after handover included in the fee. The generator in this home, <code>integration_generator.py</code>, produces the set week by week from an acquired-site profile.</p>
+<p>La Passation des Acquisitions is a six-week integration artefact set for each acquired site: an integration checklist, a records transfer log, a staff runbook and an integration report, with thirty days of cover after handover included in the fee. The generator in this home, <code class="notranslate" translate="no">integration_generator.py</code>, produces the set week by week from an acquired-site profile.</p>
 <h2>The point</h2>
 <p>Acquisitions fail in the handover more often than in the negotiation: records that never fully move, numbers that change without warning, staff left without a runbook for the systems they inherit. A fixed artefact set across a fixed six weeks makes the integration inspectable while it happens, and the thirty days of cover afterwards catch what the transfer missed.</p>
 <h2>How it works</h2>
@@ -43,5 +46,56 @@
 <p><a href="https://oviainc.github.io/ai-services/#services">All solutions</a></p>
 </div></main>
 <footer class="site"><div class="wrap"><div>OVIA Inc Studio Lab</div><div class="tag">#toyoursatisfaction</div></div></footer>
+<script>
+/* Language policy, OVIA solution pages: the page text is hand-set in English,
+   French and Spanish in the dictionary below and swaps in place; the picker
+   offers 76 languages, the remaining ones translating the whole page
+   automatically through the same mechanism the menus use. */
+(function () {
+  "use strict";
+  var DICT = {"g455": {"en": "La Passation des Acquisitions", "fr": "La Passation des Acquisitions", "es": "La Passation des Acquisitions"}, "g456": {"en": "A six-week integration artefact set per acquired site.", "fr": "Un ensemble d'artefacts d'intégration de six semaines par site acquis.", "es": "Un conjunto de artefactos de integración de seis semanas por sitio adquirido."}, "g2": {"en": "What it is", "fr": "Ce que c'est", "es": "Qué es"}, "g457": {"en": "La Passation des Acquisitions is a six-week integration artefact set for each acquired site: an integration checklist, a records transfer log, a staff runbook and an integration report, with thirty days of cover after handover included in the fee. The generator in this home,", "fr": "La Passation des Acquisitions est un ensemble d'artefacts d'intégration de six semaines pour chaque site acquis: une liste de contrôle d'intégration, un journal de transfert des dossiers, un manuel d'exploitation pour le personnel et un rapport d'intégration, avec trente jours de couverture après la passation inclus dans les frais. Le générateur de cette page,", "es": "La Passation des Acquisitions es un conjunto de artefactos de integración de seis semanas para cada sitio adquirido: una lista de verificación de integración, un registro de transferencia de expedientes, un manual de operación para el personal y un informe de integración, con treinta días de cobertura tras la entrega incluidos en la tarifa. El generador de esta página,"}, "g458": {"en": ", produces the set week by week from an acquired-site profile.", "fr": ", produit l'ensemble semaine par semaine à partir d'un profil du site acquis.", "es": ", produce el conjunto semana a semana a partir de un perfil del sitio adquirido."}, "g5": {"en": "The point", "fr": "L'essentiel", "es": "Lo esencial"}, "g459": {"en": "Acquisitions fail in the handover more often than in the negotiation: records that never fully move, numbers that change without warning, staff left without a runbook for the systems they inherit. A fixed artefact set across a fixed six weeks makes the integration inspectable while it happens, and the thirty days of cover afterwards catch what the transfer missed.", "fr": "Les acquisitions échouent dans la passation plus souvent que dans la négociation: des dossiers qui ne se transfèrent jamais entièrement, des chiffres qui changent sans avertissement, un personnel laissé sans manuel pour les systèmes dont il hérite. Un ensemble d'artefacts fixe sur six semaines fixes rend l'intégration inspectable pendant qu'elle se déroule, et les trente jours de couverture qui suivent rattrapent ce que le transfert a manqué.", "es": "Las adquisiciones fracasan en la entrega más a menudo que en la negociación: expedientes que nunca se transfieren por completo, cifras que cambian sin aviso, personal que queda sin manual para los sistemas que hereda. Un conjunto de artefactos fijo a lo largo de seis semanas fijas hace la integración inspeccionable mientras ocurre, y los treinta días de cobertura posteriores recogen lo que la transferencia pasó por alto."}, "g7": {"en": "How it works", "fr": "Comment cela fonctionne", "es": "Cómo funciona"}, "g460": {"en": "Site profile recorded.", "fr": "Profil du site consigné.", "es": "Perfil del sitio registrado."}, "g461": {"en": "The acquired site's profile states the numbers to preserve, the record counts and the staff count.", "fr": "Le profil du site acquis énonce les chiffres à préserver, les nombres de dossiers et l'effectif du personnel.", "es": "El perfil del sitio adquirido enuncia las cifras a preservar, los conteos de expedientes y el número de personal."}, "g462": {"en": "Checklist generated.", "fr": "Liste de contrôle générée.", "es": "Lista de verificación generada."}, "g463": {"en": "The integration checklist lays the six weeks out stage by stage.", "fr": "La liste de contrôle d'intégration déroule les six semaines étape par étape.", "es": "La lista de verificación de integración despliega las seis semanas etapa por etapa."}, "g464": {"en": "Transfer logged.", "fr": "Transfert journalisé.", "es": "Transferencia registrada."}, "g465": {"en": "The records transfer log tracks what moves, as it moves.", "fr": "Le journal de transfert des dossiers suit ce qui se déplace, au fur et à mesure.", "es": "El registro de transferencia de expedientes sigue lo que se mueve, a medida que se mueve."}, "g466": {"en": "Runbook issued.", "fr": "Manuel d'exploitation émis.", "es": "Manual de operación emitido."}, "g467": {"en": "The runbook skeleton gives the incoming staff the site's routines in writing.", "fr": "Le squelette du manuel donne au personnel entrant les routines du site par écrit.", "es": "El esqueleto del manual entrega al personal entrante las rutinas del sitio por escrito."}, "g468": {"en": "Report and cover.", "fr": "Rapport et couverture.", "es": "Informe y cobertura."}, "g469": {"en": "The integration report skeleton closes the six weeks and carries the thirty-days-cover note. Stage sign-offs remain the client's own act, human by design.", "fr": "Le squelette du rapport d'intégration clôt les six semaines et porte la note des trente jours de couverture. Les validations d'étape restent l'acte propre du client, humaines par conception.", "es": "El esqueleto del informe de integración cierra las seis semanas y lleva la nota de los treinta días de cobertura. Las aprobaciones de etapa siguen siendo acto propio del cliente, humanas por diseño."}, "g18": {"en": "What the client is told", "fr": "Ce qui est dit au client", "es": "Lo que se dice al cliente"}, "g470": {"en": "The client receives the four artefacts in writing. Pricing appears in the written quote on a live engagement only; the shapes recorded in the README are not restated here. The stated limit: a live integration fills its counts from the real transfer, never from the fixture, and the generator produces the artefact set, not the integration itself.", "fr": "Le client reçoit les quatre artefacts par écrit. Les prix n'apparaissent que dans le devis écrit d'un engagement réel; les formes consignées dans le README ne sont pas reprises ici. La limite énoncée: une intégration réelle remplit ses nombres à partir du transfert réel, jamais à partir des données fictives, et le générateur produit l'ensemble d'artefacts, non l'intégration elle-même.", "es": "El cliente recibe los cuatro artefactos por escrito. Los precios aparecen solo en la cotización escrita de un compromiso real; las formas consignadas en el README no se repiten aquí. El límite enunciado: una integración real completa sus conteos a partir de la transferencia real, nunca a partir de los datos ficticios, y el generador produce el conjunto de artefactos, no la integración en sí."}, "g20": {"en": "Got questions?", "fr": "Des questions ?", "es": "¿Tiene preguntas?"}, "g21": {"en": "All solutions", "fr": "Toutes les solutions", "es": "Todas las soluciones"}, "language": {"en": "Language", "fr": "Langue", "es": "Idioma"}};
+  var LOOKUP = {};
+  Object.keys(DICT).forEach(function (k) {
+    ["en", "fr", "es"].forEach(function (l) { LOOKUP[DICT[k][l]] = k; });
+  });
+  function swapNode(node, target) {
+    var raw = node.nodeValue, trimmed = raw.trim();
+    if (!trimmed) return;
+    var key = LOOKUP[trimmed];
+    if (key) { node.nodeValue = raw.replace(trimmed, DICT[key][target]); }
+  }
+  function applyLang(target) {
+    document.querySelectorAll("header, main, .langbar").forEach(function (scope) {
+      var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (n) {
+          var p = n.parentElement;
+          if (p && (p.closest(".notranslate") || p.closest("code"))) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (n) { swapNode(n, target); });
+    });
+    document.documentElement.setAttribute("lang", target);
+  }
+  var sel = document.getElementById("langPick");
+  if (!sel) return;
+  var start = "en";
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (q && DICT.language[q]) start = q;
+    else { var s = localStorage.getItem("ovia-lang"); if (s && DICT.language[s]) start = s; }
+  } catch (e) {}
+  sel.value = start;
+  if (start !== "en") applyLang(start);
+  sel.addEventListener("change", function () { if (DICT.language[sel.value]) applyLang(sel.value); });
+})();
+</script>
+<div id="google_translate_element" style="display:none"></div>
+<script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:"en",autoDisplay:false},"google_translate_element");}</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<style>.goog-te-banner-frame,.goog-te-gadget-icon{display:none!important}body{top:0!important}.skiptranslate iframe{display:none!important}</style>
+<script>(function(){var sel=document.getElementById("langPick");if(!sel)return;var DICT3={en:1,fr:1,es:1};function setGT(l){var d=new Date();d.setFullYear(d.getFullYear()+1);var exp="expires="+d.toUTCString();if(l){document.cookie="googtrans=/en/"+l+";path=/;"+exp;document.cookie="googtrans=/en/"+l+";path=/;domain="+location.hostname+";"+exp;}else{document.cookie="googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT";document.cookie="googtrans=;path=/;domain="+location.hostname+";expires=Thu, 01 Jan 1970 00:00:00 GMT";}}function gtLang(){var m=document.cookie.match(/googtrans=\/en\/([a-zA-Z-]+)/);return m?m[1]:null;}sel.addEventListener("change",function(){var v=sel.value;try{localStorage.setItem("ovia-lang",v);}catch(e){}if(DICT3[v]){if(gtLang()){setGT(null);location.reload();}}else{setGT(v);location.reload();}});var gl=gtLang();if(gl&&!DICT3[gl])sel.value=gl;else{try{var s=localStorage.getItem("ovia-lang");if(s&&!DICT3[s]&&!gl){setGT(s);location.reload();}}catch(e){}}})();</script>
 </body>
 </html>

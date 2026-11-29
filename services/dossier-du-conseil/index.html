@@ -20,6 +20,9 @@
   main ol { margin: 0 0 1.1rem; padding-left: 1.4rem; }
   main li { font-size: 1rem; line-height: 1.7; margin-bottom: .55rem; }
   code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .92em; background: #f2f2f2; padding: .08em .35em; border-radius: 4px; }
+  .head-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .langbar { display: flex; align-items: center; gap: .5rem; font-size: .9rem; }
+  .langbar select { font: inherit; padding: .35rem .5rem; border: 1px solid #111; background: #fff; color: #111; max-width: 11rem; }
   a { color: #111; }
   .cta { display: inline-block; border: 1.5px solid #111; padding: .65rem 1.3rem; text-decoration: none; font-weight: 700; }
   footer.site { border-top: 1px solid #e5e5e5; padding: 2rem 0 2.4rem; margin-top: 2rem; text-align: center; color: #666; font-size: .88rem; }
@@ -27,12 +30,12 @@
 </style>
 </head>
 <body>
-<header class="site"><div class="wrap"><a href="https://oviainc.github.io/ai-services/"><img src="../../assets/ovia-inc-logo.webp" alt="OVIA Inc Studio Lab"></a></div></header>
+<header class="site"><div class="wrap head-row"><a href="https://oviainc.github.io/ai-services/"><img src="../../assets/ovia-inc-logo.webp" alt="OVIA Inc Studio Lab"></a><div class="langbar notranslate" translate="no"><label for="langPick">Language</label><select id="langPick" aria-label="Choose your language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="sv">Svenska</option><option value="nb">Norsk</option><option value="da">Dansk</option><option value="fi">Suomi</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="sk">Slovenčina</option><option value="sl">Slovenščina</option><option value="hr">Hrvatski</option><option value="sr">Srpski</option><option value="uk">Українська</option><option value="ru">Русский</option><option value="bg">Български</option><option value="el">Ελληνικά</option><option value="tr">Türkçe</option><option value="ro">Română</option><option value="hu">Magyar</option><option value="et">Eesti</option><option value="lv">Latviešu</option><option value="lt">Lietuvių</option><option value="ga">Gaeilge</option><option value="cy">Cymraeg</option><option value="is">Íslenska</option><option value="ca">Català</option><option value="eu">Euskara</option><option value="gl">Galego</option><option value="sq">Shqip</option><option value="mk">Македонски</option><option value="az">Azərbaycan</option><option value="ka">ქართული</option><option value="hy">Հայերեն</option><option value="kk">Қазақша</option><option value="uz">Oʻzbek</option><option value="ar">العربية</option><option value="he">עברית</option><option value="fa">فارسی</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="pa">ਪੰਜਾਬੀ</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="ml">മലയാളം</option><option value="mr">मराठी</option><option value="gu">ગુજરાતી</option><option value="kn">ಕನ್ನಡ</option><option value="ne">नेपाली</option><option value="si">සිංහල</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="fil">Filipino</option><option value="zh-CN">中文 (简体)</option><option value="zh-TW">中文 (繁體)</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="sw">Kiswahili</option><option value="am">አማርኛ</option><option value="ha">Hausa</option><option value="yo">Yorùbá</option><option value="ig">Igbo</option><option value="zu">IsiZulu</option><option value="af">Afrikaans</option><option value="my">မြန်မာ</option><option value="km">ខ្មែរ</option><option value="lo">ລາວ</option><option value="mn">Монгол</option></select></div></div></header>
 <main><div class="wrap">
-<h1>Le Dossier du Conseil</h1>
+<h1 class="notranslate" translate="no">Le Dossier du Conseil</h1>
 <p class="deliverable">The board pack, assembled ahead of every sitting.</p>
 <h2>What it is</h2>
-<p>Le Dossier du Conseil is the board pack, assembled ahead of every sitting. Agendas are prepared with their papers, minutes are recorded, and decisions and outcomes are tracked between meetings in a decision tracker that the next pack opens with. The assembler in this home, <code>assembler.py</code>, builds the pack and the tracker from the organisation's board data.</p>
+<p>Le Dossier du Conseil is the board pack, assembled ahead of every sitting. Agendas are prepared with their papers, minutes are recorded, and decisions and outcomes are tracked between meetings in a decision tracker that the next pack opens with. The assembler in this home, <code class="notranslate" translate="no">assembler.py</code>, builds the pack and the tracker from the organisation's board data.</p>
 <h2>The point</h2>
 <p>Boards lose their value in the gaps: packs that arrive late or incomplete, decisions taken at one sitting and never followed at the next. Directors cannot govern from fragments. A pack assembled ahead of the sitting, opening with the state of every open decision, keeps the board's memory continuous and its time spent on decisions rather than reconstruction.</p>
 <h2>How it works</h2>
@@ -43,5 +46,56 @@
 <p><a href="https://oviainc.github.io/ai-services/#services">All solutions</a></p>
 </div></main>
 <footer class="site"><div class="wrap"><div>OVIA Inc Studio Lab</div><div class="tag">#toyoursatisfaction</div></div></footer>
+<script>
+/* Language policy, OVIA solution pages: the page text is hand-set in English,
+   French and Spanish in the dictionary below and swaps in place; the picker
+   offers 76 languages, the remaining ones translating the whole page
+   automatically through the same mechanism the menus use. */
+(function () {
+  "use strict";
+  var DICT = {"g258": {"en": "Le Dossier du Conseil", "fr": "Le Dossier du Conseil", "es": "Le Dossier du Conseil"}, "g259": {"en": "The board pack, assembled ahead of every sitting.", "fr": "Le dossier du conseil, assemblé avant chaque séance.", "es": "El paquete del consejo, montado antes de cada sesión."}, "g2": {"en": "What it is", "fr": "Ce que c'est", "es": "Qué es"}, "g260": {"en": "Le Dossier du Conseil is the board pack, assembled ahead of every sitting. Agendas are prepared with their papers, minutes are recorded, and decisions and outcomes are tracked between meetings in a decision tracker that the next pack opens with. The assembler in this home,", "fr": "Le Dossier du Conseil est le dossier du conseil d'administration, assemblé avant chaque séance. Les ordres du jour sont préparés avec leurs documents, les procès-verbaux sont consignés, et les décisions et leurs résultats sont suivis entre les réunions dans un suivi des décisions par lequel le dossier suivant s'ouvre. L'assembleur de cette page,", "es": "Le Dossier du Conseil es el paquete del consejo de administración, montado antes de cada sesión. Las agendas se preparan con sus documentos, las actas se registran, y las decisiones y los resultados se siguen entre reuniones en un rastreador de decisiones con el que se abre el paquete siguiente. El ensamblador de esta página,"}, "g261": {"en": ", builds the pack and the tracker from the organisation's board data.", "fr": ", construit le dossier et le suivi à partir des données du conseil de l'organisation.", "es": ", construye el paquete y el rastreador a partir de los datos del consejo de la organización."}, "g5": {"en": "The point", "fr": "L'essentiel", "es": "Lo esencial"}, "g262": {"en": "Boards lose their value in the gaps: packs that arrive late or incomplete, decisions taken at one sitting and never followed at the next. Directors cannot govern from fragments. A pack assembled ahead of the sitting, opening with the state of every open decision, keeps the board's memory continuous and its time spent on decisions rather than reconstruction.", "fr": "Les conseils perdent leur valeur dans les intervalles : des dossiers qui arrivent tard ou incomplets, des décisions prises à une séance et jamais suivies à la suivante. Les administrateurs ne peuvent pas gouverner à partir de fragments. Un dossier assemblé avant la séance, s'ouvrant sur l'état de chaque décision ouverte, garde la mémoire du conseil continue et son temps consacré aux décisions plutôt qu'à la reconstruction.", "es": "Los consejos pierden su valor en los huecos: paquetes que llegan tarde o incompletos, decisiones tomadas en una sesión y nunca seguidas en la siguiente. Los consejeros no pueden gobernar desde fragmentos. Un paquete montado antes de la sesión, que se abre con el estado de cada decisión abierta, mantiene continua la memoria del consejo y su tiempo dedicado a las decisiones en lugar de a la reconstrucción."}, "g7": {"en": "How it works", "fr": "Comment cela fonctionne", "es": "Cómo funciona"}, "g263": {"en": "Board data recorded.", "fr": "Données du conseil consignées.", "es": "Datos del consejo registrados."}, "g264": {"en": "Agenda items, previous minutes and standing decisions are set down in the board file.", "fr": "Les points à l'ordre du jour, les procès-verbaux précédents et les décisions permanentes sont consignés dans le dossier du conseil.", "es": "Los puntos del orden del día, las actas anteriores y las decisiones permanentes se consignan en el expediente del consejo."}, "g265": {"en": "Pack assembled.", "fr": "Dossier assemblé.", "es": "Paquete reunido."}, "g266": {"en": "The assembler writes the board pack ahead of the sitting: agenda items with papers, the decisions sought and their owners.", "fr": "L'assembleur compose le dossier du conseil avant la séance : les points à l'ordre du jour avec leurs documents, les décisions demandées et leurs responsables.", "es": "El ensamblador compone el paquete del consejo antes de la sesión: los puntos del orden del día con sus documentos, las decisiones solicitadas y sus responsables."}, "g267": {"en": "Sitting held.", "fr": "Séance tenue.", "es": "Sesión celebrada."}, "g268": {"en": "Minutes-taking at the sitting and the organisation's own approvals stay human; the pack supports them, it does not replace them.", "fr": "La prise des procès-verbaux pendant la séance et les approbations propres à l'organisation restent humaines ; le dossier les appuie, il ne les remplace pas.", "es": "La redacción de las actas durante la sesión y las aprobaciones propias de la organización siguen siendo humanas; el paquete las apoya, no las sustituye."}, "g269": {"en": "Tracker updated.", "fr": "Suivi mis à jour.", "es": "Registro actualizado."}, "g270": {"en": "Between meetings the decision tracker records each decision's state: closed, awaiting written approval, or returning to the agenda.", "fr": "Entre les réunions, le registre de suivi consigne l'état de chaque décision : close, en attente d'une approbation écrite, ou de retour à l'ordre du jour.", "es": "Entre reuniones, el registro de seguimiento anota el estado de cada decisión: cerrada, en espera de una aprobación escrita, o de vuelta en el orden del día."}, "g271": {"en": "Next pack opens with the tracker.", "fr": "Le dossier suivant s'ouvre sur le registre.", "es": "El paquete siguiente se abre con el registro."}, "g272": {"en": "Continuity is structural: every new pack begins from the tracker the last cycle produced.", "fr": "La continuité est structurelle : chaque nouveau dossier part du registre que le cycle précédent a produit.", "es": "La continuidad es estructural: cada paquete nuevo parte del registro que produjo el ciclo anterior."}, "g18": {"en": "What the client is told", "fr": "Ce qui est dit au client", "es": "Lo que se dice al cliente"}, "g273": {"en": "The client receives the assembled board pack and the between-meetings decision tracker, at a monthly rate per organisation quoted in writing. The limit is stated in the home: per-organisation tailoring, standing orders, quorum rules and filing duties, is engagement configuration, not something this core claims.", "fr": "Le client reçoit le dossier du conseil assemblé et le registre de suivi des décisions entre les réunions, à un tarif mensuel par organisation, indiqué par écrit. La limite est énoncée dans la page : l'adaptation par organisation, les règlements intérieurs, les règles de quorum et les obligations de dépôt relèvent de la configuration de l'engagement, et non de ce que ce noyau prétend offrir.", "es": "El cliente recibe el paquete del consejo reunido y el registro de seguimiento de decisiones entre reuniones, a una tarifa mensual por organización indicada por escrito. El límite se enuncia en la página: la adaptación por organización, los reglamentos internos, las reglas de cuórum y las obligaciones de registro forman parte de la configuración del compromiso, no de lo que este núcleo afirma ofrecer."}, "g20": {"en": "Got questions?", "fr": "Des questions ?", "es": "¿Tiene preguntas?"}, "g21": {"en": "All solutions", "fr": "Toutes les solutions", "es": "Todas las soluciones"}, "language": {"en": "Language", "fr": "Langue", "es": "Idioma"}};
+  var LOOKUP = {};
+  Object.keys(DICT).forEach(function (k) {
+    ["en", "fr", "es"].forEach(function (l) { LOOKUP[DICT[k][l]] = k; });
+  });
+  function swapNode(node, target) {
+    var raw = node.nodeValue, trimmed = raw.trim();
+    if (!trimmed) return;
+    var key = LOOKUP[trimmed];
+    if (key) { node.nodeValue = raw.replace(trimmed, DICT[key][target]); }
+  }
+  function applyLang(target) {
+    document.querySelectorAll("header, main, .langbar").forEach(function (scope) {
+      var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (n) {
+          var p = n.parentElement;
+          if (p && (p.closest(".notranslate") || p.closest("code"))) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (n) { swapNode(n, target); });
+    });
+    document.documentElement.setAttribute("lang", target);
+  }
+  var sel = document.getElementById("langPick");
+  if (!sel) return;
+  var start = "en";
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (q && DICT.language[q]) start = q;
+    else { var s = localStorage.getItem("ovia-lang"); if (s && DICT.language[s]) start = s; }
+  } catch (e) {}
+  sel.value = start;
+  if (start !== "en") applyLang(start);
+  sel.addEventListener("change", function () { if (DICT.language[sel.value]) applyLang(sel.value); });
+})();
+</script>
+<div id="google_translate_element" style="display:none"></div>
+<script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:"en",autoDisplay:false},"google_translate_element");}</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<style>.goog-te-banner-frame,.goog-te-gadget-icon{display:none!important}body{top:0!important}.skiptranslate iframe{display:none!important}</style>
+<script>(function(){var sel=document.getElementById("langPick");if(!sel)return;var DICT3={en:1,fr:1,es:1};function setGT(l){var d=new Date();d.setFullYear(d.getFullYear()+1);var exp="expires="+d.toUTCString();if(l){document.cookie="googtrans=/en/"+l+";path=/;"+exp;document.cookie="googtrans=/en/"+l+";path=/;domain="+location.hostname+";"+exp;}else{document.cookie="googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT";document.cookie="googtrans=;path=/;domain="+location.hostname+";expires=Thu, 01 Jan 1970 00:00:00 GMT";}}function gtLang(){var m=document.cookie.match(/googtrans=\/en\/([a-zA-Z-]+)/);return m?m[1]:null;}sel.addEventListener("change",function(){var v=sel.value;try{localStorage.setItem("ovia-lang",v);}catch(e){}if(DICT3[v]){if(gtLang()){setGT(null);location.reload();}}else{setGT(v);location.reload();}});var gl=gtLang();if(gl&&!DICT3[gl])sel.value=gl;else{try{var s=localStorage.getItem("ovia-lang");if(s&&!DICT3[s]&&!gl){setGT(s);location.reload();}}catch(e){}}})();</script>
 </body>
 </html>
