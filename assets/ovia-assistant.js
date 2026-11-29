@@ -16,14 +16,14 @@
         send: "Send",
         privacy: "Nothing typed here is sent anywhere. Answers are produced on your device.",
         welcome: "OVIA is a studio and a lab that designs, builds and runs technology for anyone, in any domain: technology that answers, learns, creates, immerses, protects and lasts, all of it managed end to end. Welcome. Ask about the offerings, the method, or pricing, or choose a topic.",
-        fallback: "All we know is OVIA. Ask about the offerings, the method, or pricing, or use the contact section, which reaches the studio and the lab directly.",
+        fallback: "All we know is OVIA. Ask about the offerings, the method, or pricing, or use the contact section, which reaches the studio and the lab directly.", clarify: "Say it in a few words: a need, the name of a service or a solution, or pricing, the method, contact.",
         contactBtn: "Go to the contact section",
         chips: ["Offerings", "Pricing", "The method", "Carte Blanche", "Contact"]
       },
       intents: [
         { id: "pricing", k: ["price", "pricing", "cost", "how much", "rate", "rates", "fee", "fees", "quote", "expensive", "budget"],
           a: "OVIA is premium by design, and every engagement is priced the same way: it opens with an audit at $495, credited in full against a first engagement. The audit produces a written plan at a fixed price, before anything starts. There is no public price list, because no two operations are the same. Every serious inquiry is answered within one business day.", contact: true },
-        { id: "audit", k: ["audit", "assessment", "diagnostic"],
+        { id: "audit", k: ["audit", "assessment", "diagnostic", "how to start", "how do we start", "get started"],
           a: "The audit is the front door. Your operation is examined as it runs today, and the findings come back as a written plan: what will be done, how long the work takes, and what the work costs, at a fixed price. The audit fee is $495, credited in full against a first engagement.", contact: true },
         { id: "agents", k: ["agent", "agents", "reception", "front desk", "booking", "bookings", "follow up", "follow-up", "after hours", "phone", "calls", "messages answered"],
           a: "Agents and autonomous workflows. Your front desk, follow-up and bookings, handled every day, to your rules: calls and messages answered, appointments booked, quotes and invoices followed up. The agents understand everyday language and answer on the spot. Configured on your own tools, evaluated before launch, and scored in live operation. Deliverable: configured agents on your own tools, managed daily, with a person able to step in at any point.", contact: true },
@@ -41,7 +41,7 @@
           a: "Carte Blanche. The whole operation as one engagement: the front desk, the alerts, the presence and the underpinnings, conceived, gathered and run end to end by the studio and the lab. Every engagement opens with an audit, proceeds on a written plan at a fixed price, and is managed as a running, measured system.", contact: true },
         { id: "offerings", k: ["offering", "offerings", "service", "services", "what do you do", "what can you do", "help with", "offer"],
           a: "What is offered, in full. Six offerings, one operation. Agents and autonomous workflows: your front desk, follow-up and bookings handled every day. Machine learning, in production: warnings drawn from your own records. Products people actually use: storefronts, booking flows and internal screens, engineered to a written specification. Immersive and connected: simulation used as evidence before anything is built. Cloud, security and IT: infrastructure under continuous verification, backups restore tested. Sustainable design: design reduced to a documented system. Carte Blanche gathers the whole operation into one engagement. Every engagement opens with an audit and runs as a managed system. Ask about any offering by name for the full detail.", contact: true },
-        { id: "method", k: ["method", "process", "how do you work", "how it works", "steps", "start", "begin", "timeline", "how long"],
+        { id: "method", k: ["method", "process", "how do you work", "how does it work", "how it works", "steps", "start", "begin", "timeline", "how long"],
           a: "Every engagement opens with an audit, proceeds on a written plan at a fixed price, and runs as a managed system. Nothing is handed over and hoped for. Timing is set in the written plan, before anything starts." },
         { id: "safeguards", k: ["safeguard", "safeguards", "privacy", "my data", "safe", "confidential", "trust", "own my", "ownership"],
           a: "All of the benefit, with the safeguards built in. Your data stays yours: your information is used only for your business, never shared, and never used to help anyone else, and who owns what is agreed in plain writing before anything starts. You can always see what your helper did, and why; a person can check it, correct it or step in at any time. How client data and AI tools are handled is documented in full on the Privacy and AI Transparency page.",
@@ -110,7 +110,7 @@
         send: "Envoyer",
         privacy: "Rien de ce qui est tapé ici n'est envoyé nulle part. Les réponses sont produites sur votre appareil.",
         welcome: "OVIA est un studio et un laboratoire qui conçoit, construit et exploite la technologie pour tout le monde, dans tout domaine : une technologie qui répond, apprend, crée, immerge, protège et dure, le tout géré de bout en bout. Bienvenue. Posez une question sur les offres, la méthode ou les tarifs, ou choisissez un sujet.",
-        fallback: "Tout ce que nous connaissons, c'est OVIA. Posez une question sur les offres, la méthode ou les tarifs, ou utilisez la section contact, qui joint directement le studio et le laboratoire.",
+        fallback: "Tout ce que nous connaissons, c'est OVIA. Posez une question sur les offres, la méthode ou les tarifs, ou utilisez la section contact, qui joint directement le studio et le laboratoire.", clarify: "Dites-le en quelques mots: un besoin, le nom d'un service ou d'une solution, ou les tarifs, la méthode, le contact.",
         contactBtn: "Aller à la section contact",
         chips: ["Offres", "Tarifs", "La méthode", "Carte Blanche", "Contact"]
       },
@@ -165,7 +165,7 @@
         send: "Enviar",
         privacy: "Nada de lo que se escribe aquí se envía a ninguna parte. Las respuestas se producen en su dispositivo.",
         welcome: "OVIA es un estudio y un laboratorio que diseña, construye y opera tecnología para cualquiera, en cualquier dominio: tecnología que responde, aprende, crea, sumerge, protege y perdura, todo ello gestionado de principio a fin. Bienvenido. Pregunte por las ofertas, el método o los precios, o elija un tema.",
-        fallback: "Todo lo que conocemos es OVIA. Pregunte por las ofertas, el método o los precios, o use la sección de contacto, que llega directamente al estudio y al laboratorio.",
+        fallback: "Todo lo que conocemos es OVIA. Pregunte por las ofertas, el método o los precios, o use la sección de contacto, que llega directamente al estudio y al laboratorio.", clarify: "Dígalo en pocas palabras: una necesidad, el nombre de un servicio o una solución, o los precios, el método, el contacto.",
         contactBtn: "Ir a la sección de contacto",
         chips: ["Ofertas", "Precios", "El método", "Carte Blanche", "Contacto"]
       },
@@ -222,7 +222,7 @@
     pt: { ui: { open: "Perguntas?", title: "OVIA Inc Studio Lab", placeholder: "Ofertas, método, preços", send: "Enviar",
       privacy: "Nada do que é escrito aqui é enviado para lado nenhum. As respostas são produzidas no seu dispositivo.",
       welcome: "A OVIA é um estúdio e um laboratório que desenha, constrói e opera tecnologia para qualquer pessoa, em qualquer domínio: tecnologia que responde, aprende, cria, envolve, protege e dura, tudo gerido de ponta a ponta. Bem-vindo. Pergunte pelas ofertas, pelo método ou pelos preços, ou escolha um tema.",
-      fallback: "Tudo o que conhecemos é a OVIA. Pergunte pelas ofertas, pelo método ou pelos preços, ou use a secção de contacto, que chega diretamente ao estúdio e ao laboratório.",
+      fallback: "Tudo o que conhecemos é a OVIA. Pergunte pelas ofertas, pelo método ou pelos preços, ou use a secção de contacto, que chega diretamente ao estúdio e ao laboratório.", clarify: "Diga em poucas palavras: uma necessidade, o nome de um serviço ou de uma solução, ou preços, o método, o contacto.",
       contactBtn: "Ir para a secção de contacto", chips: ["Ofertas", "Preços", "O método", "Carte Blanche", "Contacto"] },
       intents: [
         { id: "pricing", k: ["preco", "precos", "custo", "custa", "quanto", "tarifa", "orcamento", "caro"], a: "A OVIA é premium por desenho, e cada trabalho é cotado da mesma maneira: abre com uma auditoria de 495 $, creditada por inteiro num primeiro trabalho. A auditoria produz um plano escrito a preço fixo, antes de qualquer coisa começar. Não há lista pública de preços, porque nenhuma operação é igual a outra. Cada pedido sério recebe resposta num dia útil.", contact: true },
@@ -236,7 +236,7 @@
     de: { ui: { open: "Fragen?", title: "OVIA Inc Studio Lab", placeholder: "Angebote, Methode, Preise", send: "Senden",
       privacy: "Nichts, was hier geschrieben wird, wird irgendwohin gesendet. Die Antworten werden auf Ihrem Gerät erzeugt.",
       welcome: "OVIA ist ein Studio und ein Labor, das Technologie für jeden und in jedem Bereich entwirft, baut und betreibt: Technologie, die antwortet, lernt, schafft, eintauchen lässt, schützt und Bestand hat, alles von Anfang bis Ende betreut. Willkommen. Fragen Sie nach den Angeboten, der Methode oder den Preisen, oder wählen Sie ein Thema.",
-      fallback: "Alles, was wir kennen, ist OVIA. Fragen Sie nach den Angeboten, der Methode oder den Preisen, oder nutzen Sie den Kontaktbereich, der Studio und Labor direkt erreicht.",
+      fallback: "Alles, was wir kennen, ist OVIA. Fragen Sie nach den Angeboten, der Methode oder den Preisen, oder nutzen Sie den Kontaktbereich, der Studio und Labor direkt erreicht.", clarify: "Sagen Sie es in wenigen Worten: ein Anliegen, der Name einer Leistung oder Lösung, oder Preise, Methode, Kontakt.",
       contactBtn: "Zum Kontaktbereich", chips: ["Angebote", "Preise", "Die Methode", "Carte Blanche", "Kontakt"] },
       intents: [
         { id: "pricing", k: ["preis", "preise", "kosten", "kostet", "wie viel", "tarif", "angebot", "teuer", "budget"], a: "OVIA ist Premium im Entwurf, und jeder Auftrag wird gleich bepreist: Er beginnt mit einem Audit für 495 $, das vollständig auf einen ersten Auftrag angerechnet wird. Das Audit ergibt einen schriftlichen Plan zu einem Festpreis, bevor irgendetwas beginnt. Es gibt keine öffentliche Preisliste, weil kein Betrieb dem anderen gleicht. Jede ernsthafte Anfrage wird innerhalb eines Werktages beantwortet.", contact: true },
@@ -250,7 +250,7 @@
     it: { ui: { open: "Domande?", title: "OVIA Inc Studio Lab", placeholder: "Offerte, metodo, prezzi", send: "Invia",
       privacy: "Niente di ciò che viene scritto qui viene inviato da nessuna parte. Le risposte sono prodotte sul suo dispositivo.",
       welcome: "OVIA è uno studio e un laboratorio che progetta, costruisce e gestisce tecnologia per chiunque, in qualsiasi campo: tecnologia che risponde, impara, crea, immerge, protegge e dura, tutto gestito da cima a fondo. Benvenuto. Chieda delle offerte, del metodo o dei prezzi, oppure scelga un tema.",
-      fallback: "Tutto ciò che conosciamo è OVIA. Chieda delle offerte, del metodo o dei prezzi, oppure usi la sezione contatti, che raggiunge direttamente lo studio e il laboratorio.",
+      fallback: "Tutto ciò che conosciamo è OVIA. Chieda delle offerte, del metodo o dei prezzi, oppure usi la sezione contatti, che raggiunge direttamente lo studio e il laboratorio.", clarify: "Lo dica in poche parole: un'esigenza, il nome di un servizio o di una soluzione, o i prezzi, il metodo, il contatto.",
       contactBtn: "Vai alla sezione contatti", chips: ["Offerte", "Prezzi", "Il metodo", "Carte Blanche", "Contatti"] },
       intents: [
         { id: "pricing", k: ["prezzo", "prezzi", "costo", "costa", "quanto", "tariffa", "preventivo", "caro", "budget"], a: "OVIA è premium per disegno, e ogni incarico è quotato allo stesso modo: si apre con un audit a 495 $, accreditato per intero su un primo incarico. L'audit produce un piano scritto a prezzo fisso, prima che qualsiasi cosa cominci. Non esiste un listino pubblico, perché nessuna operazione è uguale a un'altra. Ogni richiesta seria riceve risposta entro un giorno lavorativo.", contact: true },
@@ -264,7 +264,7 @@
     nl: { ui: { open: "Vragen?", title: "OVIA Inc Studio Lab", placeholder: "Aanbod, methode, prijzen", send: "Verstuur",
       privacy: "Niets van wat hier wordt getypt, wordt ergens heen gestuurd. De antwoorden worden op uw apparaat gemaakt.",
       welcome: "OVIA is een studio en een lab dat technologie ontwerpt, bouwt en beheert voor iedereen, in elk domein: technologie die antwoordt, leert, creëert, onderdompelt, beschermt en blijft, alles van begin tot eind beheerd. Welkom. Vraag naar het aanbod, de methode of de prijzen, of kies een onderwerp.",
-      fallback: "Alles wat we kennen is OVIA. Vraag naar het aanbod, de methode of de prijzen, of gebruik het contactgedeelte, dat het studio en het lab rechtstreeks bereikt.",
+      fallback: "Alles wat we kennen is OVIA. Vraag naar het aanbod, de methode of de prijzen, of gebruik het contactgedeelte, dat het studio en het lab rechtstreeks bereikt.", clarify: "Zeg het in enkele woorden: een behoefte, de naam van een dienst of oplossing, of prijzen, methode, contact.",
       contactBtn: "Naar het contactgedeelte", chips: ["Aanbod", "Prijzen", "De methode", "Carte Blanche", "Contact"] },
       intents: [
         { id: "pricing", k: ["prijs", "prijzen", "kosten", "kost", "hoeveel", "tarief", "offerte", "duur", "budget"], a: "OVIA is premium naar ontwerp, en elke opdracht wordt op dezelfde manier geprijsd: ze opent met een audit van 495 $, volledig verrekend met een eerste opdracht. De audit levert een schriftelijk plan tegen een vaste prijs, voordat er iets begint. Er is geen openbare prijslijst, omdat geen enkele werking dezelfde is. Elk serieus verzoek wordt binnen één werkdag beantwoord.", contact: true },
@@ -281,7 +281,7 @@
     zh: { ui: { open: "有问题?", title: "OVIA Inc Studio Lab", placeholder: "询问服务、方法、价格", send: "发送",
       privacy: "您在此输入的任何内容都不会被发送到任何地方。答案在您的设备上生成。",
       welcome: "OVIA 是一家工作室与实验室,为任何人、在任何领域设计、构建并运行技术:能够回应、学习、创造、沉浸、保护并持久的技术,全部从头到尾受管理。 欢迎。可以询问服务内容、工作方法或价格,也可以选择一个主题。",
-      fallback: "我们只了解 OVIA。可以询问服务内容、工作方法或价格,或使用联系页面,直接联系工作室与实验室。",
+      fallback: "我们只了解 OVIA。可以询问服务内容、工作方法或价格,或使用联系页面,直接联系工作室与实验室。", clarify: "请用几个词说明:一项需求、一项服务或解决方案的名称,或价格、方法、联系方式。",
       contactBtn: "前往联系页面", chips: ["服务内容", "价格", "工作方法", "Carte Blanche", "联系"] },
       intents: [
         { id: "pricing", k: ["价格", "费用", "多少钱", "报价", "收费", "预算"], a: "OVIA 以高端为设计定位,每项委托都以同样的方式定价:先进行一次 495 美元的审计,审计费全额抵扣首个委托。审计会产出一份固定价格的书面计划,在任何工作开始之前确定。没有公开价目表,因为没有任何两家企业的运营是相同的。每个认真的咨询都会在一个工作日内得到回复。", contact: true },
@@ -295,7 +295,7 @@
     ja: { ui: { open: "ご質問は?", title: "OVIA Inc Studio Lab", placeholder: "サービス、進め方、料金について", send: "送信",
       privacy: "ここに入力した内容はどこにも送信されません。回答はお使いの端末上で生成されます。",
       welcome: "OVIAは、誰のためにも、どの分野でもテクノロジーを設計し、構築し、運用するスタジオでありラボです:応答し、学び、創造し、没入させ、守り、続くテクノロジー、そのすべてを最初から最後まで管理します。 ようこそ。サービス内容、進め方、料金についてご質問いただくか、トピックをお選びください。",
-      fallback: "私たちが知っているのは OVIA だけです。サービス内容、進め方、料金についてご質問いただくか、お問い合わせページからスタジオとラボへ直接ご連絡ください。",
+      fallback: "私たちが知っているのは OVIA だけです。サービス内容、進め方、料金についてご質問いただくか、お問い合わせページからスタジオとラボへ直接ご連絡ください。", clarify: "短くお書きください:ご要望、サービスやソリューションの名前、または料金、進め方、連絡先。",
       contactBtn: "お問い合わせページへ", chips: ["サービス", "料金", "進め方", "Carte Blanche", "お問い合わせ"] },
       intents: [
         { id: "pricing", k: ["料金", "価格", "費用", "いくら", "見積もり", "予算"], a: "OVIA はデザインによるプレミアムを掲げ、すべての案件を同じ方法で見積もりします。まず 495 ドルの監査から始まり、監査料は最初の案件に全額充当されます。監査は、固定価格の書面計画として結果を返し、何かが始まる前に確定します。公開の料金表はありません。どの運用も同じものはないからです。真剣なお問い合わせには 1 営業日以内に返信します。", contact: true },
@@ -309,7 +309,7 @@
     ko: { ui: { open: "질문이 있으신가요?", title: "OVIA Inc Studio Lab", placeholder: "서비스, 방식, 가격 문의", send: "보내기",
       privacy: "여기에 입력한 내용은 어디에도 전송되지 않습니다. 답변은 사용 중인 기기에서 생성됩니다.",
       welcome: "OVIA는 누구나, 어떤 분야에서든 기술을 설계하고, 구축하고, 운영하는 스튜디오이자 랩입니다: 응답하고, 배우고, 창조하고, 몰입시키고, 보호하고, 지속되는 기술, 그 모든 것을 처음부터 끝까지 관리합니다. 환영합니다. 서비스 내용, 진행 방식, 가격에 대해 질문하시거나 주제를 선택해 주세요.",
-      fallback: "저희가 아는 것은 OVIA뿐입니다. 서비스 내용, 진행 방식, 가격에 대해 질문하시거나, 스튜디오와 랩에 직접 닿는 연락 페이지를 이용해 주세요.",
+      fallback: "저희가 아는 것은 OVIA뿐입니다. 서비스 내용, 진행 방식, 가격에 대해 질문하시거나, 스튜디오와 랩에 직접 닿는 연락 페이지를 이용해 주세요.", clarify: "짧게 적어 주세요: 필요한 것, 서비스나 솔루션의 이름, 또는 가격, 방식, 연락처.",
       contactBtn: "연락 페이지로 이동", chips: ["서비스", "가격", "진행 방식", "Carte Blanche", "연락"] },
       intents: [
         { id: "pricing", k: ["가격", "비용", "얼마", "견적", "요금", "예산"], a: "OVIA는 디자인으로 프리미엄을 지향하며, 모든 의뢰는 같은 방식으로 가격이 정해집니다. 먼저 495달러의 감사로 시작하고, 감사 비용은 첫 의뢰에 전액 공제됩니다. 감사는 고정 가격의 서면 계획으로 결과를 돌려주며, 어떤 작업도 시작되기 전에 확정됩니다. 공개 가격표는 없습니다. 어떤 운영도 서로 같지 않기 때문입니다. 진지한 문의에는 영업일 기준 1일 이내에 답변합니다.", contact: true },
@@ -323,7 +323,7 @@
     ar: { ui: { open: "أسئلة؟", title: "OVIA Inc Studio Lab", placeholder: "اسأل عن العروض والمنهج والأسعار", send: "إرسال",
       privacy: "لا يُرسل أي شيء يُكتب هنا إلى أي مكان. تُنتج الإجابات على جهازك.",
       welcome: "OVIA استوديو ومختبر يصمم ويبني ويدير التكنولوجيا لأي شخص، في أي مجال: تكنولوجيا تجيب وتتعلم وتبتكر وتُغمر وتحمي وتدوم، وكل ذلك مُدار من البداية إلى النهاية. مرحبًا. اسأل عن العروض أو المنهج أو الأسعار، أو اختر موضوعًا.",
-      fallback: "كل ما نعرفه هو OVIA. اسأل عن العروض أو المنهج أو الأسعار، أو استخدم قسم الاتصال الذي يصل مباشرة إلى الاستوديو والمختبر.",
+      fallback: "كل ما نعرفه هو OVIA. اسأل عن العروض أو المنهج أو الأسعار، أو استخدم قسم الاتصال الذي يصل مباشرة إلى الاستوديو والمختبر.", clarify: "اكتبها في كلمات قليلة: حاجة لديك، اسم خدمة أو حل، أو الأسعار، الطريقة، التواصل.",
       contactBtn: "الذهاب إلى قسم الاتصال", chips: ["العروض", "الأسعار", "المنهج", "Carte Blanche", "الاتصال"] },
       intents: [
         { id: "pricing", k: ["سعر", "أسعار", "تكلفة", "كم", "رسوم", "ميزانية"], a: "OVIA فاخرة بالتصميم، ويُسعَّر كل تعاقد بالطريقة نفسها: يبدأ بتدقيق بقيمة 495 دولارًا، يُخصم بالكامل من أول تعاقد. ويُنتج التدقيق خطة مكتوبة بسعر ثابت، قبل أن يبدأ أي شيء. لا توجد قائمة أسعار عامة، لأن أي عمليتين لا تتشابهان. ويُرد على كل استفسار جاد خلال يوم عمل واحد.", contact: true },
@@ -379,8 +379,79 @@
     });
     return { hit: best, score: bestScore };
   }
+  var HELLO = {
+    en: "Hello. Ask about the offerings, the named solutions, the method or pricing, or describe a need in your own words.",
+    fr: "Bonjour. Posez une question sur les offres, les solutions, la méthode ou les tarifs, ou décrivez un besoin avec vos propres mots.",
+    es: "Hola. Pregunte por las ofertas, las soluciones, el método o los precios, o describa una necesidad con sus propias palabras.",
+    pt: "Olá. Pergunte pelas ofertas, as soluções, o método ou os preços, ou descreva uma necessidade nas suas palavras.",
+    de: "Hallo. Fragen Sie nach den Angeboten, den Lösungen, der Methode oder den Preisen, oder beschreiben Sie ein Anliegen in Ihren Worten.",
+    it: "Buongiorno. Chieda delle offerte, delle soluzioni, del metodo o dei prezzi, o descriva un'esigenza con parole sue.",
+    nl: "Hallo. Vraag naar het aanbod, de oplossingen, de methode of de prijzen, of beschrijf een behoefte in uw eigen woorden.",
+    zh: "您好。可以询问服务、解决方案、方法或价格,也可以用自己的话描述需求。",
+    ja: "こんにちは。サービス、ソリューション、進め方、料金についてお尋ねいただくか、ご要望をお書きください。",
+    ko: "안녕하세요. 서비스, 솔루션, 방식, 가격에 대해 물어보시거나 필요한 것을 직접 적어 주세요.",
+    ar: "مرحبًا. اسأل عن العروض أو الحلول أو الطريقة أو الأسعار، أو صف حاجتك بكلماتك."
+  };
+  var GREETINGS = [
+    [/^(hello|hi|hey|good morning|good afternoon)[.!]*$/, "en"],
+    [/^(bonjour|salut|allo)[.!]*$/, "fr"],
+    [/^(hola|buenas)[.!]*$/, "es"],
+    [/^(ola|oi)[.!]*$/, "pt"],
+    [/^(hallo|guten tag)[.!]*$/, "de"],
+    [/^(ciao|buongiorno)[.!]*$/, "it"],
+    [/^(hoi)[.!]*$/, "nl"],
+    [/^(你好|您好)[!。]*$/, "zh"],
+    [/^(こんにちは)[!。]*$/, "ja"],
+    [/^(안녕하세요)[.!]*$/, "ko"],
+    [/^(مرحبا|السلام عليكم)[.!]*$/, "ar"]
+  ];
+  function lev(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 99;
+    var row = [], j, i, j2, prev, t;
+    for (j = 0; j <= b.length; j++) row[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      prev = row[0]; row[0] = i;
+      for (j2 = 1; j2 <= b.length; j2++) { t = row[j2]; row[j2] = Math.min(row[j2] + 1, row[j2 - 1] + 1, prev + (a.charAt(i - 1) === b.charAt(j2 - 1) ? 0 : 1)); prev = t; }
+    }
+    return row[b.length];
+  }
+  function fuzzyHit(q, pl) {
+    var toks = q.split(/[^a-z0-9]+/).filter(function (t) { return t.length >= 4; });
+    if (!toks.length) return null;
+    var bestByIntent = {}, bestLangByIntent = {};
+    [KB.en, KB[pl]].forEach(function (set, si) {
+      if (!set || !set.intents) return;
+      set.intents.forEach(function (it) {
+        it.k.forEach(function (kw) {
+          kw.split(/[^a-z0-9]+/).forEach(function (w) {
+            if (w.length < 5) return;
+            toks.forEach(function (t) {
+              var d = lev(t, w), lim = w.length >= 9 ? 2 : 1;
+              if (d <= lim && w.length > (bestByIntent[it.id] || 0)) { bestByIntent[it.id] = w.length; bestLangByIntent[it.id] = si === 0 ? "en" : pl; }
+            });
+          });
+        });
+      });
+    });
+    var top = 0, topId = null, tie = false;
+    Object.keys(bestByIntent).forEach(function (id) {
+      if (bestByIntent[id] > top) { top = bestByIntent[id]; topId = id; tie = false; }
+      else if (bestByIntent[id] === top) { tie = true; }
+    });
+    if (!topId || tie || top < 5) return null;
+    var set = KB[bestLangByIntent[topId]] || KB.en;
+    var hit = set.intents.filter(function (it) { return it.id === topId; })[0] || KB.en.intents.filter(function (it) { return it.id === topId; })[0];
+    return hit ? { lang: bestLangByIntent[topId], hit: hit } : null;
+  }
   function answer(text) {
     var q = norm(text), pl = pageLang();
+    for (var gi = 0; gi < GREETINGS.length; gi++) {
+      if (GREETINGS[gi][0].test(q)) {
+        var gl = GREETINGS[gi][1];
+        if (gl === "de" && pl === "nl") gl = "nl";
+        return { lang: gl, hit: { id: "hello", a: HELLO[gl] || HELLO.en } };
+      }
+    }
     /* Detect the language of the question itself across every knowledge set. */
     var SIGNALS = {
       fr: ["parlez", "bonjour", "merci", "vous", "moi", "des", "les", "une", "aux", "chez", "quel", "quelle", "combien", "pourquoi", "avec", "sur", "qui", "dans", "pour", "votre", "vos", "notre", "suis", "etes", "faites", "dites", "moi"],
@@ -406,8 +477,18 @@
       if (alt.hit && alt.score >= 5) { best = alt; bestLang = "en"; }
     }
     if (!best.hit) {
+      var fz = fuzzyHit(q, pl);
+      if (fz) return fz;
       var sigLang = pl, sigBest = 1;
       Object.keys(SIGNALS).forEach(function (lk) { var n = signalCount(lk, q); if (n > sigBest) { sigBest = n; sigLang = lk; } });
+      /* A fragment or a bare question word is a failed start, not an
+         off-topic ask: it earns a prompt, not the wall. */
+      var toks = q.split(/\s+/).filter(Boolean);
+      var QUESTIONY = { how: 1, what: 1, why: 1, when: 1, where: 1, who: 1, which: 1, comment: 1, quoi: 1, qui: 1, quand: 1, pourquoi: 1, como: 1, que: 1, cual: 1, cuando: 1, wie: 1, was: 1, warum: 1, wo: 1, cosa: 1, come: 1, quanto: 1, quale: 1 };
+      var allQ = toks.length > 0 && toks.every(function (t) { return QUESTIONY[t]; });
+      if (toks.length <= 2 || allQ) {
+        return { lang: sigLang, hit: { id: "clarify", a: (KB[sigLang].ui.clarify || KB.en.ui.clarify), clarify: true } };
+      }
       return { lang: sigLang, hit: null };
     }
     /* Core languages carry the core answers; detailed offerings come from the
