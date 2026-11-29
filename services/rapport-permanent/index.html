@@ -15,6 +15,11 @@
   main { padding: 3.2rem 0 2.6rem; }
   h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 1.1rem; font-weight: 900; }
   p.deliverable { font-size: 1.06rem; line-height: 1.65; margin: 0 0 2.2rem; }
+  h2 { font-size: 1.22rem; line-height: 1.3; margin: 2.4rem 0 .8rem; font-weight: 900; }
+  main p { font-size: 1rem; line-height: 1.7; margin: 0 0 1.1rem; }
+  main ol { margin: 0 0 1.1rem; padding-left: 1.4rem; }
+  main li { font-size: 1rem; line-height: 1.7; margin-bottom: .55rem; }
+  code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .92em; background: #f2f2f2; padding: .08em .35em; border-radius: 4px; }
   a { color: #111; }
   .cta { display: inline-block; border: 1.5px solid #111; padding: .65rem 1.3rem; text-decoration: none; font-weight: 700; }
   footer.site { border-top: 1px solid #e5e5e5; padding: 2rem 0 2.4rem; margin-top: 2rem; text-align: center; color: #666; font-size: .88rem; }
@@ -25,7 +30,15 @@
 <header class="site"><div class="wrap"><a href="https://oviainc.github.io/ai-services/"><img src="../../assets/ovia-inc-logo.webp" alt="OVIA Inc Studio Lab"></a></div></header>
 <main><div class="wrap">
 <h1>Le Rapport Permanent</h1>
-<p class="deliverable">A recurring report assembled from the operator&#x27;s own systems, exceptions page first.</p>
+<p class="deliverable">A recurring report assembled from the operator's own systems, exceptions page first.</p>
+<h2>What it is</h2>
+<p>Le Rapport Permanent is a recurring report assembled from the operator's own figures, built once to the measures head office runs on, per site and consolidated, with an exceptions page first. The assembler in this home, <code>assemble.py</code>, takes per-site weekly figures, computes each figure's movement, ranks every site and figure beyond the threshold onto the exceptions page at the front, then renders the consolidated totals and one section per site, in Markdown and JSON.</p>
+<h2>The point</h2>
+<p>Head office does not lack reports; it drowns in them, one per site, each in its own shape, while the one figure that moved badly sits on page nine of the fourth file. A single recurring report, built to the measures the business actually runs on and opening with exceptions ranked by size of movement, puts attention where the month actually happened.</p>
+<h2>How it works</h2>
+<ol><li><strong>Figures exported.</strong> Per-site weekly figures arrive as one CSV: site, week, metric, current value, previous value, exported from the operator's own systems.</li><li><strong>Movements computed.</strong> The assembler computes each figure's movement against its previous value.</li><li><strong>Exceptions ranked.</strong> Every site and figure beyond the threshold, ten percent by default and configurable, is placed on the exceptions page at the front, ranked by size of movement.</li><li><strong>Unmeasurable flagged.</strong> A figure with a missing or zero prior value is listed as unmeasurable, flagged rather than estimated.</li><li><strong>Report rendered.</strong> Consolidated totals per metric follow the exceptions, then one section per site, delivered in both Markdown and JSON with identical content.</li></ol>
+<h2>What the client is told</h2>
+<p>The client receives the recurring report in both delivered shapes. Setup and monthly terms are set in the written plan. The connector limit is stated plainly in this home: per-operator connectors into a client's own systems are per-engagement builds; this core assembles from the figures those systems export, the connector that removes the export step is built against the first signed network and is not claimed here, and scheduling the recurring run is set per engagement.</p>
 <p><a class="cta" href="https://oviainc.github.io/ai-services/#contact">Got questions?</a></p>
 <p><a href="https://oviainc.github.io/ai-services/#services">All solutions</a></p>
 </div></main>

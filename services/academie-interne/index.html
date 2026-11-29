@@ -15,6 +15,11 @@
   main { padding: 3.2rem 0 2.6rem; }
   h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 1.1rem; font-weight: 900; }
   p.deliverable { font-size: 1.06rem; line-height: 1.65; margin: 0 0 2.2rem; }
+  h2 { font-size: 1.22rem; line-height: 1.3; margin: 2.4rem 0 .8rem; font-weight: 900; }
+  main p { font-size: 1rem; line-height: 1.7; margin: 0 0 1.1rem; }
+  main ol { margin: 0 0 1.1rem; padding-left: 1.4rem; }
+  main li { font-size: 1rem; line-height: 1.7; margin-bottom: .55rem; }
+  code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .92em; background: #f2f2f2; padding: .08em .35em; border-radius: 4px; }
   a { color: #111; }
   .cta { display: inline-block; border: 1.5px solid #111; padding: .65rem 1.3rem; text-decoration: none; font-weight: 700; }
   footer.site { border-top: 1px solid #e5e5e5; padding: 2rem 0 2.4rem; margin-top: 2rem; text-align: center; color: #666; font-size: .88rem; }
@@ -26,6 +31,14 @@
 <main><div class="wrap">
 <h1>L&#x27;Académie Interne</h1>
 <p class="deliverable">The academy: roles, learning paths, the standard each path certifies.</p>
+<h2>What it is</h2>
+<p>L'Académie Interne is a firm's own internal academy, defined role by role. For each role the academy states a learning path and the standard that path certifies, builds the first course set from the firm's own procedures rather than from generic material, and tracks progress hire by hire. The working core in this home, <code>academy.py</code>, generates the learning paths, a first course-set outline and a per-hire progress tracker from a roles file.</p>
+<h2>The point</h2>
+<p>Firms hire into roles that carry no shared standard. Knowledge sits inside individual heads, training happens ad hoc, and nobody can say what a new hire has actually reached. An academy with a named path and a certifiable standard per role turns training from folklore into something a firm can inspect, repeat and improve.</p>
+<h2>How it works</h2>
+<ol><li><strong>Roles recorded.</strong> The firm's roles are set down in a roles file, each with its path and the standard the path certifies.</li><li><strong>Paths generated.</strong> <code>academy.py</code> produces the learning paths document, role to path to certified standard, so the whole structure reads in one place.</li><li><strong>Course set outlined.</strong> A first course-set outline is generated; the course prose and study packs are then written per firm from its own procedures.</li><li><strong>Tracker issued.</strong> Each hire receives rows in the progress tracker, a plain CSV edited in any spreadsheet and re-read by the core.</li><li><strong>Progress summarised.</strong> The tracker summarises where each hire stands against the standard for the role.</li></ol>
+<h2>What the client is told</h2>
+<p>The client receives the learning paths document, the course-set outline and the progress tracker, all in writing. Two limits are stated plainly from the start: course prose is written per firm from its own procedures, and graded assessments remain each hire's own act, never taken on a hire's behalf. Pricing appears in the written quote on a live engagement only.</p>
 <p><a class="cta" href="https://oviainc.github.io/ai-services/#contact">Got questions?</a></p>
 <p><a href="https://oviainc.github.io/ai-services/#services">All solutions</a></p>
 </div></main>

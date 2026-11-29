@@ -15,6 +15,11 @@
   main { padding: 3.2rem 0 2.6rem; }
   h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 1.1rem; font-weight: 900; }
   p.deliverable { font-size: 1.06rem; line-height: 1.65; margin: 0 0 2.2rem; }
+  h2 { font-size: 1.22rem; line-height: 1.3; margin: 2.4rem 0 .8rem; font-weight: 900; }
+  main p { font-size: 1rem; line-height: 1.7; margin: 0 0 1.1rem; }
+  main ol { margin: 0 0 1.1rem; padding-left: 1.4rem; }
+  main li { font-size: 1rem; line-height: 1.7; margin-bottom: .55rem; }
+  code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .92em; background: #f2f2f2; padding: .08em .35em; border-radius: 4px; }
   a { color: #111; }
   .cta { display: inline-block; border: 1.5px solid #111; padding: .65rem 1.3rem; text-decoration: none; font-weight: 700; }
   footer.site { border-top: 1px solid #e5e5e5; padding: 2rem 0 2.4rem; margin-top: 2rem; text-align: center; color: #666; font-size: .88rem; }
@@ -26,6 +31,14 @@
 <main><div class="wrap">
 <h1>La Ligne de Crue</h1>
 <p class="deliverable">A configured, dormant surge line, activated on named triggers.</p>
+<h2>What it is</h2>
+<p>La Ligne de Crue is a configured, dormant surge line. Scripts, triage rules, an escalation rota and overflow answering are built in the quiet season and held dormant; on named triggers written into the plan, the line activates, every call during the activation is answered, triaged and logged, and a post-surge report closes the event. The core in this home, <code>core/crue.py</code>, validates the dormant profile, generates the activation plan and the dormant config, and generates the post-surge report from the activation log.</p>
+<h2>The point</h2>
+<p>Surges arrive exactly when an organisation can least improvise: flood water rising, phones spiking, staff already deployed. A line designed mid-crisis serves nobody. Building the line while things are quiet, with triggers and a rota named in advance, means activation is a declaration, not a scramble, and every caller during the surge reaches a scripted, triaged answer.</p>
+<h2>How it works</h2>
+<ol><li><strong>Profile validated.</strong> The dormant profile must carry named triggers, each with a measurable condition and a named declaring role; a named rota; scripts in French, English and Spanish; and written triage rules. Any of these missing is a hard error: a surge line without a named rota is a voicemail box.</li><li><strong>Plan and config generated.</strong> The activation plan states the triggers, rota, triage rules, trilingual greetings and a six-step activation checklist ending in stand-down and the post-surge report. The dormant config is generated in the answering stack's shape, marked dormant.</li><li><strong>Activation declared.</strong> When a trigger's condition is met, the named role declares activation. Switching the config to active on a real number is an activation-day act by that role, deliberately not automated here.</li><li><strong>Surge answered and logged.</strong> During activation every call is answered, triaged under the rules and logged, with escalations to the rota.</li><li><strong>Post-surge report.</strong> The activation log becomes the closing report: total volumes, outcome counts, escalations, backlog cleared and calls per day, reporting only what the log records.</li></ol>
+<h2>What the client is told</h2>
+<p>The client receives the activation plan and dormant config, and after any activation the post-surge report. Per-activation fees and the client's own triggers are set per engagement in the written plan. The limit is stated in the home: the line has never been activated, and live answering at activation waits on the receptionist proof call in the answering stack.</p>
 <p><a class="cta" href="https://oviainc.github.io/ai-services/#contact">Got questions?</a></p>
 <p><a href="https://oviainc.github.io/ai-services/#services">All solutions</a></p>
 </div></main>

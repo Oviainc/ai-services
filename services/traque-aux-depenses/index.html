@@ -15,6 +15,11 @@
   main { padding: 3.2rem 0 2.6rem; }
   h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 1.1rem; font-weight: 900; }
   p.deliverable { font-size: 1.06rem; line-height: 1.65; margin: 0 0 2.2rem; }
+  h2 { font-size: 1.22rem; line-height: 1.3; margin: 2.4rem 0 .8rem; font-weight: 900; }
+  main p { font-size: 1rem; line-height: 1.7; margin: 0 0 1.1rem; }
+  main ol { margin: 0 0 1.1rem; padding-left: 1.4rem; }
+  main li { font-size: 1rem; line-height: 1.7; margin-bottom: .55rem; }
+  code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .92em; background: #f2f2f2; padding: .08em .35em; border-radius: 4px; }
   a { color: #111; }
   .cta { display: inline-block; border: 1.5px solid #111; padding: .65rem 1.3rem; text-decoration: none; font-weight: 700; }
   footer.site { border-top: 1px solid #e5e5e5; padding: 2rem 0 2.4rem; margin-top: 2rem; text-align: center; color: #666; font-size: .88rem; }
@@ -26,6 +31,14 @@
 <main><div class="wrap">
 <h1>La Traque aux Dépenses</h1>
 <p class="deliverable">The Savings Register, with evidence on every line, plus a ninety-day execution order.</p>
+<h2>What it is</h2>
+<p>La Traque aux Dépenses builds the Savings Register: every subscription the firm pays for, with tool, plan, seats paid against seats used, annual cost and evidence on every line, a keep, cut or renegotiate call per entry with its renegotiation note, and a ninety-day execution order. The analyser in this home, <code>register.py</code>, works from subscription exports and a verification ledger, and enforces the service's definition of a verified saving in code: a saving counts only when it lands on an actual invoice or a signed amended contract within twelve months.</p>
+<h2>The point</h2>
+<p>Subscription waste hides in renewals nobody owns: seats paid for people who left, plans above the usage, tools duplicated across departments. Worse, claimed savings usually rest on projections that never reach an invoice. A register with evidence on every line, dormant-seat waste computed per line, and a verification gate that rejects quotes, projections and verbal agreements, gives the firm cuts it can prove.</p>
+<h2>How it works</h2>
+<ol><li><strong>Subscriptions gathered.</strong> The subscription export lists each tool, plan, seats paid and used, annual cost, renewal date, notice period and evidence reference. Evidence arrives as exports; nothing here connects to a vendor console.</li><li><strong>Register built.</strong> Dormant waste is computed proportionally per line, dormant seats over seats paid times the line's own annual cost, and totalled. A line missing evidence is flagged.</li><li><strong>Calls made per entry.</strong> Each entry receives its keep, cut or renegotiate call with a renegotiation note, in the register's call slots.</li><li><strong>Execution order sequenced.</strong> Days 0 to 30 carry notices and cuts, days 31 to 60 renegotiations by earliest notice date, days 61 to 90 the verification pass.</li><li><strong>Savings verified.</strong> The verification ledger accepts only invoice or amended-contract proof with a reference; anything else is rejected with the reason recorded, and any success fee is computed on the verified total only.</li></ol>
+<h2>What the client is told</h2>
+<p>The client receives the Savings Register in document and data form and the ninety-day execution order. Engagement shapes and their terms are set in the written plan. What remains per engagement is stated in the home: gathering the client's own invoices, console figures and usage exports at the evidence standard, and the twelve-month verification re-checks against live client records.</p>
 <p><a class="cta" href="https://oviainc.github.io/ai-services/#contact">Got questions?</a></p>
 <p><a href="https://oviainc.github.io/ai-services/#services">All solutions</a></p>
 </div></main>

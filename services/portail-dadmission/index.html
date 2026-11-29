@@ -15,6 +15,11 @@
   main { padding: 3.2rem 0 2.6rem; }
   h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 1.1rem; font-weight: 900; }
   p.deliverable { font-size: 1.06rem; line-height: 1.65; margin: 0 0 2.2rem; }
+  h2 { font-size: 1.22rem; line-height: 1.3; margin: 2.4rem 0 .8rem; font-weight: 900; }
+  main p { font-size: 1rem; line-height: 1.7; margin: 0 0 1.1rem; }
+  main ol { margin: 0 0 1.1rem; padding-left: 1.4rem; }
+  main li { font-size: 1rem; line-height: 1.7; margin-bottom: .55rem; }
+  code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .92em; background: #f2f2f2; padding: .08em .35em; border-radius: 4px; }
   a { color: #111; }
   .cta { display: inline-block; border: 1.5px solid #111; padding: .65rem 1.3rem; text-decoration: none; font-weight: 700; }
   footer.site { border-top: 1px solid #e5e5e5; padding: 2rem 0 2.4rem; margin-top: 2rem; text-align: center; color: #666; font-size: .88rem; }
@@ -26,6 +31,14 @@
 <main><div class="wrap">
 <h1>Le Portail d&#x27;Admission</h1>
 <p class="deliverable">A configured intake system running under one standard.</p>
+<h2>What it is</h2>
+<p>Le Portail d'Admission is a configured intake system running under one standard. Documents are pursued until each file is complete, reminders go out on the firm's own schedule, and data ownership and safeguards are in writing from the outset. The core in this home, <code>intake_tracker.py</code>, tracks intake cases by documents required, received and outstanding, and emits a completeness report and a pursuit schedule built on the firm's cadence. Its mechanics align with the estate's reminder tooling, whose code stays in its own home.</p>
+<h2>The point</h2>
+<p>Intake stalls in the gap between asking and receiving: a document requested, never chased, a file that looks complete until the missing page matters. Under one standard, every case shows exactly what is outstanding, and pursuit runs on the firm's cadence instead of on someone's memory.</p>
+<h2>How it works</h2>
+<ol><li><strong>Cases recorded.</strong> Each intake case is set down with the documents it requires.</li><li><strong>Completeness computed.</strong> The tracker holds required, received and outstanding per case, so the state of every file is visible at once.</li><li><strong>Completeness report emitted.</strong> The report states per case what is complete and what is still missing.</li><li><strong>Pursuit schedule built.</strong> Outstanding documents are scheduled for pursuit on the firm's own cadence days.</li><li><strong>Reminders gated.</strong> Sending any reminder stays gated on a live engagement and the firm's approval; the tracker prepares, it does not send.</li></ol>
+<h2>What the client is told</h2>
+<p>The client receives the completeness report and the pursuit schedule, with data ownership and safeguards in writing from the outset. Pricing appears in the written quote on a live engagement only. The stated limits: a full intake deployment is configured per engagement, no intake product sits on a shelf, and document handling adjacency sits with its own tool in its own code home.</p>
 <p><a class="cta" href="https://oviainc.github.io/ai-services/#contact">Got questions?</a></p>
 <p><a href="https://oviainc.github.io/ai-services/#services">All solutions</a></p>
 </div></main>

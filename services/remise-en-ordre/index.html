@@ -15,6 +15,11 @@
   main { padding: 3.2rem 0 2.6rem; }
   h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 1.1rem; font-weight: 900; }
   p.deliverable { font-size: 1.06rem; line-height: 1.65; margin: 0 0 2.2rem; }
+  h2 { font-size: 1.22rem; line-height: 1.3; margin: 2.4rem 0 .8rem; font-weight: 900; }
+  main p { font-size: 1rem; line-height: 1.7; margin: 0 0 1.1rem; }
+  main ol { margin: 0 0 1.1rem; padding-left: 1.4rem; }
+  main li { font-size: 1rem; line-height: 1.7; margin-bottom: .55rem; }
+  code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .92em; background: #f2f2f2; padding: .08em .35em; border-radius: 4px; }
   a { color: #111; }
   .cta { display: inline-block; border: 1.5px solid #111; padding: .65rem 1.3rem; text-decoration: none; font-weight: 700; }
   footer.site { border-top: 1px solid #e5e5e5; padding: 2rem 0 2.4rem; margin-top: 2rem; text-align: center; color: #666; font-size: .88rem; }
@@ -26,6 +31,14 @@
 <main><div class="wrap">
 <h1>La Remise en Ordre</h1>
 <p class="deliverable">Proven foundations: backups restored in test, hardening applied, a written record.</p>
+<h2>What it is</h2>
+<p>La Remise en Ordre proves a firm's foundations instead of assuming them. Backups are restored in test and the result is recorded in a tested restore record; hardening is applied across the estate and recorded control by control. The core in this home, <code>core.py</code>, generates both records from the restore-test logs and hardening data: a machine counts as proven only when the restore booted and every named check passed, and anything not checked is recorded as not checked.</p>
+<h2>The point</h2>
+<p>A backup that has never been restored is a hope, not a foundation, and hardening claimed without a record is the same kind of hope. When the failure day comes, the only question that matters is whether the restore works. A dated record, with exceptions listed plainly and unproven machines named as unproven, turns the foundation from an assumption into evidence a firm can act on.</p>
+<h2>How it works</h2>
+<ol><li><strong>Logs and data gathered.</strong> On the client's estate during the engagement, the backup and restore-test logs and the hardening data are collected. Live restores, sandbox boots and fleet scheduling happen there, not in this home.</li><li><strong>Restore record generated.</strong> The tested restore record states per machine: proven, dated, or exception, with the exception's note. Proven requires a booted restore and every named check passed.</li><li><strong>Hardening record generated.</strong> The hardening record states control by control what was applied and what remains open, with evidence notes.</li><li><strong>Exceptions left plain.</strong> Failed checks, machines that did not boot and open controls are listed in the records, never smoothed into a pass.</li></ol>
+<h2>What the client is told</h2>
+<p>The client receives the tested restore record and the hardening record in writing, at a fixed price quoted in writing. Two limits are stated on the face of this home: no restore agent runs here, and the source pack's own delivery note states that the restore-verification agent remains unbuilt; and the specification's post-engagement cover line stays flagged DELIVERABLE UNSPECIFIED, so no cover, response window or incident promise is made until a response instrument exists.</p>
 <p><a class="cta" href="https://oviainc.github.io/ai-services/#contact">Got questions?</a></p>
 <p><a href="https://oviainc.github.io/ai-services/#services">All solutions</a></p>
 </div></main>

@@ -15,6 +15,11 @@
   main { padding: 3.2rem 0 2.6rem; }
   h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 1.1rem; font-weight: 900; }
   p.deliverable { font-size: 1.06rem; line-height: 1.65; margin: 0 0 2.2rem; }
+  h2 { font-size: 1.22rem; line-height: 1.3; margin: 2.4rem 0 .8rem; font-weight: 900; }
+  main p { font-size: 1rem; line-height: 1.7; margin: 0 0 1.1rem; }
+  main ol { margin: 0 0 1.1rem; padding-left: 1.4rem; }
+  main li { font-size: 1rem; line-height: 1.7; margin-bottom: .55rem; }
+  code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .92em; background: #f2f2f2; padding: .08em .35em; border-radius: 4px; }
   a { color: #111; }
   .cta { display: inline-block; border: 1.5px solid #111; padding: .65rem 1.3rem; text-decoration: none; font-weight: 700; }
   footer.site { border-top: 1px solid #e5e5e5; padding: 2rem 0 2.4rem; margin-top: 2rem; text-align: center; color: #666; font-size: .88rem; }
@@ -26,6 +31,14 @@
 <main><div class="wrap">
 <h1>La Relance</h1>
 <p class="deliverable">The open-items register, a written chase cadence per item type, a weekly ageing report.</p>
+<h2>What it is</h2>
+<p>La Relance gathers everything a firm is waiting on into one open-items register: every enquiry, quote, treatment plan, renewal and invoice currently open. Against that register it applies a written chase cadence per item type, generates the chase plan, who gets chased, when, with which step, and produces a weekly ageing report: what moved, what is stuck, what is owed, oldest first. The chase mechanics themselves live in the estate's quote and invoice tool; the register, cadence, plan generator and report are the core added here.</p>
+<h2>The point</h2>
+<p>Revenue leaks quietly through unanswered enquiries, unchased quotes and invoices nobody owns. Each item sits in a different inbox or memory, so the backlog as a whole is invisible. One register with a cadence per item type makes every open item somebody's next action, pursued until it closes or is declined, and gives the firm a weekly true picture of what is owed.</p>
+<h2>How it works</h2>
+<ol><li><strong>Register loaded and validated.</strong> The open items are gathered into the register, one row per waiting item, and validated before anything runs.</li><li><strong>Cadence applied.</strong> Each item type carries four chase steps with timing in days since last contact, a channel, and wording templates whose slots render only from the register's own fields. No figure or date in a chase line comes from anywhere else.</li><li><strong>Chase plan generated.</strong> The plan orders the due work: who gets chased, when, with which step. An item whose cadence is exhausted is flagged for a human decision instead of being given an invented fifth step.</li><li><strong>Ageing report rendered.</strong> Weekly, with its definitions printed on its face: moved means closed, declined, or contacted within seven days; stuck means open past the type's threshold; owed means open invoices only, totalled from the register. An issued invoice is reported as owed, never as revenue.</li><li><strong>Plan worked by a human.</strong> Sending is out of scope by design: the plan is a document a human works from, under the engagement's approvals.</li></ol>
+<h2>What the client is told</h2>
+<p>The client receives the register, the written cadence, the chase plan and the weekly ageing report. The price is proposed until confirmed in the client's written plan, as the preserved build note records. Two limits are stated in the home: the cadence wording ships in the firm's default voice, with a client edition rewritten in the firm's own voice and languages at onboarding; and the register is a file the engagement maintains, an adapter from the quote and invoice tool's backup export being a field-mapping exercise that no first-engagement step waits on.</p>
 <p><a class="cta" href="https://oviainc.github.io/ai-services/#contact">Got questions?</a></p>
 <p><a href="https://oviainc.github.io/ai-services/#services">All solutions</a></p>
 </div></main>

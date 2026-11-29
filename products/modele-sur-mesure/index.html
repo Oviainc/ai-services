@@ -15,6 +15,11 @@
   main { padding: 3.2rem 0 2.6rem; }
   h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 1.1rem; font-weight: 900; }
   p.deliverable { font-size: 1.06rem; line-height: 1.65; margin: 0 0 2.2rem; }
+  h2 { font-size: 1.22rem; line-height: 1.3; margin: 2.4rem 0 .8rem; font-weight: 900; }
+  main p { font-size: 1rem; line-height: 1.7; margin: 0 0 1.1rem; }
+  main ol { margin: 0 0 1.1rem; padding-left: 1.4rem; }
+  main li { font-size: 1rem; line-height: 1.7; margin-bottom: .55rem; }
+  code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .92em; background: #f2f2f2; padding: .08em .35em; border-radius: 4px; }
   a { color: #111; }
   .cta { display: inline-block; border: 1.5px solid #111; padding: .65rem 1.3rem; text-decoration: none; font-weight: 700; }
   footer.site { border-top: 1px solid #e5e5e5; padding: 2rem 0 2.4rem; margin-top: 2rem; text-align: center; color: #666; font-size: .88rem; }
@@ -25,7 +30,15 @@
 <header class="site"><div class="wrap"><a href="https://oviainc.github.io/ai-services/"><img src="../../assets/ovia-inc-logo.webp" alt="OVIA Inc Studio Lab"></a></div></header>
 <main><div class="wrap">
 <h1>Le Modèle Sur Mesure</h1>
-<p class="deliverable">The adapted model as the firm&#x27;s property: weights, recipe and evaluation record handed over.</p>
+<p class="deliverable">The adapted model as the firm's property: weights, recipe and evaluation record handed over.</p>
+<h2>What it is</h2>
+<p>Le Modèle Sur Mesure delivers an adapted model as the firm's own property. The engagement runs a task-and-harness review, prepares a corpus on the firm's own ground, adapts an open base model inside the harness, scores the result before and after on the firm's real tasks, and hands over the adapted weights, the recipe and the evaluation record. The core in this home, <code>pipeline.py</code>, is the artefact chain: it generates the review worksheet, the corpus intake manifest, the adaptation run sheet and the evaluation record, with real evaluation maths. The harness itself stays in its org repos.</p>
+<h2>The point</h2>
+<p>A generic model misses the firm's own tasks in the firm's own vocabulary, and a rented model remains the vendor's property, priced and changeable at the vendor's discretion. An adaptation scored honestly on the firm's real tasks, with weights and recipe handed over, converts a subscription into an asset the firm owns and can inspect.</p>
+<h2>How it works</h2>
+<ol><li><strong>Review worksheet produced.</strong> The task-and-harness review states the tasks the model must perform and the harness it will run inside.</li><li><strong>Corpus manifested.</strong> The corpus intake manifest records counts, sources and permissions for the firm's own material, including what was excluded and why.</li><li><strong>Run sheet written.</strong> The run sheet sets the base model and the adaptation parameters as configuration, ready for the engagement run.</li><li><strong>Adaptation performed as engagement production.</strong> The training run itself happens on the firm's own ground during the engagement. No training run happens in this home and none is claimed.</li><li><strong>Evaluation record computed.</strong> Before-and-after scores on the task set are computed from the recorded results, and the weights, recipe and evaluation record are handed over as the firm's property.</li></ol>
+<h2>What the client is told</h2>
+<p>The client receives the four artefacts in writing: worksheet, corpus manifest, run sheet and evaluation record, and at delivery the adapted weights and recipe. Pricing is quoted in writing as a fixed engagement. The stated limit is plain: this home proves the worksheet, manifest, run-sheet and evaluation-record shapes the engagement hands over; it performs no adaptation.</p>
 <p><a class="cta" href="https://oviainc.github.io/ai-services/#contact">Got questions?</a></p>
 <p><a href="https://oviainc.github.io/ai-services/#services">All solutions</a></p>
 </div></main>

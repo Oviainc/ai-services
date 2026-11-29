@@ -15,6 +15,11 @@
   main { padding: 3.2rem 0 2.6rem; }
   h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 1.1rem; font-weight: 900; }
   p.deliverable { font-size: 1.06rem; line-height: 1.65; margin: 0 0 2.2rem; }
+  h2 { font-size: 1.22rem; line-height: 1.3; margin: 2.4rem 0 .8rem; font-weight: 900; }
+  main p { font-size: 1rem; line-height: 1.7; margin: 0 0 1.1rem; }
+  main ol { margin: 0 0 1.1rem; padding-left: 1.4rem; }
+  main li { font-size: 1rem; line-height: 1.7; margin-bottom: .55rem; }
+  code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .92em; background: #f2f2f2; padding: .08em .35em; border-radius: 4px; }
   a { color: #111; }
   .cta { display: inline-block; border: 1.5px solid #111; padding: .65rem 1.3rem; text-decoration: none; font-weight: 700; }
   footer.site { border-top: 1px solid #e5e5e5; padding: 2rem 0 2.4rem; margin-top: 2rem; text-align: center; color: #666; font-size: .88rem; }
@@ -26,6 +31,14 @@
 <main><div class="wrap">
 <h1>L&#x27;Esprit de la Maison</h1>
 <p class="deliverable">The vault: precedents and templates in one permissioned, interrogable place.</p>
+<h2>What it is</h2>
+<p>L'Esprit de la Maison is the vault: a firm's precedents and templates organised in one permissioned, interrogable place. Answers are drawn from the firm's own documents, with their sources attached. The core in this home, <code>vault.py</code>, builds a local index from tagged documents and answers queries under a named colleague's permission set. The permission gate applies before ranking: a document outside the set is never scored, never snippeted and never cited. Every answer carries its citation, the document's title and the matching line.</p>
+<h2>The point</h2>
+<p>A firm's real knowledge sits in precedents and templates scattered across drives and inboxes, much of it restricted to a matter or a handful of colleagues. Ordinary search fails twice: it cannot find the right precedent quickly, and it cannot be trusted not to surface a restricted one. A vault that gates on permission before it ranks makes the archive usable precisely because the restriction is structural, not a promise.</p>
+<h2>How it works</h2>
+<ol><li><strong>Documents tagged and ingested.</strong> Each document is a plain-text file with a tag block: its id, its title, and its access list, the colleagues and matter codes allowed to see it. An empty access list means firm-wide.</li><li><strong>Index built locally.</strong> The build writes the local index of document metadata and terms. No document leaves the machine.</li><li><strong>Query run as a colleague.</strong> A query runs under a permission set: the querying colleague plus any matters named with the query.</li><li><strong>Gate before ranking.</strong> Retrieval filters by the set first, then ranks what remains. Positive cases are tested as strictly as negative ones: a named colleague and a named matter each open exactly the documents tagged for them.</li><li><strong>Answer cited.</strong> The answer returns with its citation and the matching line as the snippet, drawn only from permitted documents.</li></ol>
+<h2>What the client is told</h2>
+<p>The client receives the vault and its index, for one firm, at a fixed price quoted in writing. What remains per engagement is stated in the home: ingest of the firm's real archive, including formats beyond plain text and OCR where needed; the permission model mapped to the firm's own colleague and matter structure; and a fuller retrieval layer where the archive's size calls for one.</p>
 <p><a class="cta" href="https://oviainc.github.io/ai-services/#contact">Got questions?</a></p>
 <p><a href="https://oviainc.github.io/ai-services/#services">All solutions</a></p>
 </div></main>

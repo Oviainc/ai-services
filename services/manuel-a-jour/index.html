@@ -15,6 +15,11 @@
   main { padding: 3.2rem 0 2.6rem; }
   h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 1.1rem; font-weight: 900; }
   p.deliverable { font-size: 1.06rem; line-height: 1.65; margin: 0 0 2.2rem; }
+  h2 { font-size: 1.22rem; line-height: 1.3; margin: 2.4rem 0 .8rem; font-weight: 900; }
+  main p { font-size: 1rem; line-height: 1.7; margin: 0 0 1.1rem; }
+  main ol { margin: 0 0 1.1rem; padding-left: 1.4rem; }
+  main li { font-size: 1rem; line-height: 1.7; margin-bottom: .55rem; }
+  code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .92em; background: #f2f2f2; padding: .08em .35em; border-radius: 4px; }
   a { color: #111; }
   .cta { display: inline-block; border: 1.5px solid #111; padding: .65rem 1.3rem; text-decoration: none; font-weight: 700; }
   footer.site { border-top: 1px solid #e5e5e5; padding: 2rem 0 2.4rem; margin-top: 2rem; text-align: center; color: #666; font-size: .88rem; }
@@ -26,6 +31,14 @@
 <main><div class="wrap">
 <h1>Le Manuel à Jour</h1>
 <p class="deliverable">The documentation set plus a help centre, refreshed quarterly.</p>
+<h2>What it is</h2>
+<p>Le Manuel à Jour is a product's documentation set, every feature and procedure, plus a help centre organised around the questions customers actually ask, all in one terminology and one voice, with a quarterly refresh pass. The generator in this home, <code>docs_generator.py</code>, produces the documentation set skeleton, the help centre ranked by real support questions, one terminology table and the quarterly refresh plan from a feature list and a support-question log.</p>
+<h2>The point</h2>
+<p>Documentation drifts from the product release by release, and help centres are usually organised by internal structure instead of by what customers ask. Support load grows on both failures. A set generated from the feature list, ranked by the questions the support log actually contains, and refreshed on a quarterly discipline, stays true to the product and useful to the reader.</p>
+<h2>How it works</h2>
+<ol><li><strong>Inputs recorded.</strong> The feature and procedure list is set down together with the support-question log.</li><li><strong>Documentation set generated.</strong> The set skeleton covers every feature and procedure in the list.</li><li><strong>Help centre ranked.</strong> The help centre is generated from the question log, ranked by ask count, so the most-asked questions sit where readers look first.</li><li><strong>Terminology unified.</strong> One terminology table fixes the terms the whole set uses, in one voice.</li><li><strong>Refresh planned.</strong> The quarterly refresh plan schedules the pass that keeps the set aligned with the product.</li></ol>
+<h2>What the client is told</h2>
+<p>The client receives the documentation set skeleton, the ranked help centre, the terminology table and the refresh plan. Pricing appears in the written quote on a live engagement only. The stated limit: full prose for each page is engagement writing; the generator produces the checked skeleton, the ranking and the refresh discipline.</p>
 <p><a class="cta" href="https://oviainc.github.io/ai-services/#contact">Got questions?</a></p>
 <p><a href="https://oviainc.github.io/ai-services/#services">All solutions</a></p>
 </div></main>
