@@ -170,6 +170,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var sel0 = document.getElementById("langPick");
     if (sel0) sel0.value = start;
   }
+  var selL = document.getElementById("langPick");
+  if (selL) selL.addEventListener("change", function () {
+    if (selL.value === "en" || selL.value === "fr" || selL.value === "es") swap(selL.value);
+  });
 })();
 </script>
 <div id="google_translate_element" style="display:none"></div>
