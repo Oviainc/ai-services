@@ -614,6 +614,11 @@
   }
   function answer(text) {
     var q = norm(text), pl = uiLang();
+    if (chosenLang) {
+      for (var gi = 0; gi < GREETINGS.length; gi++) {
+        if (GREETINGS[gi][0].test(q)) return { lang: chosenLang, hit: { id: "hello", a: HELLO[chosenLang] || HELLO.en } };
+      }
+    }
     for (var gi = 0; gi < GREETINGS.length; gi++) {
       if (GREETINGS[gi][0].test(q)) {
         var gl = GREETINGS[gi][1];
@@ -650,6 +655,7 @@
       if (fz) return fz;
       var sigLang = pl, sigBest = 1;
       Object.keys(SIGNALS).forEach(function (lk) { var n = signalCount(lk, q); if (n > sigBest) { sigBest = n; sigLang = lk; } });
+      if (chosenLang) sigLang = chosenLang;
       /* A fragment or a bare question word is a failed start, not an
          off-topic ask: it earns a prompt, not the wall. */
       var toks = q.split(/\s+/).filter(Boolean);
@@ -659,6 +665,12 @@
         return { lang: sigLang, hit: { id: "clarify", a: (KB[sigLang].ui.clarify || KB.en.ui.clarify), clarify: true } };
       }
       return { lang: sigLang, hit: null };
+    }
+    /* An explicit language pick governs the answer: detection names the
+       topic, the picked set supplies the wording where it carries it. */
+    if (chosenLang && chosenLang !== bestLang) {
+      var cv = KB[chosenLang].intents.filter(function (it) { return it.id === best.hit.id; })[0];
+      if (cv) return { lang: chosenLang, hit: cv };
     }
     /* Core languages carry the core answers; detailed offerings come from the
        English set when the active set lacks that intent id. */
