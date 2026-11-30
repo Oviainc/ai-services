@@ -533,6 +533,8 @@
     for (var i = 0; i < keys.length; i++) if (l.indexOf(keys[i]) === 0) return keys[i];
     return "en";
   }
+  var chosenLang = null;
+  function uiLang() { return chosenLang || pageLang(); }
   function norm(t) {
     return (t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }
@@ -611,7 +613,7 @@
     return hit ? { lang: bestLangByIntent[topId], hit: hit } : null;
   }
   function answer(text) {
-    var q = norm(text), pl = pageLang();
+    var q = norm(text), pl = uiLang();
     for (var gi = 0; gi < GREETINGS.length; gi++) {
       if (GREETINGS[gi][0].test(q)) {
         var gl = GREETINGS[gi][1];
@@ -679,7 +681,8 @@
     ".oa-head{display:flex;align-items:center;gap:.6rem;padding:.8rem 1rem;border-bottom:1px solid #000}",
     ".oa-head img{width:28px;height:28px;object-fit:contain}",
     ".oa-head b{font-size:.95rem;letter-spacing:.02em}",
-    ".oa-x{margin-left:auto;background:none;border:0;font-size:1.2rem;cursor:pointer;color:#000;line-height:1}",
+    ".oa-x{margin-left:.2rem;background:none;border:0;font-size:1.2rem;cursor:pointer;color:#000;line-height:1}",
+    ".oa-lang{margin-left:auto;font:inherit;font-size:.78rem;font-weight:700;color:#000;background:#fff;border:1.5px solid #000;border-radius:999px;padding:.28rem .5rem;cursor:pointer;max-width:9.5rem}",,
     ".oa-msgs{padding:1rem;overflow-y:auto;display:flex;flex-direction:column;gap:.6rem}",
     ".oa-m{padding:.6rem .8rem;border-radius:10px;max-width:92%}",
     ".oa-m.bot{background:#f2f2f2;align-self:flex-start}",
@@ -716,6 +719,7 @@
   panel.setAttribute("aria-label", "OVIA assistant");
   panel.innerHTML =
     '<div class="oa-head"><img alt="" src="' + base + 'assets/ovia-inc-logo.webp"><b></b>' +
+    '<select class="oa-lang" aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ar">العربية</option></select>' +
     '<button class="oa-x" type="button" aria-label="Close">×</button></div>' +
     '<div class="oa-msgs"></div><div class="oa-chips"></div>' +
     '<form class="oa-row"><input type="text" autocomplete="off"><button type="submit"></button></form>' +
@@ -723,6 +727,8 @@
   document.body.appendChild(btn);
   document.body.appendChild(panel);
 
+  var langSel = panel.querySelector(".oa-lang");
+  langSel.addEventListener("change", function () { chosenLang = this.value; render(); });
   var msgs = panel.querySelector(".oa-msgs"),
       chipsBox = panel.querySelector(".oa-chips"),
       form = panel.querySelector(".oa-row"),
@@ -730,7 +736,8 @@
       opened = false;
 
   function render() {
-    var L = pageLang(), ui = KB[L].ui;
+    var L = uiLang(), ui = KB[L].ui;
+    panel.querySelector(".oa-lang").value = L;
     btn.textContent = ui.open;
     panel.querySelector(".oa-head b").textContent = ui.title;
     input.setAttribute("placeholder", ui.placeholder);
@@ -799,7 +806,7 @@
     if (engineState !== "idle") return;
     if (!("gpu" in navigator) || typeof importScripts === "function") { engineState = "failed"; return; }
     engineState = "loading";
-    var ui = MODEL_UI[pageLang()] || MODEL_UI.en;
+    var ui = MODEL_UI[uiLang()] || MODEL_UI.en;
     setStatus(ui.loading + "…");
     import("https://esm.run/@mlc-ai/web-llm").then(function (webllm) {
       return webllm.CreateMLCEngine(MODEL_ID, {
@@ -965,7 +972,7 @@
     panel.classList.toggle("open");
     if (panel.classList.contains("open") && !opened) {
       opened = true;
-      addMsg(KB[pageLang()].ui.welcome, "bot");
+      addMsg(KB[uiLang()].ui.welcome, "bot");
       startModel();
     }
     if (panel.classList.contains("open")) input.focus();
