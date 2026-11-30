@@ -16,7 +16,7 @@
         send: "Send",
         privacy: "Nothing typed here is sent anywhere. Answers are produced on your device.",
         welcome: "OVIA is a studio and a lab that designs, builds and runs technology for anyone, in any domain: technology that answers, learns, creates, immerses, protects and lasts, all of it managed end to end. Welcome. Ask about the offerings, the method, or pricing, or choose a topic.",
-        fallback: "All we know is OVIA. Ask about the offerings, the method, or pricing, or use the contact section, which reaches the studio and the lab directly.", clarify: "Say it in a few words: a need, the name of a service or a solution, or pricing, the method, contact.",
+        fallback: "That one is beyond the assistant. The contact section reaches the studio and the lab directly, and every serious inquiry is answered within one business day.", clarify: "Say it in a few words: a need, the name of a service or a solution, or pricing, the method, contact.",
         contactBtn: "Go to the contact section",
         chips: ["Offerings", "Pricing", "The method", "Carte Blanche", "Contact"]
       },
@@ -54,7 +54,7 @@
         { id: "design", k: ["design", "sustainable", "brand", "identity"],
           a: "Sustainable design. Design reduced to a documented system: measured rules, the source files behind them, and standards written to be applied and checked by anyone. A public face that does not need to be reinvented every season, and stays correct for years. Deliverable: the design itself, the source files behind it, and the usage rules that keep it consistent.", contact: true },
         { id: "carte", k: ["carte blanche", "whole operation", "everything", "all of it", "full operation"],
-          a: "Carte Blanche. The whole operation as one engagement: the front desk, the alerts, the presence and the underpinnings, conceived, gathered and run end to end by the studio and the lab. Every engagement opens with an Assessment, proceeds on a written plan at a fixed price, and is managed as a running, measured system.", contact: true },
+          a: "Carte Blanche. The whole operation as one engagement: the front desk, the alerts, the presence and the underpinnings, conceived, gathered and run end to end by the studio and the lab. Every engagement opens with an Assessment, proceeds on a written plan at a fixed price, and is managed as a running, measured system. It starts with the Assessment: $495, credited in full against a first engagement.", contact: true },
         { id: "offerings", k: ["offering", "offerings", "service", "services", "what do you do", "what can you do", "help with", "offer"],
           a: "What is offered, in full. Six offerings, one operation. Agents and autonomous workflows: your front desk, follow-up and bookings handled every day. Machine learning, in production: warnings drawn from your own records. Products people actually use: storefronts, booking flows and internal screens, engineered to a written specification. Immersive and connected: simulation used as evidence before anything is built. Cloud, security and IT: infrastructure under continuous verification, backups restore tested. Sustainable design: design reduced to a documented system. Carte Blanche gathers the whole operation into one engagement. Every engagement opens with an Assessment and runs as a managed system. Ask about any offering by name for the full detail.", contact: true },
         { id: "method", k: ["method", "process", "how do you work", "how does it work", "how it works", "steps", "start", "begin", "timeline", "how long"],
@@ -126,7 +126,7 @@
         send: "Envoyer",
         privacy: "Rien de ce qui est tapé ici n'est envoyé nulle part. Les réponses sont produites sur votre appareil.",
         welcome: "OVIA est un studio et un laboratoire qui conçoit, construit et exploite la technologie pour tout le monde, dans tout domaine : une technologie qui répond, apprend, crée, immerge, protège et dure, le tout géré de bout en bout. Bienvenue. Posez une question sur les offres, la méthode ou les tarifs, ou choisissez un sujet.",
-        fallback: "Tout ce que nous connaissons, c'est OVIA. Posez une question sur les offres, la méthode ou les tarifs, ou utilisez la section contact, qui joint directement le studio et le laboratoire.", clarify: "Dites-le en quelques mots: un besoin, le nom d'un service ou d'une solution, ou les tarifs, la méthode, le contact.",
+        fallback: "Cette question dépasse l'assistant. La section contact joint directement le studio et le laboratoire, et toute demande sérieuse reçoit une réponse sous un jour ouvrable.", clarify: "Dites-le en quelques mots: un besoin, le nom d'un service ou d'une solution, ou les tarifs, la méthode, le contact.",
         contactBtn: "Aller à la section contact",
         chips: ["Offres", "Tarifs", "La méthode", "Carte Blanche", "Contact"]
       },
@@ -184,7 +184,7 @@
         { id: "contact", k: ["contact", "parler", "humain", "personne", "courriel", "joindre", "consultation"],
           a: "La section contact joint directement le studio et le laboratoire. Toute demande sérieuse reçoit une réponse sous un jour ouvrable, et chaque engagement est contracté par écrit, à prix fixe, avec une personne nommée responsable.",
           contact: true },
-        { id: "whatis", k: ["qu'est-ce qu'ovia", "quest-ce quovia", "qui etes-vous", "a propos d'ovia", "que fait ovia", "c'est quoi ovia"], a: "OVIA est un studio et un laboratoire qui conçoit, construit et exploite la technologie pour tout le monde, dans tout domaine : une technologie qui répond, apprend, crée, immerge, protège et dure, le tout géré de bout en bout. Posez une question sur les offres pour ce qui peut être exploité pour vous, ou sur une offre par son nom pour le détail complet." },
+        { id: "whatis", k: ["qu'est-ce qu'ovia", "quest-ce quovia", "qui etes-vous", "a propos d'ovia", "que fait ovia", "c'est quoi ovia"], a: "OVIA est un studio et un laboratoire qui conçoit, construit et exploite la technologie pour tout le monde, dans tout domaine : une technologie qui répond, apprend, crée, immerge, protège et dure, le tout géré de bout en bout. Posez une question sur les offres pour ce qui peut être exploité pour vous, ou sur une offre par son nom pour le détail complet. Tout commence par l'évaluation: 495 $, crédité en entier sur un premier engagement." },
         { id: "hello", k: ["bonjour", "salut", "bonsoir"],
           a: "Bienvenue. Posez une question sur les offres, la méthode ou les tarifs, ou choisissez un sujet ci-dessous." }
       ]
@@ -197,7 +197,7 @@
         send: "Enviar",
         privacy: "Nada de lo que se escribe aquí se envía a ninguna parte. Las respuestas se producen en su dispositivo.",
         welcome: "OVIA es un estudio y un laboratorio que diseña, construye y opera tecnología para cualquiera, en cualquier dominio: tecnología que responde, aprende, crea, sumerge, protege y perdura, todo ello gestionado de principio a fin. Bienvenido. Pregunte por las ofertas, el método o los precios, o elija un tema.",
-        fallback: "Todo lo que conocemos es OVIA. Pregunte por las ofertas, el método o los precios, o use la sección de contacto, que llega directamente al estudio y al laboratorio.", clarify: "Dígalo en pocas palabras: una necesidad, el nombre de un servicio o una solución, o los precios, el método, el contacto.",
+        fallback: "Esa pregunta supera al asistente. La sección de contacto llega directamente al estudio y al laboratorio, y toda consulta seria se responde en un día laborable.", clarify: "Dígalo en pocas palabras: una necesidad, el nombre de un servicio o una solución, o los precios, el método, el contacto.",
         contactBtn: "Ir a la sección de contacto",
         chips: ["Ofertas", "Precios", "El método", "Carte Blanche", "Contacto"]
       },
@@ -255,7 +255,7 @@
         { id: "contact", k: ["contacto", "hablar", "humano", "persona", "correo", "consulta"],
           a: "La sección de contacto llega directamente al estudio y al laboratorio. Toda consulta seria recibe respuesta en un día laborable, y cada encargo se contrata por escrito, a precio fijo, con una persona nombrada responsable.",
           contact: true },
-        { id: "whatis", k: ["que es ovia", "quienes son", "acerca de ovia", "que hace ovia"], a: "OVIA es un estudio y un laboratorio que diseña, construye y opera tecnología para cualquiera, en cualquier dominio: tecnología que responde, aprende, crea, sumerge, protege y perdura, todo ello gestionado de principio a fin. Pregunte por las ofertas para lo que puede operarse para usted, o por cualquier oferta por su nombre para el detalle completo." },
+        { id: "whatis", k: ["que es ovia", "quienes son", "acerca de ovia", "que hace ovia"], a: "OVIA es un estudio y un laboratorio que diseña, construye y opera tecnología para cualquiera, en cualquier dominio: tecnología que responde, aprende, crea, sumerge, protege y perdura, todo ello gestionado de principio a fin. Pregunte por las ofertas para lo que puede operarse para usted, o por cualquier oferta por su nombre para el detalle completo. Todo empieza con la evaluación: $495, acreditados por completo en un primer encargo." },
         { id: "hello", k: ["hola", "buenos dias", "buenas tardes"],
           a: "Bienvenido. Pregunte por las ofertas, el método o los precios, o elija un tema abajo." }
       ]
@@ -270,7 +270,7 @@
     pt: { ui: { open: "Perguntas?", title: "OVIA Inc Studio Lab", placeholder: "Ofertas, método, preços", send: "Enviar",
       privacy: "Nada do que é escrito aqui é enviado para lado nenhum. As respostas são produzidas no seu dispositivo.",
       welcome: "A OVIA é um estúdio e um laboratório que desenha, constrói e opera tecnologia para qualquer pessoa, em qualquer domínio: tecnologia que responde, aprende, cria, envolve, protege e dura, tudo gerido de ponta a ponta. Bem-vindo. Pergunte pelas ofertas, pelo método ou pelos preços, ou escolha um tema.",
-      fallback: "Tudo o que conhecemos é a OVIA. Pergunte pelas ofertas, pelo método ou pelos preços, ou use a secção de contacto, que chega diretamente ao estúdio e ao laboratório.", clarify: "Diga em poucas palavras: uma necessidade, o nome de um serviço ou de uma solução, ou preços, o método, o contacto.",
+      fallback: "Essa pergunta ultrapassa o assistente. A secção de contacto chega diretamente ao estúdio e ao laboratório, e todo o pedido sério recebe resposta num dia útil.", clarify: "Diga em poucas palavras: uma necessidade, o nome de um serviço ou de uma solução, ou preços, o método, o contacto.",
       contactBtn: "Ir para a secção de contacto", chips: ["Ofertas", "Preços", "O método", "Carte Blanche", "Contacto"] },
       intents: [
         { id: "gk-ai", k: ["inteligencia artificial", "o que e ia", "o que e inteligencia artificial", "ia explicada", "definir ia"], a: "A inteligência artificial é software que executa trabalho antes reservado ao julgamento humano: ler, escrever, decidir, prever, conversar. A IA moderna aprende padrões a partir de exemplos em vez de seguir regras fixas, tratando o trabalho variável que o software antigo não absorvia. Não é um produto único; é uma camada que pode entrar em quase qualquer operação. A OVIA desenha, constrói e opera essa camada como sistema gerido: agentes, aprendizagem automática e produtos, em torno do seu contexto. Começa com a avaliação: $495, creditada por inteiro no primeiro contrato.", contact: true },
@@ -290,14 +290,14 @@
         { id: "audit", k: ["auditoria", "avaliacao", "diagnostico"], a: "A avaliação é a porta de entrada. A sua operação é examinada tal como funciona hoje, e os resultados voltam como um plano escrito: o que será feito, quanto tempo o trabalho leva, e quanto o trabalho custa, a preço fixo. A tarifa da avaliação é de 495 $, creditada por inteiro num primeiro trabalho.", contact: true },
         { id: "offerings", k: ["oferta", "ofertas", "servico", "servicos", "o que fazem", "ajuda"], a: "O que é oferecido, por completo. Seis ofertas, uma só operação. Agentes e fluxos de trabalho autónomos: a sua receção, os seus seguimentos e as suas reservas tratados todos os dias. Aprendizagem automática, em produção: alertas tirados dos seus próprios registos. Produtos que as pessoas realmente usam: montras, fluxos de reserva e ecrãs internos, desenhados segundo uma especificação escrita. Imersivo e ligado: a simulação usada como prova antes de qualquer construção. Nuvem, segurança e TI: infraestrutura sob verificação contínua, cópias de segurança testadas em restauro. Design sustentável: o design reduzido a um sistema documentado. A Carte Blanche reúne a operação inteira num só trabalho. Cada trabalho abre com uma avaliação e funciona como um sistema gerido. Pergunte por qualquer oferta pelo nome para o detalhe completo.", contact: true },
         { id: "method", k: ["metodo", "processo", "como trabalham", "como funciona", "comecar", "prazo", "quanto tempo"], a: "Cada trabalho abre com uma avaliação, continua com um plano escrito a preço fixo, e funciona como um sistema gerido. Nada é entregue à espera que aguente. As pessoas que conhece são as pessoas que fazem o trabalho. Os prazos são fixados no plano escrito, antes de qualquer coisa começar." },
-        { id: "carte", k: ["carte blanche", "toda a operacao", "tudo", "operacao completa"], a: "Carte Blanche. A operação inteira como um só trabalho: a receção, os alertas, a presença e as fundações, concebidos, reunidos e operados de ponta a ponta pelo estúdio e pelo laboratório.", contact: true },
+        { id: "carte", k: ["carte blanche", "toda a operacao", "tudo", "operacao completa"], a: "Carte Blanche. A operação inteira como um só trabalho: a receção, os alertas, a presença e as fundações, concebidos, reunidos e operados de ponta a ponta pelo estúdio e pelo laboratório. Tudo começa com a avaliação: 495 $, creditada por inteiro num primeiro trabalho.", contact: true },
         { id: "contact", k: ["contacto", "falar", "humano", "pessoa", "email", "consulta"], a: "A secção de contacto chega diretamente ao estúdio e ao laboratório. Cada pedido sério recebe resposta num dia útil, e cada trabalho é contratado por escrito, a preço fixo, com uma pessoa nomeada responsável.", contact: true },
         { id: "whatis", k: ["o que e a ovia", "quem sao voces", "sobre a ovia", "o que faz a ovia"], a: "A OVIA é um estúdio e um laboratório que desenha, constrói e opera tecnologia para qualquer pessoa, em qualquer domínio: tecnologia que responde, aprende, cria, envolve, protege e dura, tudo gerido de ponta a ponta. Pergunte pelas ofertas, ou por qualquer oferta pelo nome, para o detalhe completo." },
         { id: "hello", k: ["ola", "bom dia", "boa tarde"], a: "Bem-vindo. Pergunte pelas ofertas, pelo método ou pelos preços, ou escolha um tema abaixo." } ] },
     de: { ui: { open: "Fragen?", title: "OVIA Inc Studio Lab", placeholder: "Angebote, Methode, Preise", send: "Senden",
       privacy: "Nichts, was hier geschrieben wird, wird irgendwohin gesendet. Die Antworten werden auf Ihrem Gerät erzeugt.",
       welcome: "OVIA ist ein Studio und ein Labor, das Technologie für jeden und in jedem Bereich entwirft, baut und betreibt: Technologie, die antwortet, lernt, schafft, eintauchen lässt, schützt und Bestand hat, alles von Anfang bis Ende betreut. Willkommen. Fragen Sie nach den Angeboten, der Methode oder den Preisen, oder wählen Sie ein Thema.",
-      fallback: "Alles, was wir kennen, ist OVIA. Fragen Sie nach den Angeboten, der Methode oder den Preisen, oder nutzen Sie den Kontaktbereich, der Studio und Labor direkt erreicht.", clarify: "Sagen Sie es in wenigen Worten: ein Anliegen, der Name einer Leistung oder Lösung, oder Preise, Methode, Kontakt.",
+      fallback: "Diese Frage übersteigt den Assistenten. Der Kontaktbereich erreicht Studio und Labor direkt, und jede ernsthafte Anfrage wird innerhalb eines Werktages beantwortet.", clarify: "Sagen Sie es in wenigen Worten: ein Anliegen, der Name einer Leistung oder Lösung, oder Preise, Methode, Kontakt.",
       contactBtn: "Zum Kontaktbereich", chips: ["Angebote", "Preise", "Die Methode", "Carte Blanche", "Kontakt"] },
       intents: [
         { id: "gk-ai", k: ["kunstliche intelligenz", "was ist ki", "was ist kunstliche intelligenz", "ki erklart", "ki definieren"], a: "Künstliche Intelligenz ist Software, die Arbeit erledigt, die früher menschlichem Urteilsvermögen vorbehalten war: lesen, schreiben, entscheiden, vorhersagen, sprechen. Moderne KI lernt Muster aus Beispielen, statt festen Regeln zu folgen, und bewältigt so die variable Arbeit, die ältere Software nicht fassen konnte. Sie ist kein einzelnes Produkt; sie ist eine Schicht, die in fast jeden Betrieb eintreten kann. OVIA entwirft, baut und betreibt diese Schicht als verwaltetes System: Agenten, maschinelles Lernen und Produkte, um Ihren eigenen Kontext herum konstruiert. Es beginnt mit der Bewertung: $495, voll angerechnet auf ein erstes Engagement.", contact: true },
@@ -317,14 +317,14 @@
         { id: "audit", k: ["audit", "prufung", "diagnose", "bewertung"], a: "Die Bewertung ist die Eingangstür. Ihr Betrieb wird so untersucht, wie er heute läuft, und die Ergebnisse kommen als schriftlicher Plan zurück: was getan wird, wie lange die Arbeit dauert, und was die Arbeit kostet, zu einem Festpreis. Die Bewertungsgebühr beträgt 495 $, vollständig angerechnet auf einen ersten Auftrag.", contact: true },
         { id: "offerings", k: ["angebot", "angebote", "leistung", "leistungen", "was machen sie", "hilfe"], a: "Was angeboten wird, in vollem Umfang. Sechs Angebote, ein Betrieb. Agenten und autonome Abläufe: Ihr Empfang, Ihre Nachfassaktionen und Ihre Buchungen, jeden Tag erledigt. Maschinelles Lernen, in Produktion: Warnungen aus Ihren eigenen Unterlagen. Produkte, die Menschen wirklich nutzen: Schaufenster, Buchungsabläufe und interne Bildschirme, nach schriftlicher Spezifikation gebaut. Immersiv und vernetzt: Simulation als Beweis, bevor irgendetwas gebaut wird. Cloud, Sicherheit und IT: Infrastruktur unter ständiger Prüfung, Backups in der Wiederherstellung getestet. Nachhaltiges Design: Design auf ein dokumentiertes System reduziert. Carte Blanche fasst den ganzen Betrieb in einem Auftrag zusammen. Jeder Auftrag beginnt mit einer Bewertung und läuft als betreutes System. Fragen Sie nach einem Angebot beim Namen für die volle Auskunft.", contact: true },
         { id: "method", k: ["methode", "prozess", "wie arbeiten sie", "wie funktioniert", "anfang", "dauer", "wie lange"], a: "Jeder Auftrag beginnt mit einer Bewertung, läuft über einen schriftlichen Plan zu einem Festpreis, und wird als betreutes System geführt. Nichts wird übergeben und gehofft. Die Menschen, die Sie treffen, sind die Menschen, die die Arbeit machen. Zeiten stehen im schriftlichen Plan, bevor irgendetwas beginnt." },
-        { id: "carte", k: ["carte blanche", "ganzer betrieb", "alles", "kompletter betrieb"], a: "Carte Blanche. Der ganze Betrieb als ein Auftrag: Empfang, Warnungen, Präsenz und Fundamente, vom Studio und vom Labor von Anfang bis Ende entworfen, versammelt und betrieben.", contact: true },
+        { id: "carte", k: ["carte blanche", "ganzer betrieb", "alles", "kompletter betrieb"], a: "Carte Blanche. Der ganze Betrieb als ein Auftrag: Empfang, Warnungen, Präsenz und Fundamente, vom Studio und vom Labor von Anfang bis Ende entworfen, versammelt und betrieben. Es beginnt mit der Bewertung: $495, voll angerechnet auf ein erstes Engagement.", contact: true },
         { id: "contact", k: ["kontakt", "sprechen", "mensch", "person", "e-mail", "beratung"], a: "Der Kontaktbereich erreicht Studio und Labor direkt. Jede ernsthafte Anfrage wird innerhalb eines Werktages beantwortet, und jeder Auftrag wird schriftlich geschlossen, zu einem Festpreis, mit einer namentlich verantwortlichen Person.", contact: true },
         { id: "whatis", k: ["was ist ovia", "wer sind sie", "uber ovia", "was macht ovia"], a: "OVIA ist ein Studio und ein Labor, das Technologie für jeden und in jedem Bereich entwirft, baut und betreibt: Technologie, die antwortet, lernt, schafft, eintauchen lässt, schützt und Bestand hat, alles von Anfang bis Ende betreut. Fragen Sie nach den Angeboten, oder nach einem Angebot beim Namen, für die volle Auskunft." },
         { id: "hello", k: ["hallo", "guten tag", "guten morgen"], a: "Willkommen. Fragen Sie nach den Angeboten, der Methode oder den Preisen, oder wählen Sie unten ein Thema." } ] },
     it: { ui: { open: "Domande?", title: "OVIA Inc Studio Lab", placeholder: "Offerte, metodo, prezzi", send: "Invia",
       privacy: "Niente di ciò che viene scritto qui viene inviato da nessuna parte. Le risposte sono prodotte sul suo dispositivo.",
       welcome: "OVIA è uno studio e un laboratorio che progetta, costruisce e gestisce tecnologia per chiunque, in qualsiasi campo: tecnologia che risponde, impara, crea, immerge, protegge e dura, tutto gestito da cima a fondo. Benvenuto. Chieda delle offerte, del metodo o dei prezzi, oppure scelga un tema.",
-      fallback: "Tutto ciò che conosciamo è OVIA. Chieda delle offerte, del metodo o dei prezzi, oppure usi la sezione contatti, che raggiunge direttamente lo studio e il laboratorio.", clarify: "Lo dica in poche parole: un'esigenza, il nome di un servizio o di una soluzione, o i prezzi, il metodo, il contatto.",
+      fallback: "Questa domanda supera l'assistente. La sezione contatti raggiunge direttamente lo studio e il laboratorio, e ogni richiesta seria riceve risposta entro un giorno lavorativo.", clarify: "Lo dica in poche parole: un'esigenza, il nome di un servizio o di una soluzione, o i prezzi, il metodo, il contatto.",
       contactBtn: "Vai alla sezione contatti", chips: ["Offerte", "Prezzi", "Il metodo", "Carte Blanche", "Contatti"] },
       intents: [
         { id: "gk-ai", k: ["intelligenza artificiale", "cos'e l'ia", "cos'e l'intelligenza artificiale", "ia spiegata", "definire l'ia"], a: "L'intelligenza artificiale è software che svolge lavoro un tempo riservato al giudizio umano: leggere, scrivere, decidere, prevedere, conversare. L'IA moderna impara modelli dagli esempi invece di seguire regole fisse, trattando il lavoro variabile che il vecchio software non poteva assorbire. Non è un solo prodotto; è uno strato che può entrare in quasi ogni operazione. OVIA progetta, costruisce e gestisce questo strato come sistema gestito: agenti, apprendimento automatico e prodotti, con ingegneria intorno al suo stesso contesto. Si comincia con la valutazione: $495, accreditato per intero sul primo incarico.", contact: true },
@@ -344,14 +344,14 @@
         { id: "audit", k: ["audit", "valutazione", "diagnosi"], a: "La valutazione è la porta d'ingresso. La sua operazione viene esaminata così come funziona oggi, e i risultati tornano come un piano scritto: cosa sarà fatto, quanto tempo richiede il lavoro, e quanto costa il lavoro, a prezzo fisso. La tariffa della valutazione è di 495 $, accreditata per intero su un primo incarico.", contact: true },
         { id: "offerings", k: ["offerta", "offerte", "servizio", "servizi", "cosa fate", "aiuto"], a: "Ciò che viene offerto, per intero. Sei offerte, una sola operazione. Agenti e flussi di lavoro autonomi: la sua reception, i suoi seguiti e le sue prenotazioni gestiti ogni giorno. Apprendimento automatico, in produzione: avvisi tratti dai suoi stessi registri. Prodotti che le persone usano davvero: vetrine, flussi di prenotazione e schermi interni, progettati secondo una specifica scritta. Immersivo e connesso: la simulazione usata come prova prima che qualsiasi cosa sia costruita. Cloud, sicurezza e IT: infrastruttura sotto verifica continua, backup testati nel ripristino. Design sostenibile: il design ridotto a un sistema documentato. Carte Blanche raccoglie l'intera operazione in un solo incarico. Ogni incarico si apre con una valutazione e funziona come un sistema gestito. Chieda di qualsiasi offerta per nome per il dettaglio completo.", contact: true },
         { id: "method", k: ["metodo", "processo", "come lavorate", "come funziona", "iniziare", "tempi", "quanto tempo"], a: "Ogni incarico si apre con una valutazione, procede con un piano scritto a prezzo fisso, e funziona come un sistema gestito. Niente viene consegnato sperando che tenga. Le persone che incontra sono le persone che fanno il lavoro. I tempi sono fissati nel piano scritto, prima che qualsiasi cosa cominci." },
-        { id: "carte", k: ["carte blanche", "tutta l'operazione", "tutto", "operazione completa"], a: "Carte Blanche. L'intera operazione come un solo incarico: la reception, gli avvisi, la presenza e le fondamenta, concepiti, raccolti e gestiti da cima a fondo dallo studio e dal laboratorio.", contact: true },
+        { id: "carte", k: ["carte blanche", "tutta l'operazione", "tutto", "operazione completa"], a: "Carte Blanche. L'intera operazione come un solo incarico: la reception, gli avvisi, la presenza e le fondamenta, concepiti, raccolti e gestiti da cima a fondo dallo studio e dal laboratorio. Si comincia con la valutazione: 495 $, accreditato per intero su un primo incarico.", contact: true },
         { id: "contact", k: ["contatto", "contatti", "parlare", "umano", "persona", "email", "consulenza"], a: "La sezione contatti raggiunge direttamente lo studio e il laboratorio. Ogni richiesta seria riceve risposta entro un giorno lavorativo, e ogni incarico è contrattato per iscritto, a prezzo fisso, con una persona nominata responsabile.", contact: true },
         { id: "whatis", k: ["cos'e ovia", "chi siete", "su ovia", "cosa fa ovia"], a: "OVIA è uno studio e un laboratorio che progetta, costruisce e gestisce tecnologia per chiunque, in qualsiasi campo: tecnologia che risponde, impara, crea, immerge, protegge e dura, tutto gestito da cima a fondo. Chieda delle offerte, o di qualsiasi offerta per nome, per il dettaglio completo." },
         { id: "hello", k: ["ciao", "buongiorno", "buonasera"], a: "Benvenuto. Chieda delle offerte, del metodo o dei prezzi, oppure scelga un tema qui sotto." } ] },
     nl: { ui: { open: "Vragen?", title: "OVIA Inc Studio Lab", placeholder: "Aanbod, methode, prijzen", send: "Verstuur",
       privacy: "Niets van wat hier wordt getypt, wordt ergens heen gestuurd. De antwoorden worden op uw apparaat gemaakt.",
       welcome: "OVIA is een studio en een lab dat technologie ontwerpt, bouwt en beheert voor iedereen, in elk domein: technologie die antwoordt, leert, creëert, onderdompelt, beschermt en blijft, alles van begin tot eind beheerd. Welkom. Vraag naar het aanbod, de methode of de prijzen, of kies een onderwerp.",
-      fallback: "Alles wat we kennen is OVIA. Vraag naar het aanbod, de methode of de prijzen, of gebruik het contactgedeelte, dat het studio en het lab rechtstreeks bereikt.", clarify: "Zeg het in enkele woorden: een behoefte, de naam van een dienst of oplossing, of prijzen, methode, contact.",
+      fallback: "Die vraag gaat de assistent te boven. Het contactgedeelte bereikt het studio en het lab rechtstreeks, en elk serieus verzoek wordt binnen één werkdag beantwoord.", clarify: "Zeg het in enkele woorden: een behoefte, de naam van een dienst of oplossing, of prijzen, methode, contact.",
       contactBtn: "Naar het contactgedeelte", chips: ["Aanbod", "Prijzen", "De methode", "Carte Blanche", "Contact"] },
       intents: [
         { id: "gk-ai", k: ["kunstmatige intelligentie", "wat is ai", "wat is kunstmatige intelligentie", "ai uitgelegd", "ai eenvoudig uitgelegd"], a: "Kunstmatige intelligentie is software die werk verricht dat vroeger aan menselijk oordeel was voorbehouden: lezen, schrijven, beslissen, voorspellen, converseren. Moderne AI leert patronen uit voorbeelden in plaats van vaste regels te volgen, en behandelt het wisselende werk dat oudere software niet kon opnemen. Het is geen enkel product; het is een laag die in bijna elke werking kan binnenkomen. OVIA ontwerpt, bouwt en beheert die laag als beheerd systeem: agenten, machinaal leren en producten, rond uw context gebouwd. Het begint met de beoordeling: $495, volledig verrekend met een eerste opdracht.", contact: true },
@@ -371,7 +371,7 @@
         { id: "audit", k: ["audit", "beoordeling", "diagnose"], a: "De beoordeling is de voordeur. Uw werking wordt onderzocht zoals ze vandaag loopt, en de bevindingen komen terug als een schriftelijk plan: wat er wordt gedaan, hoe lang het werk duurt, en wat het werk kost, tegen een vaste prijs. Het beoordelingstarief is 495 $, volledig verrekend met een eerste opdracht.", contact: true },
         { id: "offerings", k: ["aanbod", "diensten", "dienst", "wat doen jullie", "hulp"], a: "Wat wordt aangeboden, in het geheel. Zes aanbiedingen, één werking. Agenten en autonome werkstromen: uw receptie, uw opvolging en uw boekingen, elke dag afgehandeld. Machinaal leren, in productie: waarschuwingen uit uw eigen dossiers. Producten die mensen echt gebruiken: etalages, boekingsstromen en interne schermen, gebouwd naar een schriftelijke specificatie. Meeslepend en verbonden: simulatie als bewijs voordat er iets wordt gebouwd. Cloud, beveiliging en IT: infrastructuur onder voortdurende controle, back-ups getest in herstel. Duurzaam ontwerp: ontwerp teruggebracht tot een gedocumenteerd systeem. Carte Blanche brengt de hele werking samen in één opdracht. Elke opdracht opent met een beoordeling en loopt als een beheerd systeem. Vraag naar elk aanbod bij naam voor het volledige detail.", contact: true },
         { id: "method", k: ["methode", "proces", "hoe werken jullie", "hoe werkt het", "beginnen", "duur", "hoe lang"], a: "Elke opdracht opent met een beoordeling, verloopt volgens een schriftelijk plan tegen een vaste prijs, en loopt als een beheerd systeem. Niets wordt overgedragen en gehoopt. De mensen die u ontmoet, zijn de mensen die het werk doen. Tijden staan in het schriftelijke plan, voordat er iets begint." },
-        { id: "carte", k: ["carte blanche", "hele werking", "alles", "volledige werking"], a: "Carte Blanche. De hele werking als één opdracht: de receptie, de waarschuwingen, de aanwezigheid en de fundamenten, van begin tot eind ontworpen, verzameld en beheerd door het studio en het lab.", contact: true },
+        { id: "carte", k: ["carte blanche", "hele werking", "alles", "volledige werking"], a: "Carte Blanche. De hele werking als één opdracht: de receptie, de waarschuwingen, de aanwezigheid en de fundamenten, van begin tot eind ontworpen, verzameld en beheerd door het studio en het lab. Het begint met de beoordeling: 495 $, volledig verrekend met een eerste opdracht.", contact: true },
         { id: "contact", k: ["contact", "spreken", "mens", "persoon", "e-mail", "advies"], a: "Het contactgedeelte bereikt het studio en het lab rechtstreeks. Elk serieus verzoek wordt binnen één werkdag beantwoord, en elke opdracht wordt schriftelijk vastgelegd, tegen een vaste prijs, met een met naam genoemde verantwoordelijke.", contact: true },
         { id: "whatis", k: ["wat is ovia", "wie zijn jullie", "over ovia", "wat doet ovia"], a: "OVIA is een studio en een lab dat technologie ontwerpt, bouwt en beheert voor iedereen, in elk domein: technologie die antwoordt, leert, creëert, onderdompelt, beschermt en blijft, alles van begin tot eind beheerd. Vraag naar het aanbod, of naar elk aanbod bij naam, voor het volledige detail." },
         { id: "hello", k: ["hallo", "goedemorgen", "goedemiddag"], a: "Welkom. Vraag naar het aanbod, de methode of de prijzen, of kies hieronder een onderwerp." } ] }
@@ -381,7 +381,7 @@
     zh: { ui: { open: "有问题?", title: "OVIA Inc Studio Lab", placeholder: "询问服务、方法、价格", send: "发送",
       privacy: "您在此输入的任何内容都不会被发送到任何地方。答案在您的设备上生成。",
       welcome: "OVIA 是一家工作室与实验室,为任何人、在任何领域设计、构建并运行技术:能够回应、学习、创造、沉浸、保护并持久的技术,全部从头到尾受管理。 欢迎。可以询问服务内容、工作方法或价格,也可以选择一个主题。",
-      fallback: "我们只了解 OVIA。可以询问服务内容、工作方法或价格,或使用联系页面,直接联系工作室与实验室。", clarify: "请用几个词说明:一项需求、一项服务或解决方案的名称,或价格、方法、联系方式。",
+      fallback: "这个问题超出了助理的范围。联系页面可直接联系工作室与实验室,每一个认真咨询都会在一个工作日内得到回复。", clarify: "请用几个词说明:一项需求、一项服务或解决方案的名称,或价格、方法、联系方式。",
       contactBtn: "前往联系页面", chips: ["服务内容", "价格", "工作方法", "Carte Blanche", "联系"] },
       intents: [
         { id: "gk-ai", k: ["人工智能", "什么是人工智能", "人工智能是什么", "ai科普"], a: "人工智能是执行过去需要人类判断的工作的软件:阅读、写作、决策、预测、对话。现代人工智能从示例中学习模式,而不是遵循固定规则,因此能处理旧软件无法承担的多变工作。它不是单一产品,而是可以进入几乎任何运营的一层。OVIA 将这一层设计、构建并作为受管理的系统运行:智能体、机器学习与产品,围绕您自身的上下文进行工程化。从评估开始:$495,可全额抵扣首个项目。", contact: true },
@@ -401,14 +401,14 @@
         { id: "audit", k: ["审计", "评估", "诊断"], a: "评估是入口。您的运营会按今天实际运行的样子接受检查,结论以书面计划的形式返回:将做什么、工作需要多久、工作费用多少,均为固定价格。评估费为 495 美元,全额抵扣首个委托。", contact: true },
         { id: "offerings", k: ["服务", "提供", "做什么", "帮助", "业务"], a: "所提供的全部内容。六项服务,一个运营整体。智能体与自主工作流:您的前台、跟进与预订,每天处理。生产环境中的机器学习:从您自己的记录中提取预警。人们真正使用的产品:店面、预订流程与内部屏幕,按书面规格设计。沉浸式与互联:在建造任何东西之前,用模拟作为证据。云、安全与 IT:持续验证的基础设施,备份经过恢复测试。可持续设计:将设计归纳为有文档的系统。Carte Blanche 将整个运营汇集为一项委托。每项委托都从评估开始,作为受管理的系统运行。可以按名称询问任何一项服务以获取完整详情。", contact: true },
         { id: "method", k: ["方法", "流程", "如何工作", "怎么开始", "多久", "时间"], a: "每项委托都从评估开始,按照固定价格的书面计划推进,作为受管理的系统运行。没有什么会被交出去然后听天由命。您见面的人就是做事的人。时间在书面计划中确定,在任何工作开始之前。" },
-        { id: "carte", k: ["carte blanche", "整个运营", "全部", "整体"], a: "Carte Blanche。将整个运营作为一项委托:前台、预警、存在与根基,由工作室与实验室从头到尾构思、汇集并运行。", contact: true },
+        { id: "carte", k: ["carte blanche", "整个运营", "全部", "整体"], a: "Carte Blanche。将整个运营作为一项委托:前台、预警、存在与根基,由工作室与实验室从头到尾构思、汇集并运行。一切从评估开始:495 美元,全额抵扣首个委托。", contact: true },
         { id: "contact", k: ["联系", "咨询", "邮件", "真人", "电话"], a: "联系页面直接通达工作室与实验室。每个认真的咨询都会在一个工作日内得到回复,每项委托都以书面形式签约,固定价格,并有具名的负责人。", contact: true },
         { id: "whatis", k: ["ovia是什么", "什么是ovia", "你们是谁", "介绍一下ovia"], a: "OVIA 是一家工作室与实验室,为任何人、在任何领域设计、构建并运行技术:能够回应、学习、创造、沉浸、保护并持久的技术,全部从头到尾受管理。 可以询问服务内容,或按名称询问任何一项服务以获取完整详情。" },
         { id: "hello", k: ["你好", "您好", "早上好"], a: "欢迎。可以询问服务内容、工作方法或价格,或在下方选择一个主题。" } ] },
     ja: { ui: { open: "ご質問は?", title: "OVIA Inc Studio Lab", placeholder: "サービス、進め方、料金について", send: "送信",
       privacy: "ここに入力した内容はどこにも送信されません。回答はお使いの端末上で生成されます。",
       welcome: "OVIAは、誰のためにも、どの分野でもテクノロジーを設計し、構築し、運用するスタジオでありラボです:応答し、学び、創造し、没入させ、守り、続くテクノロジー、そのすべてを最初から最後まで管理します。 ようこそ。サービス内容、進め方、料金についてご質問いただくか、トピックをお選びください。",
-      fallback: "私たちが知っているのは OVIA だけです。サービス内容、進め方、料金についてご質問いただくか、お問い合わせページからスタジオとラボへ直接ご連絡ください。", clarify: "短くお書きください:ご要望、サービスやソリューションの名前、または料金、進め方、連絡先。",
+      fallback: "その質問はアシスタントの範囲を超えています。お問い合わせページからスタジオとラボへ直接ご連絡いただけます。真剣なお問い合わせには1営業日以内に返信いたします。", clarify: "短くお書きください:ご要望、サービスやソリューションの名前、または料金、進め方、連絡先。",
       contactBtn: "お問い合わせページへ", chips: ["サービス", "料金", "進め方", "Carte Blanche", "お問い合わせ"] },
       intents: [
         { id: "gk-ai", k: ["人工知能", "aiとは", "人工知能とは", "aiの説明"], a: "人工知能は、かつて人間の判断に委ねられていた仕事を行うソフトウェアです:読む、書く、判断する、予測する、会話する。現代のAIは固定されたルールに従うのではなく、事例からパターンを学ぶため、旧来のソフトウェアでは扱えなかった変化の多い仕事を担えます。それは単一の製品ではなく、ほぼあらゆる運用に入り込める層です。OVIAはその層を管理されたシステムとして設計、構築、運用します:エージェント、機械学習、製品を、お客様自身のコンテキストに合わせて設計します。まずは評価から:$495、初回の契約に全額充当されます。", contact: true },
@@ -428,14 +428,14 @@
         { id: "audit", k: ["監査", "評価", "診断"], a: "評価は入口です。現在の運用のままを調査し、結果は書面計画として戻ります。何を行い、作業にどれだけ時間がかかり、費用がいくらか、すべて固定価格です。評価料は 495 ドルで、最初の案件に全額充当されます。", contact: true },
         { id: "offerings", k: ["サービス", "提供", "何を", "事業", "支援"], a: "提供内容のすべてです。6 つのサービス、1 つの運用。エージェントと自律ワークフロー:受付、フォローアップ、予約を毎日処理します。本番環境の機械学習:自社の記録から警告を引き出します。人々が実際に使う製品:書面仕様に基づいて設計された店舗画面、予約フロー、内部画面。イマーシブと接続:何かを作る前に、シミュレーションを証拠として使います。クラウド、セキュリティ、IT:継続的に検証されるインフラ、復元テスト済みのバックアップ。サステナブルデザイン:デザインを文書化されたシステムに集約します。Carte Blanche は運用全体を 1 件の案件にまとめます。すべての案件は評価から始まり、管理されたシステムとして運用されます。名前を指定してご質問いただければ、詳細をお答えします。", contact: true },
         { id: "method", k: ["進め方", "方法", "プロセス", "始め", "期間", "どれくらい"], a: "すべての案件は評価から始まり、固定価格の書面計画に沿って進み、管理されたシステムとして運用されます。引き渡して任せきりにすることはありません。お会いする人々が、そのまま作業をする人々です。期間は書面計画の中で、何かが始まる前に確定します。" },
-        { id: "carte", k: ["carte blanche", "運用全体", "すべて", "全体"], a: "Carte Blanche。運用全体を 1 件の案件として:受付、警告、存在感、基盤を、スタジオとラボが最初から最後まで構想し、集約し、運用します。", contact: true },
+        { id: "carte", k: ["carte blanche", "運用全体", "すべて", "全体"], a: "Carte Blanche。運用全体を 1 件の案件として:受付、警告、存在感、基盤を、スタジオとラボが最初から最後まで構想し、集約し、運用します。まずは評価から始まります。495 ドル、最初の案件に全額充当されます。", contact: true },
         { id: "contact", k: ["問い合わせ", "連絡", "相談", "メール", "担当"], a: "お問い合わせページはスタジオとラボに直接つながります。真剣なお問い合わせには 1 営業日以内に返信し、すべての案件は書面で契約され、固定価格で、責任者が明記されます。", contact: true },
         { id: "whatis", k: ["oviaとは", "oviaは何", "あなたたちは何", "oviaについて"], a: "OVIAは、誰のためにも、どの分野でもテクノロジーを設計し、構築し、運用するスタジオでありラボです:応答し、学び、創造し、没入させ、守り、続くテクノロジー、そのすべてを最初から最後まで管理します。 サービス内容について、または名前を指定して詳細をお尋ねください。" },
         { id: "hello", k: ["こんにちは", "おはよう", "こんばんは"], a: "ようこそ。サービス内容、進め方、料金についてご質問いただくか、下のトピックをお選びください。" } ] },
     ko: { ui: { open: "질문이 있으신가요?", title: "OVIA Inc Studio Lab", placeholder: "서비스, 방식, 가격 문의", send: "보내기",
       privacy: "여기에 입력한 내용은 어디에도 전송되지 않습니다. 답변은 사용 중인 기기에서 생성됩니다.",
       welcome: "OVIA는 누구나, 어떤 분야에서든 기술을 설계하고, 구축하고, 운영하는 스튜디오이자 랩입니다: 응답하고, 배우고, 창조하고, 몰입시키고, 보호하고, 지속되는 기술, 그 모든 것을 처음부터 끝까지 관리합니다. 환영합니다. 서비스 내용, 진행 방식, 가격에 대해 질문하시거나 주제를 선택해 주세요.",
-      fallback: "저희가 아는 것은 OVIA뿐입니다. 서비스 내용, 진행 방식, 가격에 대해 질문하시거나, 스튜디오와 랩에 직접 닿는 연락 페이지를 이용해 주세요.", clarify: "짧게 적어 주세요: 필요한 것, 서비스나 솔루션의 이름, 또는 가격, 방식, 연락처.",
+      fallback: "그 질문은 어시스턴트의 범위를 벗어납니다. 연락 페이지로 스튜디오와 랩에 직접 닿을 수 있으며, 진지한 문의에는 1영업일 이내에 답변드립니다.", clarify: "짧게 적어 주세요: 필요한 것, 서비스나 솔루션의 이름, 또는 가격, 방식, 연락처.",
       contactBtn: "연락 페이지로 이동", chips: ["서비스", "가격", "진행 방식", "Carte Blanche", "연락"] },
       intents: [
         { id: "gk-ai", k: ["인공지능", "ai란", "인공지능이란", "ai 설명"], a: "인공지능은 과거에 인간의 판단에 맡겨졌던 일을 수행하는 소프트웨어입니다: 읽기, 쓰기, 결정, 예측, 대화. 현대 인공지능은 고정된 규칙을 따르는 대신 사례에서 패턴을 학습하므로, 옛 소프트웨어가 감당하지 못하던 변화 많은 일을 처리합니다. 인공지능은 단일 제품이 아니라 거의 모든 운영에 들어갈 수 있는 층입니다. OVIA는 이 층을 관리되는 시스템으로 설계하고, 구축하고, 운영합니다: 에이전트, 머신러닝, 제품을 고객 고유의 맥락에 맞춰 엔지니어링합니다. 시작은 평가부터입니다: $495, 첫 계약에 전액 공제됩니다.", contact: true },
@@ -455,14 +455,14 @@
         { id: "audit", k: ["감사", "평가", "진단"], a: "평가는 입구입니다. 현재 운영 중인 그대로를 조사하고, 결과는 서면 계획으로 돌아옵니다. 무엇을 할지, 작업에 얼마나 걸리는지, 비용이 얼마인지, 모두 고정 가격입니다. 평가 비용은 495달러이며 첫 의뢰에 전액 공제됩니다.", contact: true },
         { id: "offerings", k: ["서비스", "제공", "무엇을", "사업", "도움"], a: "제공하는 전체 내용입니다. 여섯 가지 서비스, 하나의 운영. 에이전트와 자율 워크플로: 프런트 데스크, 후속 조치, 예약을 매일 처리합니다. 운영 환경의 머신러닝: 자체 기록에서 경고를 끌어냅니다. 사람들이 실제로 사용하는 제품: 서면 사양에 따라 설계된 매장 화면, 예약 흐름, 내부 화면. 몰입형과 연결: 무언가를 만들기 전에 시뮬레이션을 증거로 사용합니다. 클라우드, 보안, IT: 지속적으로 검증되는 인프라, 복원 테스트를 거친 백업. 지속 가능한 디자인: 디자인을 문서화된 시스템으로 축소합니다. Carte Blanche는 전체 운영을 하나의 의뢰로 묶습니다. 모든 의뢰는 평가로 시작해 관리되는 시스템으로 운영됩니다. 이름을 지정해 질문하시면 전체 세부 내용을 안내합니다.", contact: true },
         { id: "method", k: ["방식", "방법", "과정", "시작", "기간", "얼마나"], a: "모든 의뢰는 평가로 시작하고, 고정 가격의 서면 계획을 따라 진행되며, 관리되는 시스템으로 운영됩니다. 넘기고 나서 바라는 일은 없습니다. 만나시는 분들이 곧 작업을 하는 분들입니다. 기간은 서면 계획 안에서, 어떤 작업도 시작되기 전에 확정됩니다." },
-        { id: "carte", k: ["carte blanche", "전체 운영", "전부", "모두"], a: "Carte Blanche. 전체 운영을 하나의 의뢰로: 프런트 데스크, 경고, 존재감, 기반을 스튜디오와 랩이 처음부터 끝까지 구상하고, 모으고, 운영합니다.", contact: true },
+        { id: "carte", k: ["carte blanche", "전체 운영", "전부", "모두"], a: "Carte Blanche. 전체 운영을 하나의 의뢰로: 프런트 데스크, 경고, 존재감, 기반을 스튜디오와 랩이 처음부터 끝까지 구상하고, 모으고, 운영합니다. 먼저 평가로 시작합니다. 495달러, 첫 의뢰에 전액 공제됩니다.", contact: true },
         { id: "contact", k: ["연락", "문의", "상담", "이메일", "담당"], a: "연락 페이지는 스튜디오와 랩에 직접 닿습니다. 진지한 문의에는 영업일 기준 1일 이내에 답변하고, 모든 의뢰는 서면으로 계약되며, 고정 가격에 책임자가 명시됩니다.", contact: true },
         { id: "whatis", k: ["ovia란", "ovia가 무엇", "어떤 회사", "ovia 소개"], a: "OVIA는 누구나, 어떤 분야에서든 기술을 설계하고, 구축하고, 운영하는 스튜디오이자 랩입니다: 응답하고, 배우고, 창조하고, 몰입시키고, 보호하고, 지속되는 기술, 그 모든 것을 처음부터 끝까지 관리합니다. 서비스 내용에 대해, 또는 이름을 지정해 전체 세부 내용을 질문해 주세요." },
         { id: "hello", k: ["안녕", "안녕하세요"], a: "환영합니다. 서비스 내용, 진행 방식, 가격에 대해 질문하시거나 아래 주제를 선택해 주세요." } ] },
     ar: { ui: { open: "أسئلة؟", title: "OVIA Inc Studio Lab", placeholder: "اسأل عن العروض والمنهج والأسعار", send: "إرسال",
       privacy: "لا يُرسل أي شيء يُكتب هنا إلى أي مكان. تُنتج الإجابات على جهازك.",
       welcome: "OVIA استوديو ومختبر يصمم ويبني ويدير التكنولوجيا لأي شخص، في أي مجال: تكنولوجيا تجيب وتتعلم وتبتكر وتُغمر وتحمي وتدوم، وكل ذلك مُدار من البداية إلى النهاية. مرحبًا. اسأل عن العروض أو المنهج أو الأسعار، أو اختر موضوعًا.",
-      fallback: "كل ما نعرفه هو OVIA. اسأل عن العروض أو المنهج أو الأسعار، أو استخدم قسم الاتصال الذي يصل مباشرة إلى الاستوديو والمختبر.", clarify: "اكتبها في كلمات قليلة: حاجة لديك، اسم خدمة أو حل، أو الأسعار، الطريقة، التواصل.",
+      fallback: "هذا السؤال يتجاوز قدرة المساعد. يصل قسم الاتصال مباشرة إلى الاستوديو والمختبر، ويُرد على كل استفسار جاد خلال يوم عمل واحد.", clarify: "اكتبها في كلمات قليلة: حاجة لديك، اسم خدمة أو حل، أو الأسعار، الطريقة، التواصل.",
       contactBtn: "الذهاب إلى قسم الاتصال", chips: ["العروض", "الأسعار", "المنهج", "Carte Blanche", "الاتصال"] },
       intents: [
         { id: "gk-ai", k: ["الذكاء الاصطناعي", "ما هو الذكاء الاصطناعي", "شرح الذكاء الاصطناعي", "تعريف الذكاء الاصطناعي"], a: "الذكاء الاصطناعي برمجيات تؤدي عملًا كان محفوظًا للحكم البشري: القراءة والكتابة واتخاذ القرار والتنبؤ والمحادثة. يتعلم الذكاء الاصطناعي الحديث الأنماط من الأمثلة بدل اتباع قواعد ثابتة، فيعالج العمل المتغير الذي عجزت البرمجيات القديمة عن استيعابه. ليس منتجًا واحدًا؛ بل طبقة يمكن أن تدخل في أي عملية تقريبًا. تصمم OVIA هذه الطبقة وتبنيها وتديرها كنظام مُدار: وكلاء وتعلم آلي ومنتجات، مهندسة حول سياقك الخاص. البداية من التقييم: $495، يُخصم بالكامل من أول تعاقد.", contact: true },
@@ -482,7 +482,7 @@
         { id: "audit", k: ["تدقيق", "تقييم", "تشخيص"], a: "التقييم هو الباب الأمامي. تُفحص عمليتك كما تعمل اليوم، وتعود النتائج خطة مكتوبة: ما الذي سيُنجز، وكم يستغرق العمل، وكم يكلف العمل، بسعر ثابت. رسم التقييم 495 دولارًا، يُخصم بالكامل من أول تعاقد.", contact: true },
         { id: "offerings", k: ["عروض", "خدمات", "ماذا تقدمون", "مساعدة", "خدمة"], a: "ما يُقدَّم، بالكامل. ستة عروض، عملية واحدة. الوكلاء وسير العمل الذاتي: مكتبك الأمامي ومتابعاتك وحجوزاتك تُدار كل يوم. التعلم الآلي في الإنتاج: تحذيرات مستخرجة من سجلاتك الخاصة. منتجات يستخدمها الناس فعلًا: واجهات متاجر وتدفقات حجز وشاشات داخلية، مصممة وفق مواصفة مكتوبة. الغامر والمتصل: المحاكاة مستخدمة كدليل قبل بناء أي شيء. السحابة والأمن وتقنية المعلومات: بنية تحتية تحت تحقق مستمر، ونسخ احتياطية مختبرة الاستعادة. التصميم المستدام: التصميم مختصرًا في نظام موثق. وتجمع Carte Blanche العملية بأكملها في تعاقد واحد. يبدأ كل تعاقد بتشخيص ويعمل كنظام مُدار. اسأل عن أي عرض باسمه للحصول على التفصيل الكامل.", contact: true },
         { id: "method", k: ["منهج", "طريقة", "كيف تعملون", "خطوات", "بدء", "مدة", "كم يستغرق"], a: "يبدأ كل تعاقد بتشخيص، ويتقدم وفق خطة مكتوبة بسعر ثابت، ويعمل كنظام مُدار. لا يُسلَّم شيء على أمل أن يصمد. الأشخاص الذين تقابلهم هم الأشخاص الذين يقومون بالعمل. وتُحدد المدد في الخطة المكتوبة، قبل أن يبدأ أي شيء." },
-        { id: "carte", k: ["carte blanche", "العملية بأكملها", "كل شيء", "كامل"], a: "Carte Blanche. العملية بأكملها كتعاقد واحد: المكتب الأمامي والتحذيرات والحضور والأسس، تُصمم وتُجمع وتُدار من البداية إلى النهاية بواسطة الاستوديو والمختبر.", contact: true },
+        { id: "carte", k: ["carte blanche", "العملية بأكملها", "كل شيء", "كامل"], a: "Carte Blanche. العملية بأكملها كتعاقد واحد: المكتب الأمامي والتحذيرات والحضور والأسس، تُصمم وتُجمع وتُدار من البداية إلى النهاية بواسطة الاستوديو والمختبر. يبدأ كل شيء بالتقييم: 495 دولارًا، يُخصم بالكامل من أول تعاقد.", contact: true },
         { id: "contact", k: ["اتصال", "تواصل", "بريد", "شخص", "استشارة"], a: "يصل قسم الاتصال مباشرة إلى الاستوديو والمختبر. ويُرد على كل استفسار جاد خلال يوم عمل واحد، ويُتعاقد على كل عمل كتابة، بسعر ثابت، وبشخص مسؤول مسمى.", contact: true },
         { id: "whatis", k: ["ما هي ovia", "من أنتم", "عن ovia", "ماذا تفعل ovia"], a: "OVIA استوديو ومختبر يصمم ويبني ويدير التكنولوجيا لأي شخص، في أي مجال: تكنولوجيا تجيب وتتعلم وتبتكر وتُغمر وتحمي وتدوم، وكل ذلك مُدار من البداية إلى النهاية. اسأل عن العروض، أو عن أي عرض باسمه، للحصول على التفصيل الكامل." },
         { id: "hello", k: ["مرحبا", "السلام", "صباح الخير"], a: "مرحبًا. اسأل عن العروض أو المنهج أو الأسعار، أو اختر موضوعًا أدناه." } ] }
@@ -538,11 +538,34 @@
   function norm(t) {
     return (t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }
-  function scoreIntents(kb, q) {
+  function skel(t) { return t.replace(/[aeiouy]/g, ""); }
+  function simToken(t, w) {
+    if (t === w) return true;
+    if (Math.min(t.length, w.length) >= 5 && Math.min(t.length, w.length) / Math.max(t.length, w.length) >= 0.7 && (t.indexOf(w) === 0 || w.indexOf(t) === 0)) return true;
+    var lim = w.length >= 8 ? 2 : (w.length >= 5 ? 1 : 0);
+    if (lim > 0 && lev(t, w) <= lim) return true;
+    var st = skel(t), sw = skel(w);
+    if (st.length >= 3 && st === sw) return true;
+    if (st.length >= 4 && sw.length >= 4 && lev(st, sw) <= 1) return true;
+    return false;
+  }
+  function scoreIntents(kb, q, fuzzy) {
     var best = null, bestScore = 0;
+    var qtoks = q.split(/[^a-z0-9]+/).filter(function (t) { return t.length >= 4; });
+    var qp = " " + q.replace(/[^a-z0-9]+/g, " ") + " ";
     kb.intents.forEach(function (it) {
-      var score = 0;
-      it.k.forEach(function (kw) { if (q.indexOf(norm(kw)) !== -1) score += kw.length; });
+      var score = 0, matched = {};
+      it.k.forEach(function (kw) { var nk = norm(kw); if (nk.length <= 3 ? qp.indexOf(" " + nk + " ") !== -1 : q.indexOf(nk) !== -1) { score += kw.length; matched[kw] = 1; } });
+      if (fuzzy === false) { if (score > 0 && it.id === "pricing") score = score * 2 + 2; if (score > bestScore) { bestScore = score; best = it; } return; }
+      var STOPW = { what: 1, how: 1, when: 1, where: 1, which: 1, who: 1, why: 1, does: 1, you: 1, your: 1, yours: 1, the: 1, this: 1, that: 1, with: 1, from: 1, our: 1, their: 1, quoi: 1, comment: 1, quand: 1, pourquoi: 1, quel: 1, quelle: 1, quels: 1, quelles: 1, combien: 1, pour: 1, avec: 1, votre: 1, vos: 1, notre: 1, vous: 1, como: 1, cual: 1, cuando: 1, para: 1, sus: 1, les: 1, des: 1, une: 1, dans: 1, sur: 1, qui: 1, est: 1 };
+      var usedT = {};
+      it.k.forEach(function (kw) {
+        if (matched[kw]) return;
+        norm(kw).split(/[^a-z0-9]+/).forEach(function (w) {
+          if (w.length < 4 || STOPW[w]) return;
+          for (var i = 0; i < qtoks.length; i++) { if (!usedT[i] && simToken(qtoks[i], w)) { score += Math.max(3, w.length - 1); usedT[i] = 1; break; } }
+        });
+      });
       if (score > 0 && it.id === "pricing") score = score * 2 + 2; /* a price word is a strong signal */
       if (score > bestScore) { bestScore = score; best = it; }
     });
@@ -596,7 +619,7 @@
             if (w.length < 5) return;
             toks.forEach(function (t) {
               var d = lev(t, w), lim = w.length >= 9 ? 2 : 1;
-              if (d <= lim && w.length > (bestByIntent[it.id] || 0)) { bestByIntent[it.id] = w.length; bestLangByIntent[it.id] = si === 0 ? "en" : pl; }
+              if ((d <= lim || simToken(t, w)) && w.length > (bestByIntent[it.id] || 0)) { bestByIntent[it.id] = w.length; bestLangByIntent[it.id] = si === 0 ? "en" : pl; }
             });
           });
         });
@@ -608,9 +631,11 @@
       else if (bestByIntent[id] === top) { tie = true; }
     });
     if (!topId || tie || top < 5) return null;
+    var own = KB[pl].intents.filter(function (it) { return it.id === topId; })[0];
+    if (own) return { lang: pl, hit: own, score: top };
     var set = KB[bestLangByIntent[topId]] || KB.en;
     var hit = set.intents.filter(function (it) { return it.id === topId; })[0] || KB.en.intents.filter(function (it) { return it.id === topId; })[0];
-    return hit ? { lang: bestLangByIntent[topId], hit: hit } : null;
+    return hit ? { lang: bestLangByIntent[topId], hit: hit, score: top } : null;
   }
   function answer(text) {
     var q = norm(text), pl = uiLang();
@@ -640,19 +665,38 @@
     var bestLang = pl, best = scoreIntents(KB[pl], q);
     Object.keys(KB).forEach(function (lk) {
       if (lk === pl) return;
-      var r = scoreIntents(KB[lk], q);
+      var r = scoreIntents(KB[lk], q, false);
       var adj = r.score > 0 ? r.score + signalCount(lk, q) * 4 : 0;
-      if (adj > best.score) { best = r; bestLang = lk; }
+      if (adj > best.score + 4) { best = r; bestLang = lk; }
     });
+    if (best.score < 10) {
+      /* The core doors are scored across English, French and Spanish
+         together: a core question in any of them, typed on any page,
+         lands on its topic and is answered in the visitor's language. */
+      var CORE = ["pricing", "audit", "method", "catalogue", "offerings", "contact"];
+      var coreId = null, coreScore = 0;
+      ["en", "fr", "es"].forEach(function (lk) {
+        KB[lk].intents.forEach(function (it) {
+          if (CORE.indexOf(it.id) === -1) return;
+          var r = scoreIntents({ intents: [it] }, q);
+          if (r.score > coreScore) { coreScore = r.score; coreId = it.id; }
+        });
+      });
+      if (coreId && coreScore >= 6 && coreScore > best.score) {
+        var chit = KB[pl].intents.filter(function (it) { return it.id === coreId; })[0] || KB.en.intents.filter(function (it) { return it.id === coreId; })[0];
+        if (chit) return { lang: pl, hit: chit };
+      }
+    }
     if (best.hit && best.hit.id === "catalogue") {
       /* A catalogue ask loses to a substantive match: a need described in
          plain words routes to the offering or solution it describes. */
       var alt = scoreIntents({ intents: KB.en.intents.filter(function (it) { return it.id !== "catalogue"; }) }, q);
       if (alt.hit && alt.score >= 5) { best = alt; bestLang = "en"; }
     }
-    if (!best.hit) {
+    if (!best.hit || best.score < 6) {
       var fz = fuzzyHit(q, pl);
-      if (fz) return fz;
+      if (fz && (!best.hit || (fz.score || 0) >= 6)) return fz;
+      if (best.hit && best.score >= 5) return { lang: bestLang, hit: best.hit };
       var sigLang = pl, sigBest = 1;
       Object.keys(SIGNALS).forEach(function (lk) { var n = signalCount(lk, q); if (n > sigBest) { sigBest = n; sigLang = lk; } });
       if (chosenLang) sigLang = chosenLang;
@@ -671,6 +715,14 @@
     if (chosenLang && chosenLang !== bestLang) {
       var cv = KB[chosenLang].intents.filter(function (it) { return it.id === best.hit.id; })[0];
       if (cv) return { lang: chosenLang, hit: cv };
+    }
+    if (bestLang === "en" && pl !== "en" && !signalCount("fr", q) && !signalCount("es", q)) {
+      var exact = 0;
+      best.hit.k.forEach(function (kw) { if (q.indexOf(norm(kw)) !== -1) exact += kw.length; });
+      if (exact < 5) {
+        var own2 = KB[pl].intents.filter(function (it) { return it.id === best.hit.id; })[0];
+        if (own2) return { lang: pl, hit: own2 };
+      }
     }
     /* Core languages carry the core answers; detailed offerings come from the
        English set when the active set lacks that intent id. */
@@ -860,7 +912,20 @@
         input.focus();
         return;
       }
-      addMsg(KB[L].ui.fallback, "bot");
+      var wd = addMsg(KB[L].ui.fallback, "bot");
+      var wg = document.createElement("button");
+      wg.type = "button";
+      wg.className = "oa-go";
+      wg.textContent = KB[L].ui.contactBtn;
+      wg.addEventListener("click", function () {
+        panel.classList.remove("open");
+        if (document.querySelector("#contact") || document.querySelector("#view-contact")) {
+          window.location.hash = "contact";
+          setTimeout(function () { var t = document.querySelector("#contact"); if (t) t.scrollIntoView({ behavior: "smooth" }); }, 350);
+        } else { window.location.href = base + "#contact"; }
+      });
+      wd.appendChild(document.createElement("br"));
+      wd.appendChild(wg);
     } else if (!viaChip && engineState === "ready" && engine) {
       modelAsk(text, res);
       input.value = "";
