@@ -796,7 +796,7 @@
     "Artificial intelligence, in plain terms: A large language model is a program trained on vast amounts of text to predict and produce language. It does not look facts up unless it is connected to sources, and it does not know a firm's business unless that business is placed in front of it. It is fluent by construction, which is why its errors arrive sounding as certain as its correct answers. A chatbot answers. An agent acts. A chatbot holds a conversation inside a window. An agent is a model connected to tools, records and permissions, given a job with boundaries: answer this line, book against this calendar, chase these invoices, escalate anything outside these rules to a person. The difference is not intelligence; it is connection, permission and supervision. Retrieval is how a system answers from sources instead of from memory: the relevant documents are found and placed into the model's context at the moment of the question. Context is everything the model is shown for one task. Training changes the model itself, slowly and at cost; it suits knowledge that is stable and general. Configuration changes what a system is given, what it may do and how it is checked; it suits knowledge that is the firm's own and changes weekly. Most business results come from configuration and context, not from training. Voice AI joins speech recognition, a model and speech synthesis into one conversation on a telephone line, with the same rules as any agent: configured knowledge, bounded actions, a record of every call. Computer vision applies the same pattern to images and video: detecting, counting and flagging against a standard a person set. Automation is the wider discipline underneath: defined steps, run by software, with exceptions raised to people. None of these replaces judgement; each moves routine volume off the people whose judgement the operation needs. What AI cannot do reliably matters as much as what it can. It cannot guarantee a fact it has not been given, and it cannot take responsibility. That is why management and measurement matter more than the model: a configured system, evaluated before launch, scored in operation, corrected on evidence, with a person able to step in, will outperform a stronger model left unmanaged, every month it runs.",
     "The 39 solutions by problem: For operations that must never miss a call or a request: L'Appel de la Nuit, a running first call line in each home's own name, with a written summary before morning rounds. Le Guichet Sans Manque, a configured, running front desk system for one premises. La Ligne des Hôtes, a running guest line around the clock across a property group. Le Lien du Citoyen, a running after hours civic office with every request logged and numbered. La Ligne de Crue, a configured, dormant surge line, activated on named triggers. Le Portail d'Admission, a configured intake system running under one standard. For running the whole operation as one: Carte Blanche, a composite running operation under one written plan. La Garde Continue, the running operation itself, month by month, under one named lead. Le Déploiement des Réseaux, one configuration per location, one head office dashboard, a weekly pilot report. Le Bureau des Copropriétés, a running owners' desk across the whole portfolio. La Passation des Acquisitions, a six week integration artefact set per acquired site. For money followed up and waste found: La Relance, the open items register, a written chase cadence per item type, a weekly ageing report. La Traque aux Dépenses, the savings register, with evidence on every line, plus a ninety day execution order. La Vigie d'Alerte, the warning panel: stock, schedule and billing signals on a single screen. Le Rapport Permanent, a recurring report assembled from the operator's own systems, exceptions page first. For records, documents and knowledge kept straight: Le Registre Sauvé, the rescued record set, plus the pipeline report reconciled against the order book. Le Manuel à Jour, the documentation set plus a help centre, refreshed quarterly. L'Esprit de la Maison, the vault: precedents and templates in one permissioned, interrogable place. La Maison Transmissible, the handover file a buyer, successor or lender can read end to end. Le Dossier du Conseil, the board pack, assembled ahead of every sitting. L'Académie Interne, the academy: roles, learning paths, the standard each path certifies. Le Conseiller Personnel, counsel in writing: documented judgement, no system built by design. For presence, publishing and watching the market: La Façade Refaite, the rebuilt website, live, with answering assistants wired in from launch day. Le Catalogue Vivant, the enriched catalogue data, searchable end to end. La Bibliothèque en Partage, the client's own magazine, produced quarter by quarter under the client's own brand. Le Bulletin du Secteur, each briefing as a document: the change, its meaning, the action it calls for. La Voix du Dirigeant, a produced presence, recurring: profile, content rhythm, network. L'Œil du Marché, the monthly rival watch report, each change evidenced at its source. La Maquette Vivante, a guided, walkable preview of the space or offering. L'Audit de la Vitrine, the report as a PDF: 21 checks scored out of 100, gaps evidenced on the page. For proof, protection and foundations: Le Cachet Renouvelé, a recurring verification cycle: quarterly re-review, monthly scored test calls, one report per cycle. La Remise en Ordre, proven foundations: backups restored in test, hardening applied, a written record. Le Sceau du Fournisseur, the supplier pack as a document set, with an evidence room and an answer library. La Table des Offres, a running bid desk: notices monitored, bids drafted and submitted. Le Livre Blanc, the paper, a two page executive summary, and the source pack. For products, models and engines built to order: L'Outil du Métier, the tool itself, built and live: one workflow end to end. Le Modèle Sur Mesure, the adapted model as the firm's property: weights, recipe and evaluation record handed over. La Licence du Moteur, a term licence to run the engine across the network named in the quote. L'Agent au Nom d'Emprunt, the agent line embedded inside the vendor's own product, under the vendor's brand."
   ].join("\n");
-  var engine = null, engineState = "idle", history = [];
+  var engine = null, engineState = "idle", history = [], lastQ = "";
   function statusEl() { return panel.querySelector(".oa-status"); }
   function setStatus(text) {
     var el = statusEl(); if (!el) return;
@@ -837,9 +837,29 @@
   }
 
   function ask(text, viaChip) {
-    var res = answer(text), L = res.lang;
+    var res = answer(text);
+    /* A short follow-up carries too few words to route on its own, so when
+       it misses, the pair is scored together against the previous question. */
+    var direct = !!(res.hit && !res.hit.clarify);
+    if (lastQ && !direct) {
+      var toks = norm(text).split(/\s+/).filter(Boolean);
+      if (toks.length <= 6) {
+        var res2 = answer(lastQ + " " + text);
+        if (res2.hit && !res2.hit.clarify) res = res2;
+      }
+    }
+    if (direct && res.hit.id !== "hello") lastQ = text;
+    var L = res.lang;
     addMsg(text, "user");
     if (!res.hit) {
+      /* No canned route: the model, when it is running, takes the question
+         with the full knowledge and its own scope wall; otherwise the wall. */
+      if (!viaChip && engineState === "ready" && engine) {
+        modelAsk(text, { lang: L, hit: { id: "model", a: KB[L].ui.fallback, contact: false } });
+        input.value = "";
+        input.focus();
+        return;
+      }
       addMsg(KB[L].ui.fallback, "bot");
     } else if (!viaChip && engineState === "ready" && engine) {
       modelAsk(text, res);
