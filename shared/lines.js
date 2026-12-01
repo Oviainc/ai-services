@@ -9,33 +9,33 @@
 window.OVIA_LINES = {
   en: {
     headline: "Designed in the Studio. Proven in the Lab.",
-    definition: "OVIA is a studio and a lab that designs, builds and runs technology for anyone, in any domain: systems that answer, learn, create, immerse, guard and last, all of it managed end to end.",
+    definition: "OVIA is a studio and a lab that designs, builds and runs technology for anyone, in any domain: systems that answer, learn, create, immerse, secure and last, all of it managed end to end.",
     subline: "OVIA designs, builds and runs technology for anyone, in any domain: that answers, learns, creates, immerses, protects and lasts, all of it managed end to end.",
     buyer: "Anyone. Any domain. Premium by design.",
     pilot: "Begin at a single site. Fixed price, in writing, before anything starts.",
     cta: "Got questions?",
     stamp: "#toyoursatisfaction",
-    metadesc: "OVIA is a studio and a lab that designs, builds and runs technology for anyone, in any domain: systems that answer, learn, create, immerse, guard and last, all of it managed end to end."
+    metadesc: "OVIA is a studio and a lab that designs, builds and runs technology for anyone, in any domain: systems that answer, learn, create, immerse, secure and last, all of it managed end to end."
   },
   fr: {
     headline: "Conçu dans le studio. Prouvé dans le laboratoire.",
-    definition: "OVIA est un studio et un laboratoire qui conçoit, construit et exploite la technologie pour tout le monde, dans tout domaine : des systèmes qui répondent, apprennent, créent, immergent, gardent et durent, le tout géré de bout en bout.",
+    definition: "OVIA est un studio et un laboratoire qui conçoit, construit et exploite la technologie pour tout le monde, dans tout domaine : des systèmes qui répondent, apprennent, créent, immergent, sécurisent et durent, le tout géré de bout en bout.",
     subline: "OVIA conçoit, construit et exploite la technologie pour tout le monde, dans tout domaine : qui répond, apprend, crée, immerge, protège et dure, le tout géré de bout en bout.",
     buyer: "Tout le monde. Tout domaine. Premium par conception.",
     pilot: "Commencez par un seul site. Prix fixe, par écrit, avant que quoi que ce soit commence.",
     cta: "Des questions ?",
     stamp: "#toyoursatisfaction",
-    metadesc: "OVIA est un studio et un laboratoire qui conçoit, construit et exploite la technologie pour tout le monde, dans tout domaine : des systèmes qui répondent, apprennent, créent, immergent, gardent et durent, le tout géré de bout en bout."
+    metadesc: "OVIA est un studio et un laboratoire qui conçoit, construit et exploite la technologie pour tout le monde, dans tout domaine : des systèmes qui répondent, apprennent, créent, immergent, sécurisent et durent, le tout géré de bout en bout."
   },
   es: {
     headline: "Diseñado en el estudio. Probado en el laboratorio.",
-    definition: "OVIA es un estudio y un laboratorio que diseña, construye y opera tecnología para cualquiera, en cualquier dominio: sistemas que responden, aprenden, crean, sumergen, guardan y perduran, todo ello gestionado de principio a fin.",
+    definition: "OVIA es un estudio y un laboratorio que diseña, construye y opera tecnología para cualquiera, en cualquier dominio: sistemas que responden, aprenden, crean, sumergen, aseguran y perduran, todo ello gestionado de principio a fin.",
     subline: "OVIA diseña, construye y opera tecnología para cualquiera, en cualquier dominio: que responde, aprende, crea, sumerge, protege y perdura, todo ello gestionado de principio a fin.",
     buyer: "Cualquiera. Cualquier dominio. Premium por diseño.",
     pilot: "Empiece por un solo sitio. Precio fijo, por escrito, antes de que empiece nada.",
     cta: "¿Preguntas?",
     stamp: "#toyoursatisfaction",
-    metadesc: "OVIA es un estudio y un laboratorio que diseña, construye y opera tecnología para cualquiera, en cualquier dominio: sistemas que responden, aprenden, crean, sumergen, guardan y perduran, todo ello gestionado de principio a fin."
+    metadesc: "OVIA es un estudio y un laboratorio que diseña, construye y opera tecnología para cualquiera, en cualquier dominio: sistemas que responden, aprenden, crean, sumergen, aseguran y perduran, todo ello gestionado de principio a fin."
   }
 };
 
