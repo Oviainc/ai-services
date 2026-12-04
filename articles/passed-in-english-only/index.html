@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.mymemory.translated.net; object-src 'none'; base-uri 'self'">
+<title>Passed in English Only: Voice Agents Meet Nine Languages — Ovia Inc</title>
+<meta name="description" content="ServiceNow AI ran all 213 EVA-Bench voice scenarios in nine languages. Every system scored lower outside English, and no system passed more than 12 percent of scenarios in all nine.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Passed in English Only: Voice Agents Meet Nine Languages">
+<meta property="og:description" content="ServiceNow AI ran all 213 EVA-Bench voice scenarios in nine languages. Every system scored lower outside English, and no system passed more than 12 percent of scenarios in all nine.">
+<meta property="og:url" content="https://oviainc.github.io/ai-services/articles/passed-in-english-only/">
+<meta property="og:image" content="https://oviainc.github.io/ai-services/articles/passed-in-english-only/ovia-inc-passed-in-english-only-hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{--bg:#0A0E14;--panel:#101823;--text:#FFFFFF;--muted:#B9C4CE;--line:#22303E;--accent:#2E9BD6;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',Times,serif;line-height:1.6;}
+  a{color:var(--accent);}
+  .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  /* masthead zone over the article background image */
+  .mastzone{position:relative;overflow:hidden;border-bottom:1px solid var(--line);}
+  .mast-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.22;}
+  .mast-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,20,.52),rgba(10,14,20,.94));}
+  .mast-inner{position:relative;max-width:1180px;margin:0 auto;padding:24px 22px 42px;}
+  .masthead{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .masthead a.logo{display:block;line-height:0;}
+  .masthead img.logo{height:46px;width:auto;display:block;}
+  .wordmark{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.34em;font-size:13px;text-transform:uppercase;color:var(--text);}
+  .langbar{display:flex;align-items:center;gap:10px;margin-left:auto;}
+  .langbar label{color:var(--muted);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .langbar select{background:#101823;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.95rem;max-width:52vw;}
+  .kicker{color:var(--accent);font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;margin:44px 0 16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  h1.display{font-family:"Arial Narrow Bold","Franklin Gothic Medium",Impact,Haettenschweiler,"Helvetica Neue Condensed Bold",sans-serif;text-transform:uppercase;font-weight:700;font-size:clamp(2.5rem,6.4vw,4.7rem);line-height:.99;letter-spacing:.004em;max-width:1020px;}
+  .standfirst{font-size:clamp(1.12rem,2.3vw,1.42rem);font-style:italic;color:var(--muted);max-width:780px;line-height:1.5;margin-top:18px;}
+  .byline{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--line);margin-top:24px;padding-top:14px;}
+  /* hero */
+  .hero-zone{max-width:1180px;margin:34px auto 0;padding:0 22px;}
+  figure.hero img{width:100%;height:auto;display:block;border-radius:2px;}
+  figcaption{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.78rem;color:var(--muted);padding-top:8px;letter-spacing:.03em;}
+  /* body columns */
+  main{max-width:1180px;margin:0 auto;padding:6px 22px 30px;}
+  .cols{margin-top:30px;font-size:1.16rem;line-height:1.75;}
+  @media (min-width:1020px){.cols{column-count:2;column-gap:54px;}}
+  .cols p{margin:0 0 20px;}
+  .cols p.first::first-letter{font-family:"Arial Narrow Bold","Franklin Gothic Medium",Impact,sans-serif;font-size:5.4rem;line-height:.78;float:left;padding:.55rem .9rem 0 0;color:var(--accent);font-weight:700;}
+  h2.sec{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.88rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin:36px 0 14px;border-top:2px solid var(--accent);padding-top:14px;break-after:avoid;}
+  h2.sec:first-child{margin-top:0;}
+  blockquote.pull{column-span:all;font-size:clamp(1.55rem,3.6vw,2.35rem);line-height:1.3;font-style:italic;text-align:center;color:var(--accent);margin:42px 0;padding:4px 12px;}
+  figure.body{margin:4px 0 22px;break-inside:avoid;}
+  figure.wide{column-span:all;margin:30px 0 34px;}
+  figure.body img,figure.wide img{width:100%;height:auto;display:block;border-radius:2px;}
+  .keybox{break-inside:avoid;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);padding:18px 20px 10px;margin:0 0 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .keybox h3{font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
+  .keybox li{margin:0 0 9px 18px;font-size:.95rem;line-height:1.5;}
+  /* references + tags + footer */
+  .refs-sec{margin-top:44px;border-top:1px solid var(--line);padding-top:24px;}
+  .refs-sec h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.88rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+  ul.refs{list-style:none;}
+  ul.refs li{margin-bottom:10px;color:var(--muted);font-size:.95rem;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  ul.refs a{color:var(--accent);text-decoration:none;word-break:break-all;}
+  ul.refs a:hover{text-decoration:underline;}
+  p.tags{color:var(--accent);font-size:.95rem;margin-top:26px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  footer{border-top:1px solid var(--line);margin-top:38px;padding:22px 0 10px;font-size:.95rem;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  footer .frow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  footer img.flogo{height:30px;width:auto;display:block;}
+  footer a{color:var(--accent);text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+  footer .ftag{color:var(--text);letter-spacing:.06em;}
+  @media (max-width:640px){.mast-inner{padding:18px 16px 30px;}main,.hero-zone{padding-left:16px;padding-right:16px;}h1.display{font-size:2.35rem;}.cols{font-size:1.08rem;}}
+</style>
+<style id="arch-css">
+/* Layout archetype: quote (big-quote led) */
+body.arch-quote .mast-bg{opacity:.07;}
+body.arch-quote blockquote.opener{font-size:clamp(2.1rem,5.4vw,3.8rem);line-height:1.16;font-style:italic;color:var(--text);margin-top:36px;padding-top:24px;border-top:3px solid var(--accent);max-width:1000px;}
+body.arch-quote .cols{margin-top:26px;}
+body.arch-quote .hero-zone{max-width:1180px;margin:44px auto 4px;padding:0;}
+</style>
+</head>
+<body class="arch arch-quote">
+<header class="mastzone">
+  <div class="mast-bg" style="background-image:url('ovia-inc-passed-in-english-only-background.webp')"></div>
+  <div class="mast-shade"></div>
+  <div class="mast-inner">
+    <div class="masthead">
+      <a class="logo" href="../../" aria-label="Ovia Inc — home"><img class="logo" src="../../assets/ovia-inc-logo-white.webp" alt="Ovia Inc — logo"></a>
+      <span class="wordmark">Ovia Inc — Magazine</span>
+      <div class="langbar">
+        <label for="langPick" data-tr>Language</label>
+        <select id="langPick" aria-label="Choose your language">
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+            <option value="de">Deutsch</option>
+            <option value="it">Italiano</option>
+            <option value="pt">Português</option>
+            <option value="pt-BR">Português (Brasil)</option>
+            <option value="nl">Nederlands</option>
+            <option value="sv">Svenska</option>
+            <option value="nb">Norsk</option>
+            <option value="da">Dansk</option>
+            <option value="fi">Suomi</option>
+            <option value="pl">Polski</option>
+            <option value="cs">Čeština</option>
+            <option value="sk">Slovenčina</option>
+            <option value="sl">Slovenščina</option>
+            <option value="hr">Hrvatski</option>
+            <option value="sr">Srpski</option>
+            <option value="uk">Українська</option>
+            <option value="ru">Русский</option>
+            <option value="bg">Български</option>
+            <option value="el">Ελληνικά</option>
+            <option value="tr">Türkçe</option>
+            <option value="ro">Română</option>
+            <option value="hu">Magyar</option>
+            <option value="et">Eesti</option>
+            <option value="lv">Latviešu</option>
+            <option value="lt">Lietuvių</option>
+            <option value="ga">Gaeilge</option>
+            <option value="cy">Cymraeg</option>
+            <option value="is">Íslenska</option>
+            <option value="ca">Català</option>
+            <option value="eu">Euskara</option>
+            <option value="gl">Galego</option>
+            <option value="sq">Shqip</option>
+            <option value="mk">Македонски</option>
+            <option value="az">Azərbaycan</option>
+            <option value="ka">ქართული</option>
+            <option value="hy">Հայերեն</option>
+            <option value="kk">Қазақша</option>
+            <option value="uz">Oʻzbek</option>
+            <option value="ar">العربية</option>
+            <option value="he">עברית</option>
+            <option value="fa">فارسی</option>
+            <option value="ur">اردو</option>
+            <option value="hi">हिन्दी</option>
+            <option value="bn">বাংলা</option>
+            <option value="pa">ਪੰਜਾਬੀ</option>
+            <option value="ta">தமிழ்</option>
+            <option value="te">తెలుగు</option>
+            <option value="ml">മലയാളം</option>
+            <option value="mr">मराठी</option>
+            <option value="gu">ગુજરાતી</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="ne">नेपाली</option>
+            <option value="si">සිංහල</option>
+            <option value="th">ไทย</option>
+            <option value="vi">Tiếng Việt</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="ms">Bahasa Melayu</option>
+            <option value="fil">Filipino</option>
+            <option value="zh-CN">中文 (简体)</option>
+            <option value="zh-TW">中文 (繁體)</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="sw">Kiswahili</option>
+            <option value="am">አማርኛ</option>
+            <option value="ha">Hausa</option>
+            <option value="yo">Yorùbá</option>
+            <option value="ig">Igbo</option>
+            <option value="zu">IsiZulu</option>
+            <option value="af">Afrikaans</option>
+            <option value="my">မြန်မာ</option>
+            <option value="km">ខ្មែរ</option>
+            <option value="lo">ລາວ</option>
+            <option value="mn">Монгол</option>
+          </select>
+      </div>
+    </div>
+    <p class="kicker" data-tr>Ovia Inc — Voice Agents · Multilingual Evaluation</p>
+    <h1 class="display" data-tr>Passed in English Only: Voice Agents Meet Nine Languages</h1>
+    <p class="standfirst" data-tr>ServiceNow AI ran the same 213 service calls in nine languages. Every voice system scored lower outside English, and the English ranking did not survive the trip.</p>
+    <p class="byline" data-tr>Ovia Inc · Studio and Lab · 6 min read</p>
+      <blockquote class="pull opener" data-tr>None of these are reasoning failures. Each one is a context failure.</blockquote>
+  </div>
+</header>
+<main>
+  <div class="cols">
+<p class="first" data-tr>An English benchmark score tells a buyer how a voice agent handles English callers. On December 2, 2026, ServiceNow AI published the test that asks what happens next: the same 213 enterprise scenarios, run in nine languages, with the same tasks and the same business rules. Every one of the six voice systems tested scored lower in the eight other languages than in English, the authors report. Accuracy fell 17 points on average. The ranking that looked settled in English did not survive the trip.</p>
+<p data-tr>EVA-Multilingual extends EVA-Bench, built on realistic service calls in three domains: airline customer service, medical human resources, and IT service management. Conversations are scored on accuracy, called EVA-A (task completion, faithfulness, speech fidelity), and on experience, called EVA-X (progression, conciseness, turn taking), across English, European French, European Spanish, Italian, German, Dutch, Japanese, Korean and Hindi.</p>
+<aside class="keybox"><h3 data-tr>Key points</h3><ul><li data-tr>ServiceNow AI released EVA-Multilingual on December 2, 2026: all 213 EVA-Bench scenarios in nine languages, tasks and rules unchanged.</li><li data-tr>All six systems scored lower outside English; accuracy pass rates fell 17 points on average and experience fell 11 points, as reported by the authors.</li><li data-tr>No system passed more than 12 percent of scenarios on accuracy in all nine languages; the strongest English system passed 86 percent in English and 7 percent in every language.</li><li data-tr>The failures are specific: letters confused with digits that sound alike, wrong grammatical gender, and spelled identifiers damaged between scripts.</li></ul></aside>
+<h2 class="sec" data-tr>01 · The release: one task set, nine languages</h2>
+<p data-tr>The design choice that gives the release its force is restraint. Each scenario keeps its original task and business policies, so results stay comparable with English. What changes is the caller-facing surface: names in native script and, where relevant, romanized form, phone numbers, greetings and opening requests, applied consistently to the simulator instructions, the tool database and the expected outcomes. A scenario can be solved the same way in every language, which means a lower score points at the language handling, not at a harder task.</p>
+<p data-tr>The judging changed with the data. Trained native speaker linguists wrote language-specific guidance for the automated judges: speech fidelity accepts valid local pronunciations, faithfulness separates loanwords from answers in the wrong language and checks persona gender, and conciseness allows normal local politeness. Without that guidance, a correct local answer could be marked wrong by an English-shaped ruler.</p>
+<figure class="body"><img src="ovia-inc-passed-in-english-only-body-1.webp" alt="Ovia Inc — A customer support floor, agents at dual-monitor desks along tall windows, a team lead standing mid-conversation"><figcaption data-tr>A customer support floor, headsets on and screens live. Service calls are the workload EVA-Bench simulates, one caller and one task at a time. Image: Ovia Inc</figcaption></figure>
+<h2 class="sec" data-tr>02 · Why English hides the failures</h2>
+<p data-tr>The failures the benchmark surfaces never occur in English, which is why English-only testing cannot see them. In Japanese, the letter Q and the digit 9 can both be read as kyū; in one published transcript, a caller corrects a diagnostic code and marks each character as letter or digit, and the agent still writes the digit, so the record is updated incorrectly. In a French facilities call, an agent configured with a female persona answers in masculine forms. In a Hindi support call, a caller spells an application name with Hindi letter names, and the agent adds a letter while converting to the Latin-script field, so the lookup fails. None of these are reasoning failures. Each one is a context failure: the exact characters, forms and registers of a language, lost between the ear and the tool.</p>
+
+<p data-tr>The averages hide how uneven the drop is. Japanese and Korean were hardest on accuracy, at 35 and 26 points below English, significant for all six systems in both. German stayed closest, six points lower. Rankings moved as well: the two strongest English systems on accuracy, at 0.86 and 0.79, fell to 0.32 and 0.26 in Japanese, behind a system at 0.50. In Korean, one system fell from second to last on experience, from 0.96 to 0.35, while another lost only 4.2 points on that measure. A language that breaks one stack can sit close to English for another, which is why a single headline score misleads.</p>
+<h2 class="sec" data-tr>03 · The operations angle: test where callers live</h2>
+<p data-tr>We build and run agents for callers who do not all speak English, and we ship every surface in every language from the first build. That rule, held at Ovia since the Context Engineering practice opened in December 2022, sounds like a publishing preference until a result like this one prices it. A voice agent is a chain of context decisions: what the recognizer hears, what the model keeps, what the tool receives, what the voice says back. EVA-Multilingual shows the chain breaking at the language joints, on identifiers, agreement and register, long before it breaks on reasoning.</p>
+<p data-tr>The practical reading for operators is plain. Test each language as its own deployment, with its own scenarios, its own judge guidance and its own pass mark, and never let an English result stand in for the rest. Keep identifiers sacred across scripts: a spelled name or code must arrive at the tool exactly as the record holds it. Configure persona, gender and formality per language, then test that the agent holds them for a whole call. Those are context engineering disciplines, and they are testable before a single real caller is put at risk.</p>
+<figure class="wide"><img src="ovia-inc-passed-in-english-only-body-2.webp" alt="Ovia Inc — Two telephone operators at a 1950s cord switchboard, patching calls by hand"><figcaption data-tr>Telephone operators at a 1950s cord switchboard. Human operators carried language, register and exact identifiers as craft; the benchmark asks whether voice agents can. Image: Ovia Inc</figcaption></figure>
+<h2 class="sec" data-tr>04 · The fine print</h2>
+<p data-tr>The authors state their limits directly. Six systems were tested, so the results describe those systems, not voice agents in general. The nine languages omit tonal languages such as Mandarin and right-to-left scripts such as Arabic. Scenarios were adapted from English originals, keeping comparisons clean but missing region-native workflows. Callers were simulated, without real accents and background noise. Judges were automated and may judge some languages less accurately than English. English runs had three trials per scenario, localized runs one. All figures here are ServiceNow AI reported results from its own evaluation, not independent measurements.</p>
+<h2 class="sec" data-tr>05 · What to watch</h2>
+<p data-tr>The team plans harder conditions next, including caller interruptions and back-channeling, ordinary in real calls and largely absent from clean simulations, so the gaps could widen before they narrow. The release also ships tooling for adding languages, with a clear warning: generated data and judge guidance should be reviewed by speakers of the target locale before any run is trusted. Watch for the first results in tonal and right-to-left languages, and for vendors publishing per-language scores beside the English headline. Until they do, an English score is a partial result wearing a full result's clothes.</p>
+<p data-tr>We read this release as a measurement of a habit the industry can still change: evaluating in the language of the builder instead of the languages of the caller. The fix is not a bigger model announced in English. The fix is a test set, a judge and a pass mark for every language served, run before deployment and after every change. That is operations work, and operations work is where voice agents earn trust.</p>
+
+  </div>
+  <div class="hero-zone">
+  <figure class="hero">
+    <img src="ovia-inc-passed-in-english-only-hero.webp" alt="Ovia Inc — A simultaneous interpreter in a sound booth, headset on, speaking into the microphone with the conference hall beyond the glass">
+    <figcaption data-tr>Inside the booth: an interpreter at the microphone, the hall beyond the glass. Professional interpreting has always been judged language by language; voice agents now face the same standard. Image: Ovia Inc</figcaption>
+  </figure>
+</div>
+<div class="refs-sec">
+    <h2 data-tr>References</h2>
+    <ul class="refs">
+<li><span data-tr>ServiceNow AI — “EVA-Bench Goes Multilingual: What English Scores Don't Tell You”, Hugging Face Blog, December 2, 2026:</span> <a href="https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual">https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual</a></li>
+<li><span data-tr>Tensor Journal — “Hugging Face extends EVA-Bench to nine languages”, December 2, 2026:</span> <a href="https://tensorjournal.com/en/news/eva-bench-multilingual-language-gaps">https://tensorjournal.com/en/news/eva-bench-multilingual-language-gaps</a></li>
+<li><span data-tr>Photographs: all photographs made in-house by Ovia Inc for this article.</span></li>
+<li><span data-tr>Ovia Inc Studio Lab — AI operations and context engineering, managed end to end:</span> <a href="https://oviainc.github.io/ai-services/">https://oviainc.github.io/ai-services/</a></li>
+
+    </ul>
+  </div>
+  <p class="tags">#ArtificialIntelligence #VoiceAI #AIAgents #AIOperations #MultilingualAI #toyoursatisfaction</p>
+  <footer>
+    <div class="frow">
+      <a href="../../" aria-label="Ovia Inc — home"><img class="flogo" src="../../assets/ovia-inc-logo-white.webp" alt="Ovia Inc — logo"></a>
+      <span><a href="../../">Ovia Inc</a> · <span data-tr>Source on GitHub:</span> <a href="https://github.com/Oviainc/ai-services">github.com/Oviainc/ai-services</a></span>
+      <span class="ftag">#toyoursatisfaction</span>
+    </div>
+  </footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var originals = [];
+  function collect() {
+    originals = [];
+    document.querySelectorAll("[data-tr]").forEach(function (el) {
+      originals.push({ el: el, text: el.textContent });
+    });
+  }
+  function restore() {
+    originals.forEach(function (o) { o.el.textContent = o.text; });
+    document.documentElement.lang = "en";
+  }
+  function langName(code) {
+    try {
+      var n = new Intl.DisplayNames(["en"], { type: "language" }).of(code);
+      return n ? n.charAt(0).toUpperCase() + n.slice(1) : code;
+    } catch (e) { return code; }
+  }
+  function setLangChip(code) {
+    var sel = document.getElementById("langPick");
+    if (!sel) return;
+    var has = false;
+    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === code) has = true;
+    if (!has) {
+      var opt = document.createElement("option");
+      opt.value = code; opt.textContent = langName(code);
+      sel.appendChild(opt);
+    }
+    sel.value = code;
+  }
+  function normalizeLang(raw) {
+    if (!raw) return null;
+    var c = String(raw).trim().replace("_", "-");
+    if (!c) return null;
+    var low = c.toLowerCase();
+    if (low.indexOf("zh") === 0) return (low.indexOf("tw") > -1 || low.indexOf("hk") > -1) ? "zh-TW" : "zh-CN";
+    if (low.indexOf("pt") === 0) return low.indexOf("br") > -1 ? "pt-BR" : "pt";
+    return low.split("-")[0];
+  }
+  function detectTargetLang() {
+    var candidates = [];
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      if (q) candidates.push(q);
+    } catch (e) {}
+    if (navigator.languages && navigator.languages.length) candidates = candidates.concat(navigator.languages);
+    if (navigator.language) candidates.push(navigator.language);
+    for (var i = 0; i < candidates.length; i++) {
+      var c = normalizeLang(candidates[i]);
+      if (c) return c;
+    }
+    return "en";
+  }
+  var translationCache = new Map();
+  var deviceTranslator = null;
+  function createDeviceTranslator(target) {
+    var spec = { sourceLanguage: "en", targetLanguage: target };
+    var attempt = null;
+    try {
+      if ("Translator" in self && typeof Translator.create === "function") {
+        attempt = (Translator.availability ? Translator.availability(spec) : Promise.resolve("available"))
+          .then(function (a) { return a === "unavailable" ? null : Translator.create(spec); });
+      } else if (self.translation && typeof self.translation.createTranslator === "function") {
+        attempt = self.translation.createTranslator(spec);
+      }
+    } catch (e) { attempt = null; }
+    if (!attempt) return Promise.resolve(null);
+    return attempt.then(function (t) { return t || null; }).catch(function () { return null; });
+  }
+  function webLangCode(target) {
+    if (target === "zh") return "zh-CN";
+    return target;
+  }
+  function translateViaWeb(text, target) {
+    var url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(text) +
+              "&langpair=" + encodeURIComponent("en|" + webLangCode(target));
+    return fetch(url).then(function (res) {
+      if (!res.ok) throw new Error("translation http " + res.status);
+      return res.json();
+    }).then(function (data) {
+      var out = data && data.responseData && data.responseData.translatedText;
+      if (!out || /MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID SOURCE|INVALID TARGET/i.test(out)) {
+        throw new Error("translation unavailable");
+      }
+      out = out.replace(/<\/?g[^>]*>/gi, "");
+      if (out.charAt(0) === "[" && out.charAt(out.length - 1) === "]" && text.charAt(0) !== "[") {
+        out = out.slice(1, -1);
+      }
+      var decoder = document.createElement("textarea");
+      decoder.innerHTML = out;
+      return decoder.value;
+    });
+  }
+  function translateChunk(text, target) {
+    if (!text || !text.trim()) return Promise.resolve(text);
+    var cacheKey = target + "\u0001" + text;
+    if (translationCache.has(cacheKey)) return Promise.resolve(translationCache.get(cacheKey));
+    var job = deviceTranslator
+      ? deviceTranslator.translate(text).catch(function () { deviceTranslator = null; return translateViaWeb(text, target); })
+      : translateViaWeb(text, target);
+    return job.then(function (out) {
+      translationCache.set(cacheKey, out);
+      return out;
+    });
+  }
+  function translateText(text, target) {
+    if (text.length <= 420) return translateChunk(text, target);
+    var chunks = [];
+    var rest = text;
+    while (rest.length > 420) {
+      var cut = rest.lastIndexOf(". ", 420);
+      if (cut < 120) cut = rest.lastIndexOf(" ", 420);
+      if (cut < 120) cut = 420;
+      chunks.push(rest.slice(0, cut + 1).trim());
+      rest = rest.slice(cut + 1).trim();
+    }
+    if (rest) chunks.push(rest);
+    return chunks.reduce(function (chain, chunk) {
+      return chain.then(function (acc) {
+        return translateChunk(chunk, target).then(function (t) { acc.push(t); return acc; });
+      });
+    }, Promise.resolve([])).then(function (parts) { return parts.join(" "); });
+  }
+  function translatePage(target) {
+    restore();
+    return createDeviceTranslator(target).then(function (t) {
+      deviceTranslator = t;
+      var index = 0;
+      var translatedAny = false;
+      function worker() {
+        if (index >= originals.length) return Promise.resolve();
+        var o = originals[index++];
+        var src = o.text;
+        if (!src.trim()) return worker();
+        return translateText(src, target).then(function (out) {
+          if (out && out !== src) { o.el.textContent = out; translatedAny = true; }
+        }).catch(function () {}).then(worker);
+      }
+      var workers = [];
+      for (var w = 0; w < 4; w++) workers.push(worker());
+      return Promise.all(workers).then(function () {
+        if (translatedAny) document.documentElement.lang = target;
+      });
+    });
+  }
+  collect();
+  var targetLang = detectTargetLang();
+  setLangChip(targetLang);
+  if (targetLang !== "en") translatePage(targetLang);
+  var langPick = document.getElementById("langPick");
+  if (langPick) {
+    langPick.addEventListener("change", function () {
+      var code = langPick.value;
+      deviceTranslator = null;
+      if (code === "en") { restore(); } else { translatePage(code); }
+    });
+  }
+})();
+</script>
+</body>
+</html>
