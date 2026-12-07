@@ -33,8 +33,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
   /* masthead zone over the piece background image */
   .mastzone{position:relative;overflow:hidden;border-bottom:1px solid var(--line);}
-  .mast-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.22;}
-  .mast-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,20,.52),rgba(10,14,20,.94));}
+  .mast-bg{display:none;}
+  .mast-shade{display:none;}
   .mast-inner{position:relative;max-width:1180px;margin:0 auto;padding:24px 22px 42px;}
   .masthead{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
   .masthead a.logo{display:block;line-height:0;}
@@ -42,9 +42,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .wordmark{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.34em;font-size:13px;text-transform:uppercase;color:var(--text);}
   .langbar{display:flex;align-items:center;gap:10px;margin-left:auto;}
   .langbar label{color:var(--muted);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
-  .langbar select{background:#101823;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.95rem;max-width:52vw;}
+  .langbar select{background:#FFFFFF;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.95rem;max-width:52vw;}
   .kicker{color:var(--accent);font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;margin:44px 0 16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
-  h1.display{font-family:"Arial Narrow Bold","Franklin Gothic Medium",Impact,Haettenschweiler,"Helvetica Neue Condensed Bold",sans-serif;text-transform:uppercase;font-weight:700;font-size:clamp(2.5rem,6.4vw,4.7rem);line-height:.99;letter-spacing:.004em;max-width:1020px;}
+  h1.display{font-family:"Playfair Display",Georgia,"Times New Roman",serif;text-transform:uppercase;font-weight:700;font-size:clamp(2.5rem,6.4vw,4.7rem);line-height:.99;letter-spacing:.004em;max-width:1020px;}
   .standfirst{font-size:clamp(1.12rem,2.3vw,1.42rem);font-style:italic;color:var(--muted);max-width:780px;line-height:1.5;margin-top:18px;}
   .byline{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--line);margin-top:24px;padding-top:14px;}
   /* hero */
@@ -127,7 +127,7 @@ h2.sec{scroll-margin-top:18px;}
   :root{--bg:#F7F3EC;--panel:#FFFDF8;--text:#1C1917;--muted:#6B6259;--line:#DDD2C0;--accent-ink:#C62F35;}
   html{background:var(--bg);}
   body{background:var(--bg);color:var(--text);}
-  h1.display,.display{font-family:"Arial Narrow Bold","Franklin Gothic Medium",Impact,Haettenschweiler,"Helvetica Neue Condensed Bold",sans-serif;text-transform:uppercase;letter-spacing:.04em;font-weight:700;}
+  h1.display,.display{font-family:"Playfair Display",Georgia,"Times New Roman",serif;text-transform:uppercase;letter-spacing:.01em;font-weight:800;}
   .cols{font-family:Georgia,"Times New Roman",serif;}
   @media (min-width:1020px){.cols{column-count:2;column-gap:44px;}}
   .keybox{background:var(--panel);border:none;border-top:4px solid var(--accent);border-bottom:1px solid var(--line);}
@@ -137,8 +137,8 @@ h2.sec{scroll-margin-top:18px;}
   a{color:var(--accent-ink);}
   ul.refs a,.offer-line a,footer a,nav.mag-pn a,p.tags{color:var(--accent-ink)!important;}
   .refs-sec h2{color:var(--accent-ink)!important;}
-  .mastzone{--text:#F5F7FA;--muted:#C3CEDA;}
-  .mastzone a{color:#F5F7FA;}
+  .mastzone{--text:#121212;--muted:#4C4C4C;background:#FFFFFF;}
+  .mastzone a{color:#121212;}
   .offer-block{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);padding:26px 28px;margin:40px 0 8px;}
   .offer-block .offer-line{border-top:none!important;margin:0 0 10px!important;padding-top:0!important;font-size:1.12rem!important;}
   .offer-note{color:var(--muted);font-size:1rem;margin:0 0 16px;}
@@ -148,6 +148,7 @@ h2.sec{scroll-margin-top:18px;}
 .langbar select{background:var(--panel);}
 </style>
 <style id="lang-fix">select option{color:#14181c;background:#ffffff}#langAny{color-scheme:light}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
 </head>
 <body class="arch arch-quote mag28-v11">
 <!-- Google Tag Manager (noscript) -->
@@ -162,7 +163,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="mast-shade"></div>
   <div class="mast-inner">
     <div class="masthead">
-      <a class="logo" href="https://oviainc.com/" aria-label="Ovia Inc — home"><img class="logo" src="https://oviainc.com/assets/ovia-inc-logo-white.webp" alt="Ovia Inc — logo"></a>
+      <a class="logo" href="https://oviainc.com/" aria-label="Ovia Inc — home"><img class="logo" src="https://oviainc.com/menus/assets/ovia-inc-logo-black.png" alt="Ovia Inc — logo"></a>
       <span class="wordmark">Ovia Inc — Magazine</span>
       <div class="langbar">
         <label for="langPick" data-tr>Language</label>
