@@ -64,7 +64,48 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   ]
 }
 </script>
-<style id="lang-fix">select option{color:#14181c;background:#ffffff}#langAny{color-scheme:light}</style></head><body>
+<style id="lang-fix">select option{color:#14181c;background:#ffffff}#langAny{color-scheme:light}</style><style id="weekly-refresh-2026-12-07">
+/* weekly-refresh-2026-12-07 : The Receipt
+   Shared formatting layer only: topbar, standfirst + record strip,
+   key-points presentation (On the record, provenance tiers), contents
+   ledger, attributed pull line, closing receipt block, offer block,
+   author block. Piece grounds and palettes untouched: every colour
+   below resolves through each page's own root variables, with neutral
+   fallbacks for the hub's paper/ink variable names. */
+.wr-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 4px;padding:10px 0;border-top:1px solid var(--line,var(--rule,#D9D9D9));border-bottom:1px dotted var(--line,var(--rule,#D9D9D9));font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,var(--mut,#555))}
+.wr-meta b{color:var(--text,var(--ink,#000));font-weight:700}
+.wr-meta .n{font-variant-numeric:tabular-nums}
+/* topbar: one baseline, micro-labels separated, ledger rule under */
+.mag-topbar,.toprow{border-bottom:3px double var(--line,var(--rule,#D9D9D9))}
+/* standfirst: thesis set plain serif, no italic softness */
+.standfirst,.iss-head .stand{font-style:normal}
+/* key points become On the record: open ledger, tier tag per point */
+.keybox{background:transparent;border:none;border-top:3px double var(--line,var(--rule,#D9D9D9));border-bottom:1px solid var(--line,var(--rule,#D9D9D9));padding:18px 0 6px}
+.keybox li{margin-bottom:14px}
+.wr-tier{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,var(--sig,#000));border:1px solid currentColor;padding:2px 7px;margin:0 10px 4px 0;vertical-align:2px}
+/* contents: a ledger, dotted leaders, tabular numerals */
+.mag-toc{border-top:3px double var(--line,var(--rule,#D9D9D9));padding-top:16px}
+.mag-toc li{font-variant-numeric:tabular-nums;border-bottom:1px dotted var(--line,var(--rule,#D9D9D9));padding:6px 0}
+.mag-toc .wr-count{float:right;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,var(--mut,#555))}
+/* pull line: quoted, with its provenance printed under it */
+.pull{border:none;border-top:1px solid var(--line,var(--rule,#D9D9D9));border-bottom:1px solid var(--line,var(--rule,#D9D9D9));padding:20px 0;text-align:left}
+.pull .wr-src{display:block;margin-top:10px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,var(--sig,#000))}
+/* closing receipt: numbered steps, in order, ahead of the offer */
+.wr-receipt{border-top:3px double var(--line,var(--rule,#D9D9D9));margin:40px 0 6px;padding-top:18px}
+.wr-receipt h2{font-size:.85rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:14px}
+.wr-receipt ol{list-style:none;counter-reset:wr}
+.wr-receipt li{counter-increment:wr;display:flex;gap:16px;padding:9px 0;border-bottom:1px dotted var(--line,var(--rule,#D9D9D9))}
+.wr-receipt li::before{content:counter(wr,decimal-leading-zero);font-family:Georgia,"Times New Roman",serif;font-weight:700;color:var(--accent,var(--sig,#000));font-variant-numeric:tabular-nums}
+/* offer block: open, ledger head rule; the offer line itself untouched */
+.offer-block{border-top:3px double var(--line,var(--rule,#D9D9D9));margin-top:26px}
+/* author block: portrait frame at the left, byline ledger under */
+.wr-author{display:flex;gap:22px;align-items:flex-start}
+.wr-frame{flex:0 0 132px;aspect-ratio:3/4;border:1px solid var(--line,var(--rule,#D9D9D9));display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,var(--mut,#555))}
+.wr-byline{margin-top:12px;padding-top:10px;border-top:1px dotted var(--line,var(--rule,#D9D9D9));font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,var(--mut,#555))}
+@media (max-width:640px){.wr-author{flex-direction:column}.wr-frame{flex-basis:110px;width:110px}}
+
+</style>
+</head><body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M6PLP9DW"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -72,7 +113,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <select id="langAny" aria-label="Read this page in another language"><option value="">More languages…</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="sv">Svenska</option><option value="nb">Norsk</option><option value="da">Dansk</option><option value="fi">Suomi</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="sk">Slovenčina</option><option value="sl">Slovenščina</option><option value="hr">Hrvatski</option><option value="sr">Srpski</option><option value="uk">Українська</option><option value="ru">Русский</option><option value="bg">Български</option><option value="el">Ελληνικά</option><option value="tr">Türkçe</option><option value="ro">Română</option><option value="hu">Magyar</option><option value="et">Eesti</option><option value="lv">Latviešu</option><option value="lt">Lietuvių</option><option value="ga">Gaeilge</option><option value="cy">Cymraeg</option><option value="is">Íslenska</option><option value="ca">Català</option><option value="eu">Euskara</option><option value="gl">Galego</option><option value="sq">Shqip</option><option value="mk">Македонски</option><option value="az">Azərbaycan</option><option value="ka">ქართული</option><option value="hy">Հայերեն</option><option value="kk">Қазақша</option><option value="uz">Oʻzbek</option><option value="ar">العربية</option><option value="he">עברית</option><option value="fa">فارسی</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="pa">ਪੰਜਾਬੀ</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="ml">മലയാളം</option><option value="mr">मराठी</option><option value="gu">ગુજરાતી</option><option value="kn">ಕನ್ನಡ</option><option value="ne">नेपाली</option><option value="si">සිංහල</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="fil">Filipino</option><option value="zh-CN">中文 (简体)</option><option value="zh-TW">中文 (繁體)</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="sw">Kiswahili</option><option value="am">አማርኛ</option><option value="ha">Hausa</option><option value="yo">Yorùbá</option><option value="ig">Igbo</option><option value="zu">IsiZulu</option><option value="af">Afrikaans</option><option value="my">မြန်မာ</option><option value="km">ខ្មែរ</option><option value="lo">ລາວ</option><option value="mn">Монгол</option></select></div>
 <header class="mast"><h1 class="disp">OVIA Magazine</h1>
 <div class="issueline"><span>2026 Q4 — the current issue</span><span>40 pieces · six desks</span><span>#toyoursatisfaction</span></div>
-<p style="font-size:1.12rem;line-height:1.55;max-width:62ch;margin:16px 0 0">Quarterly issues from the studio and the lab. Every piece is designed as its own magazine feature, its own layout, its own palette, its own photography, each inspired by a fashion photographer and a magazine.</p></header>
+<p style="font-size:1.12rem;line-height:1.55;max-width:62ch;margin:16px 0 0">Quarterly issues from the studio and the lab. Every piece is designed as its own magazine feature, its own layout, its own palette, its own photography, each inspired by a fashion photographer and a magazine.</p></header><div class="wr-meta"><span><b>On the record</b></span><span>Current issue <span class="n">2026 Q4</span></span><span><span class="n">40</span> pieces</span><span><span class="n">6</span> departments</span><span>Latest piece December 8, 2026</span><span>Next issue 2027 Q1, theme Proof</span></div>
 <section class="hero"><figure>
 <img src="https://oviainc.com/magazine/assets/ovia-inc-magazine-plate-your-router-was-the-door.webp" alt="Ovia Inc — OVIA remix of the original photograph by Pixabay (Pexels): ethernet cables plugged into the back of a router, green port lights lit, black drips running over the frame (black and white plate)">
 <figcaption>The lead piece, photographed: the back of the router, cables in, port lights lit, where the breach began.</figcaption></figure>

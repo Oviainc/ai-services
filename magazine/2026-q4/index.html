@@ -345,7 +345,48 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 </script>
 <style id="lang-fix">select option{color:#14181c;background:#ffffff}#langAny{color-scheme:light}</style>
-<style id="plate-cards">.row img.thumb{width:104px;height:70px;object-fit:cover;flex:none;align-self:center}</style></head><body>
+<style id="plate-cards">.row img.thumb{width:104px;height:70px;object-fit:cover;flex:none;align-self:center}</style><style id="weekly-refresh-2026-12-07">
+/* weekly-refresh-2026-12-07 : The Receipt
+   Shared formatting layer only: topbar, standfirst + record strip,
+   key-points presentation (On the record, provenance tiers), contents
+   ledger, attributed pull line, closing receipt block, offer block,
+   author block. Piece grounds and palettes untouched: every colour
+   below resolves through each page's own root variables, with neutral
+   fallbacks for the hub's paper/ink variable names. */
+.wr-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 4px;padding:10px 0;border-top:1px solid var(--line,var(--rule,#D9D9D9));border-bottom:1px dotted var(--line,var(--rule,#D9D9D9));font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,var(--mut,#555))}
+.wr-meta b{color:var(--text,var(--ink,#000));font-weight:700}
+.wr-meta .n{font-variant-numeric:tabular-nums}
+/* topbar: one baseline, micro-labels separated, ledger rule under */
+.mag-topbar,.toprow{border-bottom:3px double var(--line,var(--rule,#D9D9D9))}
+/* standfirst: thesis set plain serif, no italic softness */
+.standfirst,.iss-head .stand{font-style:normal}
+/* key points become On the record: open ledger, tier tag per point */
+.keybox{background:transparent;border:none;border-top:3px double var(--line,var(--rule,#D9D9D9));border-bottom:1px solid var(--line,var(--rule,#D9D9D9));padding:18px 0 6px}
+.keybox li{margin-bottom:14px}
+.wr-tier{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,var(--sig,#000));border:1px solid currentColor;padding:2px 7px;margin:0 10px 4px 0;vertical-align:2px}
+/* contents: a ledger, dotted leaders, tabular numerals */
+.mag-toc{border-top:3px double var(--line,var(--rule,#D9D9D9));padding-top:16px}
+.mag-toc li{font-variant-numeric:tabular-nums;border-bottom:1px dotted var(--line,var(--rule,#D9D9D9));padding:6px 0}
+.mag-toc .wr-count{float:right;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,var(--mut,#555))}
+/* pull line: quoted, with its provenance printed under it */
+.pull{border:none;border-top:1px solid var(--line,var(--rule,#D9D9D9));border-bottom:1px solid var(--line,var(--rule,#D9D9D9));padding:20px 0;text-align:left}
+.pull .wr-src{display:block;margin-top:10px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,var(--sig,#000))}
+/* closing receipt: numbered steps, in order, ahead of the offer */
+.wr-receipt{border-top:3px double var(--line,var(--rule,#D9D9D9));margin:40px 0 6px;padding-top:18px}
+.wr-receipt h2{font-size:.85rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:14px}
+.wr-receipt ol{list-style:none;counter-reset:wr}
+.wr-receipt li{counter-increment:wr;display:flex;gap:16px;padding:9px 0;border-bottom:1px dotted var(--line,var(--rule,#D9D9D9))}
+.wr-receipt li::before{content:counter(wr,decimal-leading-zero);font-family:Georgia,"Times New Roman",serif;font-weight:700;color:var(--accent,var(--sig,#000));font-variant-numeric:tabular-nums}
+/* offer block: open, ledger head rule; the offer line itself untouched */
+.offer-block{border-top:3px double var(--line,var(--rule,#D9D9D9));margin-top:26px}
+/* author block: portrait frame at the left, byline ledger under */
+.wr-author{display:flex;gap:22px;align-items:flex-start}
+.wr-frame{flex:0 0 132px;aspect-ratio:3/4;border:1px solid var(--line,var(--rule,#D9D9D9));display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,var(--mut,#555))}
+.wr-byline{margin-top:12px;padding-top:10px;border-top:1px dotted var(--line,var(--rule,#D9D9D9));font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,var(--mut,#555))}
+@media (max-width:640px){.wr-author{flex-direction:column}.wr-frame{flex-basis:110px;width:110px}}
+
+</style>
+</head><body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M6PLP9DW"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -355,7 +396,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="iss-head" id="top">
     <p class="kick">2026 · Fourth quarter · The first issue</p>
     <h1 class="disp">2026 Q4</h1>
-    <p class="stand serif">Notes from the studio and the lab, what we are learning about AI agents, data, security and virtual production, written as we work. Every piece is its own magazine feature, with its own layout, palette and photography.</p>
+    <p class="stand serif">Notes from the studio and the lab, what we are learning about AI agents, data, security and virtual production, written as we work. Every piece is its own magazine feature, with its own layout, palette and photography.</p><div class="wr-meta"><span><b>On the record</b></span><span><span class="n">40</span> pieces</span><span><span class="n">6</span> departments</span><span><span class="n">1</span> cover story</span><span>Closing piece December 8, 2026</span></div>
   </div>
   <nav class="jump" aria-label="Departments"><a href="#dept-agents-operations">01 · Agents &amp; operations · 11 pieces</a><a href="#dept-security">02 · Security · 9 pieces</a><a href="#dept-data-meaning">03 · Data &amp; meaning · 5 pieces</a><a href="#dept-ai-at-scale">04 · AI at scale · 7 pieces</a><a href="#dept-virtual-production">05 · Virtual production · 3 pieces</a><a href="#dept-from-ovia">06 · From Ovia · 1 piece</a></nav>
 <figure class="coverfig"><img src="https://oviainc.com/assets/ovia-inc-magazine-2026-q4-cover.webp" alt="Ovia Inc — the 2026 Q4 issue cover: a data-centre aisle in warm light, one rack door open over bundled cables"><figcaption><b>The cover:</b> the room where the work runs, one door open. An Ovia Inc original for this issue, made from a photograph by <a href="https://www.pexels.com/photo/server-racks-on-data-center-4508751/">Brett Sayles</a>.</figcaption></figure>
