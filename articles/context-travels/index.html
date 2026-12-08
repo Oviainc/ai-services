@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.mymemory.translated.net; object-src 'none'; base-uri 'self'">
+<title>Context Travels With You — Ovia Inc</title>
+<meta name="description" content="NVIDIA, Microsoft, OpenAI and Notion published the Interoperable Context letter on December 7, 2026: knowledge bases, skills, plugins, instructions and documents should move between agents through common formats, while histories and memories stay private.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Context Travels With You">
+<meta property="og:description" content="NVIDIA, Microsoft, OpenAI and Notion published the Interoperable Context letter on December 7, 2026: knowledge bases, skills, plugins, instructions and documents should move between agents through common formats, while histories and memories stay private.">
+<meta property="og:url" content="https://oviainc.github.io/ai-services/articles/context-travels/">
+<meta property="og:image" content="https://oviainc.github.io/ai-services/articles/context-travels/ovia-inc-context-travels-hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{--bg:#0A0E14;--panel:#101823;--text:#FFFFFF;--muted:#B9C4CE;--line:#22303E;--accent:#2E9BD6;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',Times,serif;line-height:1.6;}
+  a{color:var(--accent);}
+  .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  /* masthead zone over the article background image */
+  .mastzone{position:relative;overflow:hidden;border-bottom:1px solid var(--line);}
+  .mast-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.22;}
+  .mast-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,20,.52),rgba(10,14,20,.94));}
+  .mast-inner{position:relative;max-width:1180px;margin:0 auto;padding:24px 22px 42px;}
+  .masthead{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .masthead a.logo{display:block;line-height:0;}
+  .masthead img.logo{height:46px;width:auto;display:block;}
+  .wordmark{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.34em;font-size:13px;text-transform:uppercase;color:var(--text);}
+  .langbar{display:flex;align-items:center;gap:10px;margin-left:auto;}
+  .langbar label{color:var(--muted);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .langbar select{background:#101823;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.95rem;max-width:52vw;}
+  .kicker{color:var(--accent);font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;margin:44px 0 16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  h1.display{font-family:"Arial Narrow Bold","Franklin Gothic Medium",Impact,Haettenschweiler,"Helvetica Neue Condensed Bold",sans-serif;text-transform:uppercase;font-weight:700;font-size:clamp(2.5rem,6.4vw,4.7rem);line-height:.99;letter-spacing:.004em;max-width:1020px;}
+  .standfirst{font-size:clamp(1.12rem,2.3vw,1.42rem);font-style:italic;color:var(--muted);max-width:780px;line-height:1.5;margin-top:18px;}
+  .byline{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--line);margin-top:24px;padding-top:14px;}
+  /* hero */
+  .hero-zone{max-width:1180px;margin:34px auto 0;padding:0 22px;}
+  figure.hero img{width:100%;height:auto;display:block;border-radius:2px;}
+  figcaption{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.78rem;color:var(--muted);padding-top:8px;letter-spacing:.03em;}
+  /* body columns */
+  main{max-width:1180px;margin:0 auto;padding:6px 22px 30px;}
+  .cols{margin-top:30px;font-size:1.16rem;line-height:1.75;}
+  @media (min-width:1020px){.cols{column-count:2;column-gap:54px;}}
+  .cols p{margin:0 0 20px;}
+  .cols p.first::first-letter{font-family:"Arial Narrow Bold","Franklin Gothic Medium",Impact,sans-serif;font-size:5.4rem;line-height:.78;float:left;padding:.55rem .9rem 0 0;color:var(--accent);font-weight:700;}
+  h2.sec{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.88rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin:36px 0 14px;border-top:2px solid var(--accent);padding-top:14px;break-after:avoid;}
+  h2.sec:first-child{margin-top:0;}
+  blockquote.pull{column-span:all;font-size:clamp(1.55rem,3.6vw,2.35rem);line-height:1.3;font-style:italic;text-align:center;color:var(--accent);margin:42px 0;padding:4px 12px;}
+  figure.body{margin:4px 0 22px;break-inside:avoid;}
+  figure.wide{column-span:all;margin:30px 0 34px;}
+  figure.body img,figure.wide img{width:100%;height:auto;display:block;border-radius:2px;}
+  .keybox{break-inside:avoid;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);padding:18px 20px 10px;margin:0 0 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .keybox h3{font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
+  .keybox li{margin:0 0 9px 18px;font-size:.95rem;line-height:1.5;}
+  /* references + tags + footer */
+  .refs-sec{margin-top:44px;border-top:1px solid var(--line);padding-top:24px;}
+  .refs-sec h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.88rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+  ul.refs{list-style:none;}
+  ul.refs li{margin-bottom:10px;color:var(--muted);font-size:.95rem;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  ul.refs a{color:var(--accent);text-decoration:none;word-break:break-all;}
+  ul.refs a:hover{text-decoration:underline;}
+  p.tags{color:var(--accent);font-size:.95rem;margin-top:26px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  footer{border-top:1px solid var(--line);margin-top:38px;padding:22px 0 10px;font-size:.95rem;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  footer .frow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  footer img.flogo{height:30px;width:auto;display:block;}
+  footer a{color:var(--accent);text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+  footer .ftag{color:var(--text);letter-spacing:.06em;}
+  @media (max-width:640px){.mast-inner{padding:18px 16px 30px;}main,.hero-zone{padding-left:16px;padding-right:16px;}h1.display{font-size:2.35rem;}.cols{font-size:1.08rem;}}
+</style>
+<style id="arch-css">
+/* Layout archetype: bands (horizontal bands) */
+body.arch-bands main{max-width:none;padding-left:0;padding-right:0;}
+body.arch-bands .cols{column-count:1;max-width:none;}
+body.arch-bands .cols p,body.arch-bands .cols .keybox{max-width:800px;margin-left:auto;margin-right:auto;}
+body.arch-bands .cols h2.sec{background:var(--accent);color:#0A0E14;border-top:none;padding:18px 22px;text-align:center;font-size:1rem;margin:48px 0 30px;}
+body.arch-bands .cols figure.body,body.arch-bands .cols figure.wide{width:100%;margin:34px 0;}
+body.arch-bands .cols figure img{width:100%;max-height:72vh;object-fit:cover;}
+body.arch-bands .cols figure figcaption{padding-left:22px;}
+body.arch-bands .cols blockquote.pull{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:46px 22px;margin:44px 0;}
+body.arch-bands .refs-sec,body.arch-bands p.tags,body.arch-bands footer{max-width:1136px;margin-left:auto;margin-right:auto;padding-left:22px;padding-right:22px;}
+</style>
+</head>
+<body class="arch arch-bands">
+<header class="mastzone">
+  <div class="mast-bg" style="background-image:url('ovia-inc-context-travels-background.webp')"></div>
+  <div class="mast-shade"></div>
+  <div class="mast-inner">
+    <div class="masthead">
+      <a class="logo" href="../../" aria-label="Ovia Inc — home"><img class="logo" src="../../assets/ovia-inc-logo-white.webp" alt="Ovia Inc — logo"></a>
+      <span class="wordmark">Ovia Inc — Magazine</span>
+      <div class="langbar">
+        <label for="langPick" data-tr>Language</label>
+        <select id="langPick" aria-label="Choose your language">
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+            <option value="de">Deutsch</option>
+            <option value="it">Italiano</option>
+            <option value="pt">Português</option>
+            <option value="pt-BR">Português (Brasil)</option>
+            <option value="nl">Nederlands</option>
+            <option value="sv">Svenska</option>
+            <option value="nb">Norsk</option>
+            <option value="da">Dansk</option>
+            <option value="fi">Suomi</option>
+            <option value="pl">Polski</option>
+            <option value="cs">Čeština</option>
+            <option value="sk">Slovenčina</option>
+            <option value="sl">Slovenščina</option>
+            <option value="hr">Hrvatski</option>
+            <option value="sr">Srpski</option>
+            <option value="uk">Українська</option>
+            <option value="ru">Русский</option>
+            <option value="bg">Български</option>
+            <option value="el">Ελληνικά</option>
+            <option value="tr">Türkçe</option>
+            <option value="ro">Română</option>
+            <option value="hu">Magyar</option>
+            <option value="et">Eesti</option>
+            <option value="lv">Latviešu</option>
+            <option value="lt">Lietuvių</option>
+            <option value="ga">Gaeilge</option>
+            <option value="cy">Cymraeg</option>
+            <option value="is">Íslenska</option>
+            <option value="ca">Català</option>
+            <option value="eu">Euskara</option>
+            <option value="gl">Galego</option>
+            <option value="sq">Shqip</option>
+            <option value="mk">Македонски</option>
+            <option value="az">Azərbaycan</option>
+            <option value="ka">ქართული</option>
+            <option value="hy">Հայերեն</option>
+            <option value="kk">Қазақша</option>
+            <option value="uz">Oʻzbek</option>
+            <option value="ar">العربية</option>
+            <option value="he">עברית</option>
+            <option value="fa">فارسی</option>
+            <option value="ur">اردو</option>
+            <option value="hi">हिन्दी</option>
+            <option value="bn">বাংলা</option>
+            <option value="pa">ਪੰਜਾਬੀ</option>
+            <option value="ta">தமிழ்</option>
+            <option value="te">తెలుగు</option>
+            <option value="ml">മലയാളം</option>
+            <option value="mr">मराठी</option>
+            <option value="gu">ગુજરાતી</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="ne">नेपाली</option>
+            <option value="si">සිංහල</option>
+            <option value="th">ไทย</option>
+            <option value="vi">Tiếng Việt</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="ms">Bahasa Melayu</option>
+            <option value="fil">Filipino</option>
+            <option value="zh-CN">中文 (简体)</option>
+            <option value="zh-TW">中文 (繁體)</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="sw">Kiswahili</option>
+            <option value="am">አማርኛ</option>
+            <option value="ha">Hausa</option>
+            <option value="yo">Yorùbá</option>
+            <option value="ig">Igbo</option>
+            <option value="zu">IsiZulu</option>
+            <option value="af">Afrikaans</option>
+            <option value="my">မြန်မာ</option>
+            <option value="km">ខ្មែរ</option>
+            <option value="lo">ລາວ</option>
+            <option value="mn">Монгол</option>
+          </select>
+      </div>
+    </div>
+    <p class="kicker" data-tr>Ovia Inc — Context Engineering · Interoperable Context</p>
+    <h1 class="display" data-tr>Context Travels With You</h1>
+    <p class="standfirst" data-tr>Four builders pledge that knowledge bases, skills, plugins, instructions and documents move between agents through common formats. Histories and memories stay private, and no specification ships yet.</p>
+    <p class="byline" data-tr>Ovia Inc · Studio and Lab · 6 min read</p>
+  </div>
+</header>
+<div class="hero-zone">
+  <figure class="hero">
+    <img src="ovia-inc-context-travels-hero.webp" alt="Ovia Inc — An open dark wooden filing drawer full of plain manila folders on a dark desk, one folder lifted toward window light and a single blue folder among them, photographed from a low off-centre angle at desk level">
+    <figcaption data-tr>The drawer, opened once and read by any tool: context held as records, not trapped inside one product. Image: Ovia Inc</figcaption>
+  </figure>
+</div>
+<main>
+  <div class="cols">
+<p class="first" data-tr>Your context should outlive your agent. On December 7, 2026, that sentence stopped being a preference and became a published commitment from four of the largest builders in the field.</p>
+<p data-tr>The document is a short open letter titled Interoperable Context, last updated December 7, 2026, under the line Promoting greater choice across the AI ecosystem. Reuters reported the same day that NVIDIA, Microsoft, OpenAI and Notion formed the consortium behind it. No product ships with the letter and no timeline is attached. What ships is a direction, stated plainly enough to be checked later.</p>
+<p data-tr>The definition matters more than the signatures. For agents, the letter says, context is what makes intelligence useful: habits and preferences, trusted sources, how the work gets done, what a good email looks like. Strip that away and a capable agent starts cold, every time, in every tool.</p>
+<aside class="keybox"><h3 data-tr>Key points</h3><ul><li data-tr>Interoperable Context letter, December 7, 2026: knowledge bases, skills, plugins, instructions and documents should move between agents through common formats.</li><li data-tr>The named foundation is already in use: MCP, AGENTS.md, Agent Skills and Agent Plugins. Existing standards get adopted and extended; missing ones get built together.</li><li data-tr>The boundary is explicit: conversation histories, memories and personalization may reasonably stay private inside an agent or host platform.</li><li data-tr>Nothing ships yet. No new specification, no timeline, no governing body; joining the working group starts with an email.</li></ul></aside>
+<h2 class="sec" data-tr>01 · The announcement</h2>
+<p data-tr>The letter gives three examples, and each one is concrete. A knowledge base can be shared across many agents. Plugins, skills and instructions can be reused from a single source in any agent. Documents and artifacts that one agent creates can be used by another. None of the three requires a new model. Each requires the working material to exist in a form more than one tool can read.</p>
+<p data-tr>The commitment has two halves. Where standards already exist, the companies commit to adopt and extend them. Where none exist, the companies commit to develop them together. The invitation is open: any company that supports interoperable context can write to the working group address in the letter and join.</p>
+<figure class="body"><img src="ovia-inc-context-travels-body-1.webp" alt="Ovia Inc — Two dark wooden desks side by side in a dim office, the same plain open folder resting on each desk, a blue cable running between the desks, window light from the left"><figcaption data-tr>The same folder, open on two desks: one source, read by more than one tool. Image: Ovia Inc</figcaption></figure>
+<h2 class="sec" data-tr>02 · Why it matters: switching without starting over</h2>
+<p data-tr>The cost the letter targets is repetition. Adopting a new agent usually means recreating the instructions, skills, documents and artifacts inside the new tool, by hand. SiliconANGLE, reporting the launch on December 7, 2026, describes the manual alternative the same way: converting files for the receiving agent takes time and specialised skill, and delegating the conversion to a model carries cost and a risk of invented content. Common formats remove the conversion step instead of speeding it up.</p>
+<p data-tr>The letter names the beneficiaries in plain terms. A business can adopt a new agent without recreating its instructions, skills, documents and artifacts. An engineering team can adopt a new coding agent that already knows the codebase. A support team can run several agents from the same knowledge base. An individual can try a new agent and bring documents and skills along. Choice becomes practical only when the context moves.</p>
+<blockquote class="pull" data-tr>Choice becomes practical only when the context moves.</blockquote>
+<h2 class="sec" data-tr>03 · The operations angle: one source, many agents</h2>
+<p data-tr>Operations teams recognise the shape, because the shape is familiar from infrastructure work. A single source of truth, held in common formats and read by every tool that needs it, beats a private copy inside each tool. The letter points to four foundations already in wide use. MCP connects agents to tools and data. AGENTS.md stores project instructions in a plain file. Agent Skills package reusable instructions. Agent Plugins bundle extensions an agent can load. Each treats context as a file or a protocol, not a product feature.</p>
+<p data-tr>Two signatories said the quiet part in public on launch day. PYMNTS reported on December 7, 2026 that Charles Lamanna of Microsoft wrote that customers should own and control the data that powers their agents, and that Ivan Zhao of Notion wrote that customer context belongs to customers. Ownership language, not feature language, carries the letter. The working material belongs to the customer; the agent is a reader, replaceable without loss.</p>
+<figure class="wide"><img src="ovia-inc-context-travels-body-2.webp" alt="Ovia Inc — A long shared wooden table in a dark library room with plain cloth-bound binders and archival boxes in a neat row, tall shelves receding into soft focus behind, cool blue window light from the right"><figcaption data-tr>One shared table, one row of records: a knowledge base held once, read by every agent. Image: Ovia Inc</figcaption></figure>
+<h2 class="sec" data-tr>04 · The craft angle: files first, formats second</h2>
+<p data-tr>We have practised context engineering at Ovia since December 2022, and the letter reads like a field note from that practice. Durable context lives in records a team can open, read, correct and carry: instruction files, skill definitions, source documents, decision logs. Context that lives only inside one product decays the moment the product changes. The craft is unglamorous. Name the record. Keep the record current. Keep the record readable by the next tool, without translation.</p>
+<p data-tr>The discipline behind the craft is the same one that governs the rest of the Studio and Lab record, from field years at Staywired and Beanfield to AI operations work under the NVIDIA-Certified Professional: AI Operations credential. Measure what the system holds, write it down where the next shift can find it, and never let the only copy sit inside a single device. A team that keeps instructions and skills as owned files is most of the way there today.</p>
+<h2 class="sec" data-tr>05 · Caveats and fine print</h2>
+<p data-tr>The letter is honest about its own limits, and the limits deserve the same attention as the pledge. Not all data needs to be interoperable. Conversation histories, memories, personalization and other internal states may reasonably stay private within an agent or host platform, and providers may need to protect proprietary model information. The most personal layer, what an agent has learned about one person over time, sits outside the promise. A team switching tools keeps its files and loses its history, and the letter says so.</p>
+<p data-tr>The second caveat is absence. No specification accompanies the letter, no delivery date is given, and the working group has no named governing body yet. Four companies signed; other major builders have not, at least not on the public list of December 7, 2026. A pledge can set a direction, but a direction is not a format. Until a specification or a reference implementation appears, interoperable context remains a commitment to build, not a capability to buy.</p>
+<h2 class="sec" data-tr>06 · What to watch</h2>
+<p data-tr>Three signals will show whether the pledge hardens into practice. First, membership: whether more builders join the working group. Second, artefacts: whether the group publishes a specification, a test suite or a reference implementation a small team can run without permission. Third, behaviour: whether the signatories ship export and import paths that treat context as the customer property the letter describes.</p>
+<p data-tr>Until those signals arrive, the practical move costs nothing and needs no permission. Hold working context as owned records in open formats now: the instruction file, the skill folder, the source documents, the decision log. A team that does that work once can change agents the way the letter imagines, context intact, history left behind. We keep building that way, and we read the letter as the field catching up to a rule the work taught.</p>
+
+  </div>
+  <div class="refs-sec">
+    <h2 data-tr>References</h2>
+    <ul class="refs">
+<li><span data-tr>Interoperable Context — “Interoperable Context”, December 7, 2026:</span> <a href="https://interoperable-context.org/letter">https://interoperable-context.org/letter</a></li>
+<li><span data-tr>Reuters — “Nvidia, OpenAI, Microsoft to form consortium to make AI agents interoperable, Bloomberg News reports”, December 7, 2026:</span> <a href="https://www.reuters.com/business/nvidia-openai-microsoft-form-consortium-make-ai-agents-interoperable-bloomberg-2026-12-07/">https://www.reuters.com/business/nvidia-openai-microsoft-form-consortium-make-ai-agents-interoperable-bloomberg-2026-12-07/</a></li>
+<li><span data-tr>SiliconANGLE — “Nvidia, Microsoft, OpenAI and Notion form AI data interoperability consortium”, December 7, 2026:</span> <a href="https://siliconangle.com/2026/12/07/nvidia-microsoft-openai-and-notion-form-ai-data-interoperability-consortium/">https://siliconangle.com/2026/12/07/nvidia-microsoft-openai-and-notion-form-ai-data-interoperability-consortium/</a></li>
+<li><span data-tr>PYMNTS — “Tech Giants Team Up to Make AI Data Portable”, December 7, 2026:</span> <a href="https://www.pymnts.com/news/artificial-intelligence/2026/tech-giants-team-up-to-make-ai-data-portable/">https://www.pymnts.com/news/artificial-intelligence/2026/tech-giants-team-up-to-make-ai-data-portable/</a></li>
+<li><span data-tr>Photographs: Ovia Inc — All photographs in this article were created in-house at Ovia Inc for this article and are credited to Ovia Inc.</span></li>
+
+    </ul>
+  </div>
+  <p class="tags">#ContextEngineering #AgentSkills #AIOperations #Interoperability #toyoursatisfaction</p>
+  <footer>
+    <div class="frow">
+      <a href="../../" aria-label="Ovia Inc — home"><img class="flogo" src="../../assets/ovia-inc-logo-white.webp" alt="Ovia Inc — logo"></a>
+      <span><a href="../../">Ovia Inc</a> · <span data-tr>Source on GitHub:</span> <a href="https://github.com/Oviainc/ai-services">github.com/Oviainc/ai-services</a></span>
+      <span class="ftag">#toyoursatisfaction</span>
+    </div>
+  </footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var originals = [];
+  function collect() {
+    originals = [];
+    document.querySelectorAll("[data-tr]").forEach(function (el) {
+      originals.push({ el: el, text: el.textContent });
+    });
+  }
+  function restore() {
+    originals.forEach(function (o) { o.el.textContent = o.text; });
+    document.documentElement.lang = "en";
+  }
+  function langName(code) {
+    try {
+      var n = new Intl.DisplayNames(["en"], { type: "language" }).of(code);
+      return n ? n.charAt(0).toUpperCase() + n.slice(1) : code;
+    } catch (e) { return code; }
+  }
+  function setLangChip(code) {
+    var sel = document.getElementById("langPick");
+    if (!sel) return;
+    var has = false;
+    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === code) has = true;
+    if (!has) {
+      var opt = document.createElement("option");
+      opt.value = code; opt.textContent = langName(code);
+      sel.appendChild(opt);
+    }
+    sel.value = code;
+  }
+  function normalizeLang(raw) {
+    if (!raw) return null;
+    var c = String(raw).trim().replace("_", "-");
+    if (!c) return null;
+    var low = c.toLowerCase();
+    if (low.indexOf("zh") === 0) return (low.indexOf("tw") > -1 || low.indexOf("hk") > -1) ? "zh-TW" : "zh-CN";
+    if (low.indexOf("pt") === 0) return low.indexOf("br") > -1 ? "pt-BR" : "pt";
+    return low.split("-")[0];
+  }
+  function detectTargetLang() {
+    var candidates = [];
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      if (q) candidates.push(q);
+    } catch (e) {}
+    if (navigator.languages && navigator.languages.length) candidates = candidates.concat(navigator.languages);
+    if (navigator.language) candidates.push(navigator.language);
+    for (var i = 0; i < candidates.length; i++) {
+      var c = normalizeLang(candidates[i]);
+      if (c) return c;
+    }
+    return "en";
+  }
+  var translationCache = new Map();
+  var deviceTranslator = null;
+  function createDeviceTranslator(target) {
+    var spec = { sourceLanguage: "en", targetLanguage: target };
+    var attempt = null;
+    try {
+      if ("Translator" in self && typeof Translator.create === "function") {
+        attempt = (Translator.availability ? Translator.availability(spec) : Promise.resolve("available"))
+          .then(function (a) { return a === "unavailable" ? null : Translator.create(spec); });
+      } else if (self.translation && typeof self.translation.createTranslator === "function") {
+        attempt = self.translation.createTranslator(spec);
+      }
+    } catch (e) { attempt = null; }
+    if (!attempt) return Promise.resolve(null);
+    return attempt.then(function (t) { return t || null; }).catch(function () { return null; });
+  }
+  function webLangCode(target) {
+    if (target === "zh") return "zh-CN";
+    return target;
+  }
+  function translateViaWeb(text, target) {
+    var url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(text) +
+              "&langpair=" + encodeURIComponent("en|" + webLangCode(target));
+    return fetch(url).then(function (res) {
+      if (!res.ok) throw new Error("translation http " + res.status);
+      return res.json();
+    }).then(function (data) {
+      var out = data && data.responseData && data.responseData.translatedText;
+      if (!out || /MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID SOURCE|INVALID TARGET/i.test(out)) {
+        throw new Error("translation unavailable");
+      }
+      out = out.replace(/<\/?g[^>]*>/gi, "");
+      if (out.charAt(0) === "[" && out.charAt(out.length - 1) === "]" && text.charAt(0) !== "[") {
+        out = out.slice(1, -1);
+      }
+      var decoder = document.createElement("textarea");
+      decoder.innerHTML = out;
+      return decoder.value;
+    });
+  }
+  function translateChunk(text, target) {
+    if (!text || !text.trim()) return Promise.resolve(text);
+    var cacheKey = target + "\u0001" + text;
+    if (translationCache.has(cacheKey)) return Promise.resolve(translationCache.get(cacheKey));
+    var job = deviceTranslator
+      ? deviceTranslator.translate(text).catch(function () { deviceTranslator = null; return translateViaWeb(text, target); })
+      : translateViaWeb(text, target);
+    return job.then(function (out) {
+      translationCache.set(cacheKey, out);
+      return out;
+    });
+  }
+  function translateText(text, target) {
+    if (text.length <= 420) return translateChunk(text, target);
+    var chunks = [];
+    var rest = text;
+    while (rest.length > 420) {
+      var cut = rest.lastIndexOf(". ", 420);
+      if (cut < 120) cut = rest.lastIndexOf(" ", 420);
+      if (cut < 120) cut = 420;
+      chunks.push(rest.slice(0, cut + 1).trim());
+      rest = rest.slice(cut + 1).trim();
+    }
+    if (rest) chunks.push(rest);
+    return chunks.reduce(function (chain, chunk) {
+      return chain.then(function (acc) {
+        return translateChunk(chunk, target).then(function (t) { acc.push(t); return acc; });
+      });
+    }, Promise.resolve([])).then(function (parts) { return parts.join(" "); });
+  }
+  function translatePage(target) {
+    restore();
+    return createDeviceTranslator(target).then(function (t) {
+      deviceTranslator = t;
+      var index = 0;
+      var translatedAny = false;
+      function worker() {
+        if (index >= originals.length) return Promise.resolve();
+        var o = originals[index++];
+        var src = o.text;
+        if (!src.trim()) return worker();
+        return translateText(src, target).then(function (out) {
+          if (out && out !== src) { o.el.textContent = out; translatedAny = true; }
+        }).catch(function () {}).then(worker);
+      }
+      var workers = [];
+      for (var w = 0; w < 4; w++) workers.push(worker());
+      return Promise.all(workers).then(function () {
+        if (translatedAny) document.documentElement.lang = target;
+      });
+    });
+  }
+  collect();
+  var targetLang = detectTargetLang();
+  setLangChip(targetLang);
+  if (targetLang !== "en") translatePage(targetLang);
+  var langPick = document.getElementById("langPick");
+  if (langPick) {
+    langPick.addEventListener("change", function () {
+      var code = langPick.value;
+      deviceTranslator = null;
+      if (code === "en") { restore(); } else { translatePage(code); }
+    });
+  }
+})();
+</script>
+</body>
+</html>
