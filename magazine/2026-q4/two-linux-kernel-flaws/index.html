@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="https://oviainc.com/assets/favicon.ico" sizes="any" media="(prefers-color-scheme: light)">
+<link rel="icon" href="https://oviainc.com/assets/favicon-white.ico" sizes="any" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="https://oviainc.com/assets/favicon-32.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="32x32" href="https://oviainc.com/assets/favicon-32-white.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="https://oviainc.com/assets/apple-touch-icon.png">
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-M6PLP9DW');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com; object-src 'none'; base-uri 'self'; frame-src https://www.googletagmanager.com">
+<title>Two Linux Kernel Flaws, One Patch Window: The 21-Year Firewall Bypass and the TCP Port Hijack — Ovia Inc</title>
+<meta name="description" content="Two Linux kernel flaws disclosed on December 7, 2026: CVE-2026-139281, a 21-year-old IPv6 conntrack bug that bypasses stateful firewall rules, and CVE-2026-143532, a TCP port hijack with a published proof of concept. The operator's check, in order.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Two Linux Kernel Flaws, One Patch Window: The 21-Year Firewall Bypass and the TCP Port Hijack — Ovia Inc">
+<meta property="og:description" content="Two Linux kernel flaws disclosed on December 7, 2026: CVE-2026-139281, a 21-year-old IPv6 conntrack bug that bypasses stateful firewall rules, and CVE-2026-143532, a TCP port hijack with a published proof of concept. The operator's check, in order.">
+<meta property="og:url" content="https://oviainc.com/magazine/2026-q4/two-linux-kernel-flaws/">
+<meta property="og:image" content="https://oviainc.com/articles/two-linux-kernel-flaws/ovia-inc-two-linux-kernel-flaws-hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Two Linux Kernel Flaws, One Patch Window: The 21-Year Firewall Bypass and the TCP Port Hijack — Ovia Inc">
+<meta name="twitter:description" content="Two Linux kernel flaws disclosed on December 7, 2026: CVE-2026-139281, a 21-year-old IPv6 conntrack bug that bypasses stateful firewall rules, and CVE-2026-143532, a TCP port hijack with a published proof of concept. The operator's check, in order.">
+<meta name="twitter:image" content="https://oviainc.com/articles/two-linux-kernel-flaws/ovia-inc-two-linux-kernel-flaws-hero.webp">
+<style>
+  :root{--bg:#0A0E14;--panel:#101823;--text:#FFFFFF;--muted:#B9C4CE;--line:#22303E;--accent:#D946EF;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',Times,serif;line-height:1.6;}
+  a{color:var(--accent);}
+  .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  /* masthead zone over the piece background image */
+  .mastzone{position:relative;overflow:hidden;border-bottom:1px solid var(--line);}
+  .mast-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.22;}
+  .mast-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,20,.52),rgba(10,14,20,.94));}
+  .mast-inner{position:relative;max-width:1180px;margin:0 auto;padding:24px 22px 42px;}
+  .masthead{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .masthead a.logo{display:block;line-height:0;}
+  .masthead img.logo{height:46px;width:auto;display:block;}
+  .wordmark{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.34em;font-size:13px;text-transform:uppercase;color:var(--text);}
+  .langbar{display:flex;align-items:center;gap:10px;margin-left:auto;}
+  .langbar label{color:var(--muted);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .langbar select{background:#101823;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.95rem;max-width:52vw;}
+  .kicker{color:var(--accent);font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;margin:44px 0 16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  h1.display{font-family:"Arial Narrow Bold","Franklin Gothic Medium",Impact,Haettenschweiler,"Helvetica Neue Condensed Bold",sans-serif;text-transform:uppercase;font-weight:700;font-size:clamp(2.5rem,6.4vw,4.7rem);line-height:.99;letter-spacing:.004em;max-width:1020px;}
+  .standfirst{font-size:clamp(1.12rem,2.3vw,1.42rem);font-style:italic;color:var(--muted);max-width:780px;line-height:1.5;margin-top:18px;}
+  .byline{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--line);margin-top:24px;padding-top:14px;}
+  /* hero */
+  .hero-zone{max-width:1180px;margin:34px auto 0;padding:0 22px;}
+  figure.hero img{width:100%;height:auto;display:block;border-radius:2px;}
+  figcaption{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.78rem;color:var(--muted);padding-top:8px;letter-spacing:.03em;}
+  /* body columns */
+  main{max-width:1180px;margin:0 auto;padding:6px 22px 30px;}
+  .cols{margin-top:30px;font-size:1.16rem;line-height:1.75;}
+  @media (min-width:1020px){.cols{column-count:2;column-gap:54px;}}
+  .cols p{margin:0 0 20px;}
+  .cols p.first::first-letter{font-family:"Arial Narrow Bold","Franklin Gothic Medium",Impact,sans-serif;font-size:5.4rem;line-height:.78;float:left;padding:.55rem .9rem 0 0;color:var(--accent);font-weight:700;}
+  h2.sec{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.88rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin:36px 0 14px;border-top:2px solid var(--accent);padding-top:14px;break-after:avoid;}
+  h2.sec:first-child{margin-top:0;}
+  blockquote.pull{column-span:all;font-size:clamp(1.55rem,3.6vw,2.35rem);line-height:1.3;font-style:italic;text-align:center;color:var(--accent);margin:42px 0;padding:4px 12px;}
+  figure.body{margin:4px 0 22px;break-inside:avoid;}
+  figure.wide{column-span:all;margin:30px 0 34px;}
+  figure.body img,figure.wide img{width:100%;height:auto;display:block;border-radius:2px;}
+  .keybox{break-inside:avoid;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);padding:18px 20px 10px;margin:0 0 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .keybox h3{font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
+  .keybox li{margin:0 0 9px 18px;font-size:.95rem;line-height:1.5;}
+  /* references + tags + footer */
+  .refs-sec{margin-top:44px;border-top:1px solid var(--line);padding-top:24px;}
+  .refs-sec h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.88rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+  ul.refs{list-style:none;}
+  ul.refs li{margin-bottom:10px;color:var(--muted);font-size:.95rem;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  ul.refs a{color:var(--accent);text-decoration:none;word-break:break-all;}
+  ul.refs a:hover{text-decoration:underline;}
+  p.tags{color:var(--accent);font-size:.95rem;margin-top:26px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  footer{border-top:1px solid var(--line);margin-top:38px;padding:22px 0 10px;font-size:.95rem;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  footer .frow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  footer img.flogo{height:30px;width:auto;display:block;}
+  footer a{color:var(--accent);text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+  footer .ftag{color:var(--text);letter-spacing:.06em;}
+  @media (max-width:640px){.mast-inner{padding:18px 16px 30px;}main,.hero-zone{padding-left:16px;padding-right:16px;}h1.display{font-size:2.35rem;}.cols{font-size:1.08rem;}}
+</style>
+
+<link rel="canonical" href="https://oviainc.com/magazine/2026-q4/two-linux-kernel-flaws/">
+<style id="mag-ux">
+/* OVIA Magazine, reading chrome (mag-ux), 2026-11-04 */
+.mag-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent,#FFF);z-index:60;}
+.mag-topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 20px;border-bottom:1px solid var(--line,#262626);background:var(--bg,#000);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+.mag-topbar img{height:28px;width:auto;display:block;}
+.mag-topbar .mt-name{letter-spacing:.3em;font-size:.72rem;text-transform:uppercase;color:var(--text,#FFF);text-decoration:none;}
+.mag-topbar .mt-right{margin-left:auto;display:flex;gap:18px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;}
+.mag-topbar a{color:var(--muted,#BFBFBF);text-decoration:none;}
+.mag-topbar a:hover{color:var(--text,#FFF);}
+.mag-crumbs{padding:10px 20px 0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.78rem;color:var(--muted,#BFBFBF);display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;}
+.mag-crumbs a{color:var(--muted,#BFBFBF);text-decoration:none;}
+.mag-crumbs a:hover{text-decoration:underline;}
+.mag-crumbs .cur{color:var(--text,#FFF);max-width:52ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mag-toc{column-span:all;border-top:1px solid var(--line,#262626);border-bottom:1px solid var(--line,#262626);padding:16px 4px 6px;margin:0 0 28px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;break-inside:avoid;}
+.mag-toc h2{font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent,#FFF);margin:0 0 10px;border:none;padding:0;}
+.mag-toc ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;padding:0;}
+.mag-toc li{margin:0;}
+.mag-toc a{color:var(--text,#FFF);text-decoration:none;font-size:.95rem;line-height:1.45;display:inline-block;padding:4px 0;}
+.mag-toc a:hover{text-decoration:underline;}
+.mag-toc a:focus-visible,.mag-topbar a:focus-visible,.mag-crumbs a:focus-visible,.mag-pn a:focus-visible,.mag-depts a:focus-visible{outline:2px solid var(--accent,#FFF);outline-offset:3px;}
+h2.sec{scroll-margin-top:18px;}
+.mag-pn{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 18px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+.mag-pn a{flex:1 1 220px;border-top:1px solid var(--line,#262626);padding:14px 16px;text-decoration:none;color:var(--text,#FFF);min-height:48px;}
+.mag-pn a:hover{border-top-color:var(--accent,#FFF);}
+.mag-pn .lab{display:block;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent,#FFF);margin-bottom:5px;}
+.mag-pn .ttl{font-size:.98rem;line-height:1.35;}
+.mag-pn a.back{flex:0 1 auto;display:flex;align-items:center;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;}
+.mag-pn a.next{text-align:right;}
+.mag-pn a.empty{visibility:hidden;}
+.mag-depts{border-top:1px solid var(--line,#262626);padding-top:14px;margin:0 0 16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.88rem;}
+.mag-depts .lab{display:block;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted,#BFBFBF);margin-bottom:8px;}
+.mag-depts a{color:var(--text,#FFF);text-decoration:none;margin-right:14px;line-height:1.9;}
+.mag-depts a:hover{text-decoration:underline;}
+@media (max-width:640px){.mag-topbar{padding:10px 14px;}.mag-crumbs{padding:10px 14px 0;}.mag-crumbs .cur{max-width:34ch;}.mag-pn a{flex:1 1 100%;}.mag-pn a.next{text-align:left;}.mag-pn a.empty{display:none;}}
+</style>
+<style>/* site-fix-pass 2026-11-17 */footer a{display:inline-block;padding:.3em .1em}.mag-depts a{display:inline-flex;align-items:center;min-height:32px;padding:.15em .3em}.mag-topbar a,.mag-crumbs a{display:inline-flex;align-items:center;min-height:28px;padding:.15em .25em}</style>
+<style>/* language note · site fix pass step 3 · 2026-11-17 */.langnote{font-size:.85em;opacity:.8;margin:12px 0 0}</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://oviainc.com/magazine/2026-q4/two-linux-kernel-flaws/#article",
+  "headline": "Two Linux Kernel Flaws, One Patch Window: The 21-Year Firewall Bypass and the TCP Port Hijack",
+  "image": "https://oviainc.com/articles/two-linux-kernel-flaws/ovia-inc-two-linux-kernel-flaws-hero.webp",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "author": { "@id": "https://oviainc.com/#organization" },
+  "publisher": { "@id": "https://oviainc.com/#organization" },
+  "mainEntityOfPage": "https://oviainc.com/magazine/2026-q4/two-linux-kernel-flaws/",
+  "isPartOf": { "@id": "https://oviainc.com/#website" },
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://oviainc.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Magazine", "item": "https://oviainc.com/magazine/" },
+    { "@type": "ListItem", "position": 3, "name": "2026 Q4", "item": "https://oviainc.com/magazine/2026-q4/" },
+    { "@type": "ListItem", "position": 4, "name": "Two Linux Kernel Flaws, One Patch Window: The 21-Year Firewall Bypass and the TCP Port Hijack", "item": "https://oviainc.com/magazine/2026-q4/two-linux-kernel-flaws/" }
+  ]
+}
+</script>
+<style data-consolidated="2026-12-08">
+  /* OVIA Magazine consolidated design: the patch window */
+  :root{--bg:#F7F5EF;--panel:#FFFFFF;--text:#191B1D;--muted:#5C646C;--line:#DAD6CB;--accent:#263238;--accent-ink:#263238;}
+  html{background:var(--bg);}
+  body{background:var(--bg);color:var(--text);}
+  h1.display,.display{font-family:Georgia,"Times New Roman",serif;text-transform:none;letter-spacing:0;font-weight:700;}
+  .cols{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  main{max-width:860px;}
+  .cols{column-count:1;}
+  .keybox{background:var(--panel);border:none;border-top:4px solid var(--accent);border-bottom:1px solid var(--line);}
+  figure.hero{background:var(--panel);border:1px solid var(--line);padding:12px 12px 4px;}
+  .pull{text-align:left;border-left:5px solid var(--accent);padding-left:22px;color:var(--accent-ink)!important;}
+  h2.sec{border-top:2px solid var(--accent);padding-top:14px;text-align:left;}
+  a{color:var(--accent-ink);}
+  ul.refs a,.offer-line a,footer a,nav.mag-pn a,p.tags{color:var(--accent-ink)!important;}
+  .refs-sec h2{color:var(--accent-ink)!important;}
+  .mastzone{--text:#F5F7FA;--muted:#C3CEDA;}
+  .mastzone a{color:#F5F7FA;}
+  .offer-block{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);padding:26px 28px;margin:40px 0 8px;}
+  .offer-block .offer-line{border-top:none!important;margin:0 0 10px!important;padding-top:0!important;font-size:1.12rem!important;}
+  .offer-note{color:var(--muted);font-size:1rem;margin:0 0 16px;}
+  .offer-cta a{display:inline-block;border:1px solid var(--accent);padding:12px 22px;min-height:44px;text-decoration:none;font-weight:700;}
+
+.langbar{--text:#191B1D;--muted:#191B1D;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px;}
+.langbar select{background:var(--panel);}
+</style>
+<style id="lang-fix">select option{color:#14181c;background:#ffffff}#langAny{color-scheme:light}</style>
+</head>
+<body class="arch arch-grid mag28-v10">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M6PLP9DW"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="mag-progress" aria-hidden="true"></div>
+<div class="mag-topbar"><a class="mt-name" href="https://oviainc.com/magazine/">Magazine</a><span class="mt-right"><a href="https://oviainc.com/magazine/2026-q4/">2026 Q4</a><a href="https://oviainc.com/magazine/2026-q4/#dept-security">Security</a></span></div>
+<nav class="mag-crumbs" aria-label="Breadcrumb"><a href="https://oviainc.com/magazine/">Magazine</a><span aria-hidden="true">/</span><a href="https://oviainc.com/magazine/2026-q4/">2026 Q4</a><span aria-hidden="true">/</span><a href="https://oviainc.com/magazine/2026-q4/#dept-security">Security</a><span aria-hidden="true">/</span><span class="cur" aria-current="page" title="Two Linux Kernel Flaws, One Patch Window: The 21-Year Firewall Bypass and the TCP Port Hijack">Two Linux Kernel Flaws, One Patch Window: The 21-Year Firewall Bypass and the TCP Port Hijack</span></nav>
+<header class="mastzone">
+  <div class="mast-bg" style="background-image:url('https://oviainc.com/articles/two-linux-kernel-flaws/ovia-inc-two-linux-kernel-flaws-hero.webp')"></div>
+  <div class="mast-shade"></div>
+  <div class="mast-inner">
+    <div class="masthead">
+      <a class="logo" href="https://oviainc.com/" aria-label="Ovia Inc — home"><img class="logo" src="https://oviainc.com/assets/ovia-inc-logo-white.webp" alt="Ovia Inc — logo"></a>
+      <span class="wordmark">Ovia Inc — Magazine</span>
+      <div class="langbar">
+        <label for="langPick" data-tr>Language</label>
+        <select id="langPick" aria-label="Choose your language">
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+          </select><label for="langAny">Read in</label><select id="langAny" aria-label="Read this page in another language"><option value="">More languages…</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="pt-BR">Português (Brasil)</option><option value="nl">Nederlands</option><option value="sv">Svenska</option><option value="nb">Norsk</option><option value="da">Dansk</option><option value="fi">Suomi</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="sk">Slovenčina</option><option value="sl">Slovenščina</option><option value="hr">Hrvatski</option><option value="sr">Srpski</option><option value="uk">Українська</option><option value="ru">Русский</option><option value="bg">Български</option><option value="el">Ελληνικά</option><option value="tr">Türkçe</option><option value="ro">Română</option><option value="hu">Magyar</option><option value="et">Eesti</option><option value="lv">Latviešu</option><option value="lt">Lietuvių</option><option value="ga">Gaeilge</option><option value="cy">Cymraeg</option><option value="is">Íslenska</option><option value="ca">Català</option><option value="eu">Euskara</option><option value="gl">Galego</option><option value="sq">Shqip</option><option value="mk">Македонски</option><option value="az">Azərbaycan</option><option value="ka">ქართული</option><option value="hy">Հայերեն</option><option value="kk">Қазақша</option><option value="uz">Oʻzbek</option><option value="ar">العربية</option><option value="he">עברית</option><option value="fa">فارسی</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="pa">ਪੰਜਾਬੀ</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="ml">മലയാളം</option><option value="mr">मराठी</option><option value="gu">ગુજરાતી</option><option value="kn">ಕನ್ನಡ</option><option value="ne">नेपाली</option><option value="si">සිංහල</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="fil">Filipino</option><option value="zh-CN">中文 (简体)</option><option value="zh-TW">中文 (繁體)</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="sw">Kiswahili</option><option value="am">አማርኛ</option><option value="ha">Hausa</option><option value="yo">Yorùbá</option><option value="ig">Igbo</option><option value="zu">IsiZulu</option><option value="af">Afrikaans</option><option value="my">မြန်မာ</option><option value="km">ខ្មែរ</option><option value="lo">ລາວ</option><option value="mn">Монгол</option></select>
+      </div>
+    </div>
+    <p class="kicker" data-tr>Ovia Inc — Security · Two kernel flaws, one patch window</p>
+    <h1 class="display" data-tr>Two Linux Kernel Flaws, One Patch Window: The 21-Year Firewall Bypass and the TCP Port Hijack</h1>
+    <p class="standfirst" data-tr>Disclosed on the same day: a firewall bypass that has been sitting in the Linux kernel since 2006, and a port hijack any unprivileged user can run from a published script. The two flaws share one patch window, and the window is this week.</p>
+    <p class="byline" data-tr>Renata Vidal · Ovia Inc · Studio and Lab · December 8, 2026 · 6 min read</p>
+  </div>
+</header>
+<div class="hero-zone">
+  <figure class="hero"><img src="https://oviainc.com/articles/two-linux-kernel-flaws/ovia-inc-two-linux-kernel-flaws-hero.webp" alt="Ovia Inc — the front panel of a rack server, its row of status lights green with amber lit among them. Ovia Inc original, made in-house after the reference photograph by panumas nikhomkhai (Pexels, photo 37605913)"><figcaption data-tr>Status lights along a rack unit: green across the row, amber among them. Image: Ovia Inc original, made in-house after the reference photograph by panumas nikhomkhai (Pexels, photo 37605913)</figcaption></figure>
+</div>
+<main>
+<div class="keybox"><h2 data-tr>Key points</h2><ul>
+<li data-tr>CVE-2026-139281, CVSS 9.1: a bug in the Linux kernel's IPv6 connection tracking, present since kernel 2.6.15 in 2006, lets an unauthenticated remote attacker make the firewall see one port while the kernel delivers another, bypassing stateful iptables and nftables rules. No proof of concept and no exploitation in the wild have been reported.</li>
+<li data-tr>CVE-2026-143532, CVSS 7.8: on kernels 4.11 through 7.4-rc3, an unprivileged local user can hijack the TCP port of a service listening on 0.0.0.0 and receive its traffic, while the victim service keeps running and never sees an error. A deterministic proof of concept was published with the disclosure.</li>
+<li data-tr>The fix trains differ by a single point release in several lines, 6.1.193 against 6.1.194, 6.6.163 against 6.6.164, so a fleet patched for one flaw is not automatically patched for the other. Check both numbers.</li>
+<li data-tr>Patch order follows exposure: internet-facing hosts with IPv6 stateful filtering first for the bypass, shared and multi-tenant hosts first for the hijack, everything else on the normal kernel cadence, which now means this week.</li>
+</ul></div>
+<div class="cols">
+<nav class="mag-toc" aria-label="Contents"><h2 data-tr>Contents</h2><ol><li><a href="#sec-1">1. The firewall that files the wrong port</a></li><li><a href="#sec-2">2. The port that changes owners quietly</a></li><li><a href="#sec-3">3. Check, in this order</a></li></ol></nav>
+<h2 class="sec" id="sec-1" data-tr>1. The firewall that files the wrong port</h2>
+<p data-tr>The first flaw is old enough to vote. Disclosed on December 7, 2026 and analysed by Orca Security, CVE-2026-139281 sits in the IPv6 fragment reassembly code of Netfilter's connection tracking, where the function that walks a chain of IPv6 extension headers stores a byte offset in an 8-bit variable. An attacker who builds a header chain longer than 255 bytes makes the offset wrap to zero, and from that moment connection tracking and the kernel disagree about what the packet is. Conntrack records one transport tuple, say UDP port 53, a service the firewall allows, while the kernel delivers the packet to the port the attacker actually chose, say UDP 9999, a service the firewall exists to block. Stateful iptables and nftables rules are then enforced faithfully against the wrong description, which is worse than not enforcing them at all, because the logs agree with the rules while the traffic goes elsewhere. The bug was introduced in kernel 2.6.15 in January 2006 and found by researchers at ANSSI, France's national cybersecurity agency. It needs no authentication, involves no race, and is deterministic: the attacker controls the header layout and therefore the wrapped offset. The preconditions are the scope limit: the kernel must run IPv6 connection tracking, which is loaded automatically when IPv6 stateful filtering is configured. At disclosure there was no public proof of concept and no reported exploitation in the wild, which is a statement about the calendar, not about the difficulty.</p>
+<figure><img src="https://oviainc.com/articles/two-linux-kernel-flaws/ovia-inc-two-linux-kernel-flaws-body-1.webp" alt="Ovia Inc — three stacked switch units in close up, patch cables plugged in along the front. Ovia Inc original, made in-house after the reference photograph by Brett Sayles (Pexels, photo 2881233)" loading="lazy" decoding="async"><figcaption data-tr>Cables along the switch face: every plugged port a path the rules are meant to describe. Image: Ovia Inc original, made in-house after the reference photograph by Brett Sayles (Pexels, photo 2881233)</figcaption></figure>
+<h2 class="sec" id="sec-2" data-tr>2. The port that changes owners quietly</h2>
+<p data-tr>The second flaw, disclosed the same day on the oss-security list by Juan Agustin Niccolini, who found and fixed it, is local, quieter, and in one respect nastier. When a program binds a TCP port, the kernel checks the new socket against every socket already using that port and refuses conflicts. A performance optimisation introduced in kernel 4.11 remembers one socket per port that already passed the check and lets later sockets that resemble it skip the check entirely, and the resemblance test ignores two options that decide whether sockets actually conflict: binding to a specific network interface, and IPv6-only mode. The published proof of concept walks through the gap in two moves. An unprivileged user first binds an IPv6-only socket on the target port, which genuinely does not conflict with a service listening on 0.0.0.0, so the kernel admits it and remembers it. The same user then binds dual-stack sockets that do conflict, and the kernel admits them unchecked because they resemble the first. Tuned to be the better match for incoming connections, the attacker's sockets receive all of the victim service's new traffic. The victim keeps running. It is never stopped, restarted or sent an error; its clients are simply talking to someone else. The disclosure is explicit that all unpatched kernels from 4.11 to 7.4-rc3 are affected regardless of configuration, that there is no general mitigation without side effects, and that the deterministic proof of concept is public, which moves this one from theoretical to scriptable on the day of disclosure. On any host where unprivileged users, sandboxed apps or tenants share a kernel with services worth impersonating, a database port being the example the proof of concept uses, the exposure is immediate.</p>
+<h2 class="sec" id="sec-3" data-tr>3. Check, in this order</h2>
+<p data-tr>The operator's walk-through is short, and the two flaws share one patch window, so it runs once for both. First, the version: read the running kernel on every host and compare it against both fix lines, because the trains differ by one point release and partial patching is the predictable failure. The firewall bypass is fixed in 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65 and 7.3.6. The port hijack is fixed in the next point release of the shared trains, 6.1.194, 6.6.164, 6.12.121, 6.18.67 and 7.3.8, released December 6, so a host on 6.1.194 or later in its train carries both fixes, while a host proudly patched to 6.1.193 carries only one. Distribution status at disclosure was uneven: RHEL 8 and AlmaLinux had fixes out, RHEL 9 and 10 were pending, Debian Bookworm and Trixie were vulnerable with the fix in Sid, and Ubuntu listed all supported kernels as vulnerable with fixes under evaluation, so the distribution's own tracker, not the version number alone, settles any given host. Second, the exposure: for the bypass, establish where IPv6 connection tracking is actually loaded and stateful rules actually enforced, since a host not running IPv6 conntrack does not carry this path, and where IPv6 is unused the workarounds are real, disable it, or drop IPv6 fragments at the border. For the hijack, exposure is a census question: which hosts run services on 0.0.0.0 alongside any unprivileged account, container tenant or sandboxed workload, because that combination, not the port, is the vulnerability's shape. Third, the order: internet-facing IPv6 firewalls and shared multi-tenant hosts first, in parallel, since the two flaws threaten different perimeters; the rest of the fleet on an accelerated cadence. Kernel updates mean reboots, and reboots mean scheduling, which is the actual work of the patch window. Two disclosures in one day is a coincidence. A fleet that can answer the version question and the exposure question from its own records, in minutes, is not.</p>
+<figure><img src="https://oviainc.com/articles/two-linux-kernel-flaws/ovia-inc-two-linux-kernel-flaws-body-2.webp" alt="Ovia Inc — hands resting on a black keyboard in low warm light. Ovia Inc original, made in-house after the reference photograph by Dhirendra Singh Dhami (Pexels, photo 13947199)" loading="lazy" decoding="async"><figcaption data-tr>The check itself is manual work: hands on a keyboard, one host at a time. Image: Ovia Inc original, made in-house after the reference photograph by Dhirendra Singh Dhami (Pexels, photo 13947199)</figcaption></figure>
+<aside class="pull" data-tr>Kernel updates mean reboots, and reboots mean scheduling, which is the actual work of the patch window.</aside>
+</div>
+<div class="offer-block"><p class="offer-line" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:.95rem;margin:34px 0 6px;padding-top:16px;border-top:1px solid #999;"><a href="https://oviainc.com/">OVIA Inc Studio Lab — AI operations &amp; context engineering, managed end to end</a></p><p class="offer-note">Every engagement starts with a conversation, then a written plan at a fixed price.</p><p class="offer-cta"><a href="https://oviainc.com/#contact">Got questions?</a></p></div>
+  <div class="refs-sec">
+    <h2 data-tr>References</h2>
+    <ul class="refs">
+<li data-tr>Orca Security, 21-Year-Old Linux Kernel Flaw Enables Firewall Bypass via Crafted IPv6 Packets (CVE-2026-139281), December 7, 2026. <a href="https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/">orca.security</a></li>
+<li data-tr>Juan Agustin Niccolini, CVE-2026-143532: Linux TCP port hijack by unprivileged users, oss-security, December 7, 2026. <a href="https://www.openwall.com/lists/oss-security/2026/12/07/3">openwall.com</a></li>
+<li data-tr>Photographs: Ovia Inc original, made in-house after the reference photograph by panumas nikhomkhai (<a href="https://www.pexels.com/photo/close-up-of-a-data-server-rack-for-it-infrastructure-37605913/">Pexels, photo 37605913</a>); Ovia Inc original, made in-house after the reference photograph by Brett Sayles (<a href="https://www.pexels.com/photo/close-up-photo-of-cables-plugged-into-the-server-2881233/">Pexels, photo 2881233</a>); Ovia Inc original, made in-house after the reference photograph by Dhirendra Singh Dhami (<a href="https://www.pexels.com/photo/close-up-shot-of-a-person-typing-on-computer-keyboard-13947199/">Pexels, photo 13947199</a>).</li>
+</ul>
+  </div>
+  <p class="tags">#Cybersecurity #Linux #Kernel #PatchManagement #toyoursatisfaction</p>
+  <footer>
+    <p class="langnote">Written in English. Its frame, contents, issue links, footer, also reads in Français and Español; the text itself is never machine-translated.</p>
+    <div class="refs-sec"><h2 data-tr>About the author</h2><p data-tr>Renata Vidal, 34. Head of Security. Her column covers the desk she runs: the doors, the systems behind them, and what an incident actually teaches once the report is written.</p></div>
+    <nav class="mag-pn" aria-label="Breadcrumb"><a class="prev" href="https://oviainc.com/magazine/2026-q4/your-router-was-the-door/"><span class="lab" data-tr>← Previous</span><span class="ttl">Your Router Was the Door: The GL.iNet Breach</span></a><a class="back" href="https://oviainc.com/magazine/2026-q4/"><span data-tr>Back to the issue</span></a><a class="empty" aria-hidden="true" tabindex="-1"></a></nav>
+    <p style="font-size:.85rem;margin-bottom:16px;"><a href="https://oviainc.com/">Home</a> · <a href="https://oviainc.com/magazine/2026-q4/">Magazine</a> · <a href="https://oviainc.com/menus/">Menus</a> · <a href="https://oviainc.com/services/">Services</a> · <a href="https://oviainc.com/merchandise/">Merchandise</a> · <a href="https://oviainc.com/#contact">Contact</a></p>
+    <nav class="mag-depts" aria-label="More in this issue"><span class="lab" data-tr>More in this issue</span><a href="https://oviainc.com/magazine/2026-q4/#dept-agents-operations">Agents &amp; operations</a><a href="https://oviainc.com/magazine/2026-q4/#dept-security">Security</a><a href="https://oviainc.com/magazine/2026-q4/#dept-data-meaning">Data &amp; meaning</a><a href="https://oviainc.com/magazine/2026-q4/#dept-ai-at-scale">AI at scale</a><a href="https://oviainc.com/magazine/2026-q4/#dept-virtual-production">Virtual production</a><a href="https://oviainc.com/magazine/2026-q4/#dept-from-ovia">From Ovia</a></nav>
+<div class="frow">
+      <a href="https://oviainc.com/" aria-label="Ovia Inc — home"><img class="flogo" src="https://oviainc.com/menus/assets/ovia-inc-logo-black.png" alt="Ovia Inc — logo"></a>
+      <span><a href="https://oviainc.com/">Ovia Inc</a> · <span data-tr>Source on GitHub:</span> <a href="https://github.com/Oviainc/ai-services">github.com/Oviainc/ai-services</a></span>
+      <span class="ftag">#toyoursatisfaction</span>
+    </div>
+      <p class="inspiration-credit" data-tr>Design inspired by Neville Brody.</p>
+  <p class="copy">© Ovia Inc. All rights reserved.</p></footer>
+</main>
+<script>
+/* Language policy, reviewed chrome, original-language pieces.
+   Site fix pass step 3, 2026-11-17. This piece is read in the language it
+   was written in. The frame around it, contents heading, issue
+   navigation, footer labels, is hand-written in English, Français and
+   Español, and only that frame changes with the selector. No machine
+   translation is used on this page. */
+(function () {
+  "use strict";
+  var DICT = {
+    back:     { en: "Back to the issue", fr: "Retour au numéro", es: "Volver al número" },
+    more:     { en: "More in this issue", fr: "Aussi dans ce numéro", es: "También en este número" },
+    contents: { en: "Contents", fr: "Sommaire", es: "Contenido" },
+    prev:     { en: "← Previous", fr: "← Précédent", es: "← Anterior" },
+    next:     { en: "Next →", fr: "Suivant →", es: "Siguiente →" },
+    language: { en: "Language", fr: "Langue", es: "Idioma" }
+  };
+  var LOOKUP = {};
+  Object.keys(DICT).forEach(function (k) {
+    ["en", "fr", "es"].forEach(function (l) { LOOKUP[DICT[k][l]] = k; });
+  });
+  var PREFIX_KEYS = ["back", "prev", "next"];
+  var PIECE_LANG = "en";
+  function swapNode(node, target) {
+    var raw = node.nodeValue, trimmed = raw.trim();
+    if (!trimmed) return;
+    var key = LOOKUP[trimmed];
+    if (key) { node.nodeValue = raw.replace(trimmed, DICT[key][target]); return; }
+    for (var i = 0; i < PREFIX_KEYS.length; i++) {
+      var k = PREFIX_KEYS[i];
+      var langs = ["en", "fr", "es"];
+      for (var l = 0; l < 3; l++) {
+        var s = DICT[k][langs[l]];
+        if (trimmed.indexOf(s) === 0 && trimmed.length > s.length && trimmed.charAt(s.length) === " ") {
+          node.nodeValue = raw.replace(s, DICT[k][target]); return;
+        }
+      }
+    }
+  }
+  function applyChrome(target) {
+    document.querySelectorAll("footer, nav.mag-pn, nav.mag-depts, nav.mag-toc, .langbar").forEach(function (scope) {
+      var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (n) { swapNode(n, target); });
+    });
+  }
+  var sel = document.getElementById("langPick");
+  if (!sel) return;
+  var start = PIECE_LANG;
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (q && DICT.back[q]) start = q;
+  } catch (e) {}
+  sel.value = start;
+  applyChrome(start);
+  sel.addEventListener("change", function () { applyChrome(sel.value); });
+})();
+</script>
+<script id="mag-ux-js">
+(function(){var bar=document.querySelector('.mag-progress');if(!bar)return;function upd(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;var p=max>0?(h.scrollTop||document.body.scrollTop)/max:0;bar.style.width=(p*100).toFixed(2)+'%';}document.addEventListener('scroll',upd,{passive:true});upd();})();
+</script>
+<script id="lang-any-js">(function(){var s=document.getElementById("langAny");if(!s)return;s.addEventListener("change",function(){if(!s.value)return;var host=location.hostname.replace(/\./g,"-")+".translate.goog";location.href="https://"+host+location.pathname+"?_x_tr_sl=auto&_x_tr_tl="+s.value+"&_x_tr_hl=en";});})();</script></body>
+</html>
