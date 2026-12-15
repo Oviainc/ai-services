@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>OVIA Inc Studio Lab, Articles</title>
+<link>https://oviainc.com/</link>
+<atom:link href="https://oviainc.com/feed.xml" rel="self" type="application/rss+xml" />
+<description>AI operations and context engineering, managed end to end. Designed in the Studio. Proven in the Lab.</description>
+<language>en</language>
+<lastBuildDate>Mon, 07 Dec 2026 12:00:00 +0000</lastBuildDate>
+<item>
+<title>Context Travels With You</title>
+<link>https://oviainc.com/articles/context-travels/</link>
+<guid isPermaLink="true">https://oviainc.com/articles/context-travels/</guid>
+<pubDate>Mon, 07 Dec 2026 12:00:00 +0000</pubDate>
+<description>Context Travels With You</description>
+</item>
+<item>
+<title>Passed in English Only: Voice Agents Meet Nine Languages</title>
+<link>https://oviainc.com/articles/passed-in-english-only/</link>
+<guid isPermaLink="true">https://oviainc.com/articles/passed-in-english-only/</guid>
+<pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+<description>Passed in English Only: Voice Agents Meet Nine Languages</description>
+</item>
+<item>
+<title>The Gate Inherited the Bias</title>
+<link>https://oviainc.com/articles/the-gate-inherited-the-bias/</link>
+<guid isPermaLink="true">https://oviainc.com/articles/the-gate-inherited-the-bias/</guid>
+<pubDate>Sun, 29 Nov 2026 12:00:00 +0000</pubDate>
+<description>The Gate Inherited the Bias</description>
+</item>
+<item>
+<title>The Host Was the Bottleneck: Short Films on Half a Trainium3</title>
+<link>https://oviainc.com/articles/the-host-was-the-bottleneck/</link>
+<guid isPermaLink="true">https://oviainc.com/articles/the-host-was-the-bottleneck/</guid>
+<pubDate>Fri, 27 Nov 2026 12:00:00 +0000</pubDate>
+<description>The Host Was the Bottleneck: Short Films on Half a Trainium3</description>
+</item>
+<item>
+<title>The Recipe Is the Release: NVIDIA Opens the Books Behind Its Document Parser</title>
+<link>https://oviainc.com/articles/the-recipe-is-the-release/</link>
+<guid isPermaLink="true">https://oviainc.com/articles/the-recipe-is-the-release/</guid>
+<pubDate>Thu, 26 Nov 2026 12:00:00 +0000</pubDate>
+<description>The Recipe Is the Release: NVIDIA Opens the Books Behind Its Document Parser</description>
+</item>
+<item>
+<title>Context Outgrew the Chip: Flash Takes a Seat in GPU Memory</title>
+<link>https://oviainc.com/articles/context-outgrew-the-chip/</link>
+<guid isPermaLink="true">https://oviainc.com/articles/context-outgrew-the-chip/</guid>
+<pubDate>Thu, 26 Nov 2026 12:00:00 +0000</pubDate>
+<description>Context Outgrew the Chip: Flash Takes a Seat in GPU Memory</description>
+</item>
+<item>
+<title>The Voice Was the Easy Part: Retrieval Decides Whether a Spoken Answer Deserves Trust</title>
+<link>https://oviainc.com/articles/the-voice-was-the-easy-part/</link>
+<guid isPermaLink="true">https://oviainc.com/articles/the-voice-was-the-easy-part/</guid>
+<pubDate>Wed, 25 Nov 2026 12:00:00 +0000</pubDate>
+<description>The Voice Was the Easy Part: Retrieval Decides Whether a Spoken Answer Deserves Trust</description>
+</item>
+<item>
+<title>The Server Held the Line: A Thousand Agents, One Gate</title>
+<link>https://oviainc.com/articles/the-server-held-the-line/</link>
+<guid isPermaLink="true">https://oviainc.com/articles/the-server-held-the-line/</guid>
+<pubDate>Wed, 25 Nov 2026 12:00:00 +0000</pubDate>
+<description>The Server Held the Line: A Thousand Agents, One Gate</description>
+</item>
+<item>
+<title>The Agent Tuned the GPU: Bracketed Controls on One Card</title>
+<link>https://oviainc.com/articles/agent-hill-climbs-one-gpu/</link>
+<guid isPermaLink="true">https://oviainc.com/articles/agent-hill-climbs-one-gpu/</guid>
+<pubDate>Wed, 25 Nov 2026 12:00:00 +0000</pubDate>
+<description>The Agent Tuned the GPU: Bracketed Controls on One Card</description>
+</item>
+<item>
+<title>The Grader Can Be Fooled: Building an Evaluation That Survives Its Own Shortcut</title>
+<link>https://oviainc.com/articles/the-grader-can-be-fooled/</link>
+<guid isPermaLink="true">https://oviainc.com/articles/the-grader-can-be-fooled/</guid>
+<pubDate>Mon, 23 Nov 2026 12:00:00 +0000</pubDate>
+<description>The Grader Can Be Fooled: Building an Evaluation That Survives Its Own Shortcut</description>
+</item>
+<item>
+<title>Taking Orders From Strangers: Verify the Tool Before the Agent Trusts It</title>
+<link>https://oviainc.com/articles/taking-orders-from-strangers/</link>
+<guid isPermaLink="true">https://oviainc.com/articles/taking-orders-from-strangers/</guid>
+<pubDate>Mon, 23 Nov 2026 12:00:00 +0000</pubDate>
+<description>Taking Orders From Strangers: Verify the Tool Before the Agent Trusts It</description>
+</item>
+<item>
+<title>Same SQL, New Engine: Sirius Puts the GPU Under DuckDB</title>
+<link>https://oviainc.com/articles/same-sql-new-engine/</link>
+<guid isPermaLink="true">https://oviainc.com/articles/same-sql-new-engine/</guid>
+<pubDate>Mon, 23 Nov 2026 12:00:00 +0000</pubDate>
+<description>Same SQL, New Engine: Sirius Puts the GPU Under DuckDB</description>
+</item>
+<item>
+<title>Follow the Point: What Happens When the Gripper Hides the Object</title>
+<link>https://oviainc.com/articles/follow-the-point/</link>
+<guid isPermaLink="true">https://oviainc.com/articles/follow-the-point/</guid>
+<pubDate>Mon, 23 Nov 2026 12:00:00 +0000</pubDate>
+<description>Follow the Point: What Happens When the Gripper Hides the Object</description>
+</item>
+<item>
+<title>Ask for the Fields, Not the Page: A Small Model That Returns Null</title>
+<link>https://oviainc.com/articles/ask-for-the-fields/</link>
+<guid isPermaLink="true">https://oviainc.com/articles/ask-for-the-fields/</guid>
+<pubDate>Wed, 04 Nov 2026 12:00:00 +0000</pubDate>
+<description>Ask for the Fields, Not the Page: A Small Model That Returns Null</description>
+</item>
+<item>
+<title>The Ad Was a Sentence: Prompt Adware and the Instruction File</title>
+<link>https://oviainc.com/articles/the-ad-was-a-sentence/</link>
+<guid isPermaLink="true">https://oviainc.com/articles/the-ad-was-a-sentence/</guid>
+<pubDate>Tue, 03 Nov 2026 12:00:00 +0000</pubDate>
+<description>The Ad Was a Sentence: Prompt Adware and the Instruction File</description>
+</item>
+<item>
+<title>Same Model, Different Harness: The System Around the Model Decides</title>
+<link>https://oviainc.com/articles/same-model-different-harness/</link>
+<guid isPermaLink="true">https://oviainc.com/articles/same-model-different-harness/</guid>
+<pubDate>Tue, 03 Nov 2026 12:00:00 +0000</pubDate>
+<description>Same Model, Different Harness: The System Around the Model Decides</description>
+</item>
+<item>
+<title>Losing Track of What Changed: State Is the Hard Part of Context</title>
+<link>https://oviainc.com/articles/losing-track-of-what-changed/</link>
+<guid isPermaLink="true">https://oviainc.com/articles/losing-track-of-what-changed/</guid>
+<pubDate>Tue, 03 Nov 2026 12:00:00 +0000</pubDate>
+<description>Losing Track of What Changed: State Is the Hard Part of Context</description>
+</item>
+<item>
+<title>Where the Failure Began: Attribution Before Recovery</title>
+<link>https://oviainc.com/articles/where-the-failure-began/</link>
+<guid isPermaLink="true">https://oviainc.com/articles/where-the-failure-began/</guid>
+<pubDate>Mon, 02 Nov 2026 12:00:00 +0000</pubDate>
+<description>Where the Failure Began: Attribution Before Recovery</description>
+</item>
+<item>
+<title>The Sleeper in the Weights: Judge the Action, Not the Model</title>
+<link>https://oviainc.com/articles/the-sleeper-in-the-weights/</link>
+<guid isPermaLink="true">https://oviainc.com/articles/the-sleeper-in-the-weights/</guid>
+<pubDate>Mon, 02 Nov 2026 12:00:00 +0000</pubDate>
+<description>The Sleeper in the Weights: Judge the Action, Not the Model</description>
+</item>
+<item>
+<title>Plan on the Shipping Datasheet</title>
+<link>https://oviainc.com/articles/plan-on-the-shipping-datasheet/</link>
+<guid isPermaLink="true">https://oviainc.com/articles/plan-on-the-shipping-datasheet/</guid>
+<pubDate>Sun, 01 Nov 2026 12:00:00 +0000</pubDate>
+<description>Plan on the Shipping Datasheet</description>
+</item>
+<item>
+<title>The Semantic Layer Learns the Business</title>
+<link>https://oviainc.com/articles/semantic-layer-learns-the-business/</link>
+<guid isPermaLink="true">https://oviainc.com/articles/semantic-layer-learns-the-business/</guid>
+<pubDate>Sat, 31 Oct 2026 12:00:00 +0000</pubDate>
+<description>The Semantic Layer Learns the Business</description>
+</item>
+<item>
+<title>One Vocabulary, Every Model: Governing Meaning Across the Semantic Estate</title>
+<link>https://oviainc.com/articles/one-ontology-many-models/</link>
+<guid isPermaLink="true">https://oviainc.com/articles/one-ontology-many-models/</guid>
+<pubDate>Sat, 31 Oct 2026 12:00:00 +0000</pubDate>
+<description>One Vocabulary, Every Model: Governing Meaning Across the Semantic Estate</description>
+</item>
+<item>
+<title>The Guardrail Before the Tool Call: safeagents Checks the Agent First</title>
+<link>https://oviainc.com/articles/guardrail-before-the-tool-call/</link>
+<guid isPermaLink="true">https://oviainc.com/articles/guardrail-before-the-tool-call/</guid>
+<pubDate>Sat, 31 Oct 2026 12:00:00 +0000</pubDate>
+<description>The Guardrail Before the Tool Call: safeagents Checks the Agent First</description>
+</item>
+<item>
+<title>The Document Is Untrusted Content</title>
+<link>https://oviainc.com/articles/the-document-is-untrusted-content/</link>
+<guid isPermaLink="true">https://oviainc.com/articles/the-document-is-untrusted-content/</guid>
+<pubDate>Fri, 30 Oct 2026 12:00:00 +0000</pubDate>
+<description>The Document Is Untrusted Content</description>
+</item>
+<item>
+<title>Speed Is a Craft Choice: Decoding Belongs in the Design Phase</title>
+<link>https://oviainc.com/articles/speed-is-a-craft-choice/</link>
+<guid isPermaLink="true">https://oviainc.com/articles/speed-is-a-craft-choice/</guid>
+<pubDate>Fri, 30 Oct 2026 12:00:00 +0000</pubDate>
+<description>Speed Is a Craft Choice: Decoding Belongs in the Design Phase</description>
+</item>
+</channel>
+</rss>
