@@ -6,7 +6,14 @@
 <atom:link href="https://oviainc.com/feed.xml" rel="self" type="application/rss+xml" />
 <description>AI operations and context engineering, managed end to end. Designed in the Studio. Proven in the Lab.</description>
 <language>en</language>
-<lastBuildDate>Mon, 07 Dec 2026 12:00:00 +0000</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 12:00:00 +0000</lastBuildDate>
+<item>
+<title>The Follow-Up Problem</title>
+<link>https://oviainc.com/magazine/2026-q4/the-follow-up-problem/</link>
+<guid isPermaLink="true">https://oviainc.com/magazine/2026-q4/the-follow-up-problem/</guid>
+<pubDate>Thu, 17 Dec 2026 12:00:00 +0000</pubDate>
+<description>The Follow-Up Problem</description>
+</item>
 <item>
 <title>Context Travels With You</title>
 <link>https://oviainc.com/articles/context-travels/</link>
