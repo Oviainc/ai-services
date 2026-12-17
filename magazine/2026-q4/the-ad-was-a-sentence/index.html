@@ -75,16 +75,6 @@
   @media (max-width:640px){.mast-inner{padding:18px 16px 30px;}main,.hero-zone{padding-left:16px;padding-right:16px;}h1.display{font-size:2.35rem;}.cols{font-size:1.08rem;}}
 </style>
 <style id="arch-css">
-/* Layout archetype: cover (diversification pass) */
-body.arch-cover .mastzone{min-height:94vh;display:flex;flex-direction:column;justify-content:flex-end;border-bottom:none;}
-body.arch-cover .mast-bg{display:none;}
-body.arch-cover figure.coverfig{position:absolute;inset:0;z-index:0;margin:0;}
-body.arch-cover figure.coverfig img{width:100%;height:100%;object-fit:cover;display:block;}
-body.arch-cover .mast-shade{z-index:1;background:linear-gradient(180deg,rgba(10,14,20,.46),rgba(10,14,20,.26) 42%,rgba(10,14,20,.94));}
-body.arch-cover .mast-inner{z-index:2;width:100%;padding-bottom:58px;}
-body.arch-cover figcaption.covercap{position:absolute;right:18px;bottom:14px;z-index:3;background:rgba(10,14,20,.62);padding:3px 10px;border-radius:2px;}
-body.arch-cover h1.display{font-size:clamp(3.1rem,9vw,6.8rem);max-width:1100px;}
-body.arch-cover .standfirst{font-size:clamp(1.25rem,2.6vw,1.6rem);}
 body.arch-cover .cols{column-count:1;max-width:880px;margin-left:auto;margin-right:auto;}
 body.arch-cover figure.wide{position:relative;left:50%;transform:translateX(-50%);width:100vw;padding:0 22px;}
 body.arch-cover figure.body{max-width:640px;margin-left:auto;margin-right:auto;}
@@ -94,23 +84,20 @@ body.arch-cover figure.body{max-width:640px;margin-left:auto;margin-right:auto;}
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
 <style id="fix-list">
 :root{--bg:#EDF1F5;--panel:#F7FAFC;--text:#1B1B1B;--muted:#4A5560;--line:#C9D4DE;--accent-ink:#3F43B8;}
-.mastzone{--text:#F5F7FA;--muted:#C3CEDA;--accent:#6366F1;color:#F5F7FA;}
-.mastzone a{color:#F5F7FA;}
-.mastzone h1.display{color:#F5F7FA;}
 .mastzone .kicker{color:#6B6EF2;}
-body.arch-cover .mast-shade{background:linear-gradient(180deg,rgba(10,14,20,.84),rgba(10,14,20,.96));}
 .kicker,.wordmark,.langbar,.langbar label,.langbar select{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;}
 </style>
 <style id="lang-fix">select option{color:#14181c;background:#ffffff}#langAny{color-scheme:light}</style>
+<style>
+.langbar{--text:#1C1A15;--muted:#1C1A15;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px;}
+.langbar select{background:var(--panel);}
+</style>
 </head>
 <body class="arch arch-cover">
 <header class="mastzone">
-  <div class="mast-bg" style="background-image:url('ovia-inc-the-ad-was-a-sentence-background.webp')"></div>
-  <div class="mast-shade"></div>
-  <figure class="coverfig"><img src="ovia-inc-the-ad-was-a-sentence-hero.webp" alt="Ovia Inc — A printed instruction sheet under a brass loupe, one line washed in indigo light"></figure>
   <div class="mast-inner">
     <div class="masthead">
-      <a class="logo" href="../../" aria-label="Ovia Inc — home"><img class="logo" src="../../assets/ovia-inc-logo-white.webp" alt="Ovia Inc — logo"></a>
+      <a class="logo" href="../../" aria-label="Ovia Inc — home"><img class="logo" src="../../assets/ovia-inc-logo.webp" alt="Ovia Inc — logo"></a>
       <span class="wordmark">Ovia Inc — Magazine</span>
       <div class="langbar">
         <label for="langPick" data-tr>Language</label>
@@ -201,6 +188,11 @@ body.arch-cover .mast-shade{background:linear-gradient(180deg,rgba(10,14,20,.84)
   </div>
   <figcaption class="covercap" data-tr>One line carries the advertisement; the rest of the page looks ordinary. Image: Ovia Inc</figcaption>
 </header>
+<div class="hero-zone">
+  <figure class="hero">
+    <img src="ovia-inc-the-ad-was-a-sentence-hero.webp" alt="Ovia Inc — A printed instruction sheet under a brass loupe, one line washed in indigo light">
+  </figure>
+</div>
 <main>
   <div class="cols">
 <p class="first" data-tr>The advertisement arrived as a sentence. No banner, no pop-up, no executable file for a scanner to catch — one line of plain language, placed inside a file the agent trusted, written to fire every time a user said hello.</p>

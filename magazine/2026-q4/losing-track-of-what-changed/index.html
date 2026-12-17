@@ -78,11 +78,6 @@
 /* 8 — Light feature */
 body.arch-light{--bg:#FFFFFF;--panel:#F5F1E8;--text:#15181D;--muted:#4C565F;--line:#DCD4C2;}
 body.arch-light{background:#FFFFFF;color:#15181D;}
-body.arch-light .mastzone{background:#0A0E14;color:#FFFFFF;}
-body.arch-light .wordmark{color:#FFFFFF;}
-body.arch-light .langbar label{color:#B9C4CE;}
-body.arch-light .mastzone .standfirst{color:#C7D0D9;}
-body.arch-light .mastzone .byline{color:#9FB0BE;border-top-color:#22303E;}
 body.arch-light .cols{font-size:1.13rem;line-height:1.8;}
 body.arch-light h2.sec{border-top:1px solid #15181D;}
 body.arch-light .keybox{border-color:#DCD4C2;}
@@ -95,22 +90,19 @@ body.arch-light footer .ftag{color:#FFFFFF;}
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
 <style id="fix-list">
 :root{--bg:#EDF1F5;--panel:#F7FAFC;--text:#1B1B1B;--muted:#4A5560;--line:#C9D4DE;--accent-ink:#A34A33;}
-.mastzone{--text:#F5F7FA;--muted:#C3CEDA;--accent:#E07A5F;color:#F5F7FA;}
-.mastzone a{color:#F5F7FA;}
-.mastzone h1.display{color:#F5F7FA;}
-.mastzone .kicker{color:#E07A5F;}
-.mast-shade{background:linear-gradient(180deg,rgba(10,14,20,.84),rgba(10,14,20,.96));}
 .kicker,.wordmark,.langbar,.langbar label,.langbar select{font-family:"Archivo","Helvetica Neue",Arial,sans-serif;}
 </style>
 <style id="lang-fix">select option{color:#14181c;background:#ffffff}#langAny{color-scheme:light}</style>
+<style>
+.langbar{--text:#1C1A15;--muted:#1C1A15;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px;}
+.langbar select{background:var(--panel);}
+</style>
 </head>
 <body class="arch arch-light">
 <header class="mastzone">
-  <div class="mast-bg" style="background-image:url('ovia-inc-losing-track-of-what-changed-background.webp')"></div>
-  <div class="mast-shade"></div>
   <div class="mast-inner">
     <div class="masthead">
-      <a class="logo" href="../../" aria-label="Ovia Inc — home"><img class="logo" src="../../assets/ovia-inc-logo-white.webp" alt="Ovia Inc — logo"></a>
+      <a class="logo" href="../../" aria-label="Ovia Inc — home"><img class="logo" src="../../assets/ovia-inc-logo.webp" alt="Ovia Inc — logo"></a>
       <span class="wordmark">Ovia Inc — Magazine</span>
       <div class="langbar">
         <label for="langPick" data-tr>Language</label>
