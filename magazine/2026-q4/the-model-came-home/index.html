@@ -30,7 +30,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   body{background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',Times,serif;line-height:1.65;}
   a{color:var(--accent-deep);}
   .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
-  .mastzone{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:#EAF4FA;}
+  .mastzone{position:relative;overflow:hidden;border-bottom:1px solid var(--line);}
   .mast-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.5;}
   .mast-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(246,249,251,.92),rgba(246,249,251,.55) 58%,rgba(246,249,251,.15));}
   .mast-inner{position:relative;max-width:1180px;margin:0 auto;padding:24px 22px 42px;}
@@ -123,12 +123,11 @@ h2.sec{scroll-margin-top:18px;}
 @media (max-width:640px){.mag-topbar{padding:10px 14px;}.mag-crumbs{padding:10px 14px 0;}.mag-crumbs .cur{max-width:34ch;}.mag-pn a{flex:1 1 100%;}.mag-pn a.next{text-align:left;}.mag-pn a.empty{display:none;}}
 </style>
 <style>/* register, flagship-black chrome · site fix pass step 2 · 2026-11-17 */
-header.mastzone,footer,nav.mag-pn,nav.mag-depts{background:#000!important}
-header.mastzone{border-color:#2C2C2C!important}
-header.mastzone *,footer *,nav.mag-pn *,nav.mag-depts *{border-color:#2C2C2C!important}
-header.mastzone,footer,nav.mag-pn,nav.mag-depts{color:#EDEDED!important}
-header.mastzone h1,header.mastzone h2,header.mastzone p,header.mastzone span,header.mastzone div,footer p,footer span,footer div,nav.mag-pn span,nav.mag-depts span{color:#EDEDED!important}
-header.mastzone a,footer a,nav.mag-pn a,nav.mag-depts a{color:#FFF!important}
+footer,nav.mag-pn,nav.mag-depts{background:#000!important}
+footer *,nav.mag-pn *,nav.mag-depts *{border-color:#2C2C2C!important}
+footer,nav.mag-pn,nav.mag-depts{color:#EDEDED!important}
+footer p,footer span,footer div,nav.mag-pn span,nav.mag-depts span{color:#EDEDED!important}
+footer a,nav.mag-pn a,nav.mag-depts a{color:#FFF!important}
 footer .ftag{color:#FFF!important}
 </style>
 <style>/* language note · site fix pass step 3 · 2026-11-17 */.langnote{font-size:.85em;opacity:.8;margin:12px 0 0}</style>
@@ -204,8 +203,6 @@ footer .ftag{color:#FFF!important}
   a{color:var(--accent-ink);}
   ul.refs a,.offer-line a,footer a,nav.mag-pn a,p.tags{color:var(--accent-ink)!important;}
   .refs-sec h2{color:var(--accent-ink)!important;}
-  .mastzone{--text:#F5F7FA;--muted:#C3CEDA;}
-  .mastzone a{color:#F5F7FA;}
   .offer-block{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);padding:26px 28px;margin:40px 0 8px;}
   .offer-block .offer-line{border-top:none!important;margin:0 0 10px!important;padding-top:0!important;font-size:1.12rem!important;}
   .offer-note{color:var(--muted);font-size:1rem;margin:0 0 16px;}
@@ -228,11 +225,9 @@ h1.display{font-family:"Oswald","Arial Narrow Bold","Franklin Gothic Medium",Imp
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <header class="mastzone">
-  <div class="mast-bg" style="background-image:url('https://oviainc.com/articles/the-model-came-home/ovia-inc-the-model-came-home-body-2.webp')"></div>
-  <div class="mast-shade"></div>
   <div class="mast-inner">
     <div class="masthead">
-      <a class="logo" href="https://oviainc.com/" aria-label="Ovia Inc — home"><img class="logo" src="https://oviainc.com/assets/ovia-inc-logo-white.webp" alt="Ovia Inc — logo"></a>
+      <a class="logo" href="https://oviainc.com/" aria-label="Ovia Inc — home"><img class="logo" src="https://oviainc.com/assets/ovia-inc-logo.webp" alt="Ovia Inc — logo"></a>
       <span class="wordmark">Ovia Inc — Magazine</span>
       <div class="langbar">
         <label for="langPick" data-tr>Language</label>
@@ -289,7 +284,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </ul>
   </div>
   <div class="refs-sec">
-<h2 data-tr>About the author</h2><p data-tr>Mara Kessler writes the Data &amp; meaning desk. Her column reads numbers the way photographers read a contact sheet: frame by frame, until the picture admits what it is.</p>
+<h2 data-tr>About the author</h2><img class="author-pic" src="https://oviainc.com/articles/the-model-came-home/ovia-inc-the-model-came-home-author.webp" alt="Ovia Inc — Mara Kessler" width="108" height="162" style="width:108px;height:162px;object-fit:cover;float:left;margin:4px 16px 10px 0;border:1px solid var(--line);"><p data-tr>Mara Kessler writes the Data &amp; meaning desk. Her column reads numbers the way photographers read a contact sheet: frame by frame, until the picture admits what it is.</p>
 </div>
 <p class="inspiration-credit">Design inspired by Wim Crouwel and the Dutch grid tradition, the modular grid.</p>
   <p class="tags">#ArtificialIntelligence #OnDeviceAI #OpenSource #LocalAI #toyoursatisfaction</p>
