@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.mymemory.translated.net; object-src 'none'; base-uri 'self'">
+<title>Offline on the Plant Floor: The Agent Stays on Site — Ovia Inc</title>
+<meta name="description" content="Rockwell Automation and NVIDIA demonstrated FactoryTalk Conductor agents on December 3, 2026, generating controller code fully offline at the edge, secured by OpenShell, deny by default.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Offline on the Plant Floor: The Agent Stays on Site">
+<meta property="og:description" content="Rockwell Automation and NVIDIA demonstrated FactoryTalk Conductor agents on December 3, 2026, generating controller code fully offline at the edge, secured by OpenShell, deny by default.">
+<meta property="og:url" content="https://oviainc.github.io/ai-services/articles/offline-on-the-plant-floor/">
+<meta property="og:image" content="https://oviainc.github.io/ai-services/articles/offline-on-the-plant-floor/ovia-inc-offline-on-the-plant-floor-hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{--bg:#0A0E14;--panel:#101823;--text:#FFFFFF;--muted:#B9C4CE;--line:#22303E;--accent:#2E9BD6;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',Times,serif;line-height:1.6;}
+  a{color:var(--accent);}
+  .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  /* masthead zone over the article background image */
+  .mastzone{position:relative;overflow:hidden;border-bottom:1px solid var(--line);}
+  .mast-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.22;}
+  .mast-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,20,.52),rgba(10,14,20,.94));}
+  .mast-inner{position:relative;max-width:1180px;margin:0 auto;padding:24px 22px 42px;}
+  .masthead{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .masthead a.logo{display:block;line-height:0;}
+  .masthead img.logo{height:46px;width:auto;display:block;}
+  .wordmark{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.34em;font-size:13px;text-transform:uppercase;color:var(--text);}
+  .langbar{display:flex;align-items:center;gap:10px;margin-left:auto;}
+  .langbar label{color:var(--muted);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .langbar select{background:#101823;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.95rem;max-width:52vw;}
+  .kicker{color:var(--accent);font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;margin:44px 0 16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  h1.display{font-family:"Arial Narrow Bold","Franklin Gothic Medium",Impact,Haettenschweiler,"Helvetica Neue Condensed Bold",sans-serif;text-transform:uppercase;font-weight:700;font-size:clamp(2.5rem,6.4vw,4.7rem);line-height:.99;letter-spacing:.004em;max-width:1020px;}
+  .standfirst{font-size:clamp(1.12rem,2.3vw,1.42rem);font-style:italic;color:var(--muted);max-width:780px;line-height:1.5;margin-top:18px;}
+  .byline{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--line);margin-top:24px;padding-top:14px;}
+  /* hero */
+  .hero-zone{max-width:1180px;margin:34px auto 0;padding:0 22px;}
+  figure.hero img{width:100%;height:auto;display:block;border-radius:2px;}
+  figcaption{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.78rem;color:var(--muted);padding-top:8px;letter-spacing:.03em;}
+  /* body columns */
+  main{max-width:1180px;margin:0 auto;padding:6px 22px 30px;}
+  .cols{margin-top:30px;font-size:1.16rem;line-height:1.75;}
+  @media (min-width:1020px){.cols{column-count:2;column-gap:54px;}}
+  .cols p{margin:0 0 20px;}
+  .cols p.first::first-letter{font-family:"Arial Narrow Bold","Franklin Gothic Medium",Impact,sans-serif;font-size:5.4rem;line-height:.78;float:left;padding:.55rem .9rem 0 0;color:var(--accent);font-weight:700;}
+  h2.sec{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.88rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin:36px 0 14px;border-top:2px solid var(--accent);padding-top:14px;break-after:avoid;}
+  h2.sec:first-child{margin-top:0;}
+  blockquote.pull{column-span:all;font-size:clamp(1.55rem,3.6vw,2.35rem);line-height:1.3;font-style:italic;text-align:center;color:var(--accent);margin:42px 0;padding:4px 12px;}
+  figure.body{margin:4px 0 22px;break-inside:avoid;}
+  figure.wide{column-span:all;margin:30px 0 34px;}
+  figure.body img,figure.wide img{width:100%;height:auto;display:block;border-radius:2px;}
+  .keybox{break-inside:avoid;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);padding:18px 20px 10px;margin:0 0 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .keybox h3{font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
+  .keybox li{margin:0 0 9px 18px;font-size:.95rem;line-height:1.5;}
+  /* references + tags + footer */
+  .refs-sec{margin-top:44px;border-top:1px solid var(--line);padding-top:24px;}
+  .refs-sec h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.88rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+  ul.refs{list-style:none;}
+  ul.refs li{margin-bottom:10px;color:var(--muted);font-size:.95rem;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  ul.refs a{color:var(--accent);text-decoration:none;word-break:break-all;}
+  ul.refs a:hover{text-decoration:underline;}
+  p.tags{color:var(--accent);font-size:.95rem;margin-top:26px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  footer{border-top:1px solid var(--line);margin-top:38px;padding:22px 0 10px;font-size:.95rem;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  footer .frow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  footer img.flogo{height:30px;width:auto;display:block;}
+  footer a{color:var(--accent);text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+  footer .ftag{color:var(--text);letter-spacing:.06em;}
+  @media (max-width:640px){.mast-inner{padding:18px 16px 30px;}main,.hero-zone{padding-left:16px;padding-right:16px;}h1.display{font-size:2.35rem;}.cols{font-size:1.08rem;}}
+</style>
+<style id="arch-css">
+/* Layout archetype: light (diversification pass) */
+body.arch-light{--bg:#FFFFFF;--panel:#F5F1E8;--text:#15181D;--muted:#4C565F;--line:#DCD4C2;}
+body.arch-light{background:#FFFFFF;color:#15181D;}
+body.arch-light .mastzone{background:#0A0E14;color:#FFFFFF;}
+body.arch-light .wordmark{color:#FFFFFF;}
+body.arch-light .langbar label{color:#B9C4CE;}
+body.arch-light .mastzone .standfirst{color:#C7D0D9;}
+body.arch-light .mastzone .byline{color:#9FB0BE;border-top-color:#22303E;}
+body.arch-light .cols{font-size:1.13rem;line-height:1.8;}
+body.arch-light h2.sec{border-top:1px solid #15181D;}
+body.arch-light .keybox{border-color:#DCD4C2;}
+body.arch-light figcaption{color:#4C565F;}
+body.arch-light footer{background:#0A0E14;color:#B9C4CE;margin-left:-22px;margin-right:-22px;padding:22px 22px 12px;}
+body.arch-light footer .ftag{color:#FFFFFF;}
+@media (max-width:640px){body.arch-light footer{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;}}
+</style>
+</head>
+<body class="arch arch-light">
+<header class="mastzone">
+  <div class="mast-bg" style="background-image:url('ovia-inc-offline-on-the-plant-floor-background.webp')"></div>
+  <div class="mast-shade"></div>
+  <div class="mast-inner">
+    <div class="masthead">
+      <a class="logo" href="../../" aria-label="Ovia Inc — home"><img class="logo" src="../../assets/ovia-inc-logo-white.webp" alt="Ovia Inc — logo"></a>
+      <span class="wordmark">Ovia Inc — Magazine</span>
+      <div class="langbar">
+        <label for="langPick" data-tr>Language</label>
+        <select id="langPick" aria-label="Choose your language">
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+            <option value="de">Deutsch</option>
+            <option value="it">Italiano</option>
+            <option value="pt">Português</option>
+            <option value="pt-BR">Português (Brasil)</option>
+            <option value="nl">Nederlands</option>
+            <option value="sv">Svenska</option>
+            <option value="nb">Norsk</option>
+            <option value="da">Dansk</option>
+            <option value="fi">Suomi</option>
+            <option value="pl">Polski</option>
+            <option value="cs">Čeština</option>
+            <option value="sk">Slovenčina</option>
+            <option value="sl">Slovenščina</option>
+            <option value="hr">Hrvatski</option>
+            <option value="sr">Srpski</option>
+            <option value="uk">Українська</option>
+            <option value="ru">Русский</option>
+            <option value="bg">Български</option>
+            <option value="el">Ελληνικά</option>
+            <option value="tr">Türkçe</option>
+            <option value="ro">Română</option>
+            <option value="hu">Magyar</option>
+            <option value="et">Eesti</option>
+            <option value="lv">Latviešu</option>
+            <option value="lt">Lietuvių</option>
+            <option value="ga">Gaeilge</option>
+            <option value="cy">Cymraeg</option>
+            <option value="is">Íslenska</option>
+            <option value="ca">Català</option>
+            <option value="eu">Euskara</option>
+            <option value="gl">Galego</option>
+            <option value="sq">Shqip</option>
+            <option value="mk">Македонски</option>
+            <option value="az">Azərbaycan</option>
+            <option value="ka">ქართული</option>
+            <option value="hy">Հայերեն</option>
+            <option value="kk">Қазақша</option>
+            <option value="uz">Oʻzbek</option>
+            <option value="ar">العربية</option>
+            <option value="he">עברית</option>
+            <option value="fa">فارسی</option>
+            <option value="ur">اردو</option>
+            <option value="hi">हिन्दी</option>
+            <option value="bn">বাংলা</option>
+            <option value="pa">ਪੰਜਾਬੀ</option>
+            <option value="ta">தமிழ்</option>
+            <option value="te">తెలుగు</option>
+            <option value="ml">മലയാളം</option>
+            <option value="mr">मराठी</option>
+            <option value="gu">ગુજરાતી</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="ne">नेपाली</option>
+            <option value="si">සිංහල</option>
+            <option value="th">ไทย</option>
+            <option value="vi">Tiếng Việt</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="ms">Bahasa Melayu</option>
+            <option value="fil">Filipino</option>
+            <option value="zh-CN">中文 (简体)</option>
+            <option value="zh-TW">中文 (繁體)</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="sw">Kiswahili</option>
+            <option value="am">አማርኛ</option>
+            <option value="ha">Hausa</option>
+            <option value="yo">Yorùbá</option>
+            <option value="ig">Igbo</option>
+            <option value="zu">IsiZulu</option>
+            <option value="af">Afrikaans</option>
+            <option value="my">မြန်မာ</option>
+            <option value="km">ខ្មែរ</option>
+            <option value="lo">ລາວ</option>
+            <option value="mn">Монгол</option>
+          </select>
+      </div>
+    </div>
+    <p class="kicker" data-tr>Ovia Inc — Industrial AI · Agent Security</p>
+    <h1 class="display" data-tr>Offline on the Plant Floor: The Agent Stays on Site</h1>
+    <p class="standfirst" data-tr>The model is not the headline. The boundary is: an agent that writes controller code on site, offline, with only the access an approved task needs.</p>
+    <p class="byline" data-tr>Ovia Inc · Studio and Lab · 6 min read</p>
+  </div>
+</header>
+<div class="hero-zone">
+  <figure class="hero">
+    <img src="ovia-inc-offline-on-the-plant-floor-hero.webp" alt="Ovia Inc — A factory aisle, rows of industrial control cabinets on the left receding into the distance and a robotic arm behind safety glass on the right, photographed from a low off-centre angle">
+    <figcaption data-tr>A factory aisle, control cabinets to the left, a robot cell behind glass. The work, and the data behind it, stay in this room. Image: Ovia Inc</figcaption>
+  </figure>
+</div>
+<main>
+  <div class="cols">
+<p class="first" data-tr>The plant floor has always kept its own counsel. The code that runs a line, the settings earned over years of production, the faults only the crew remembers: none of that was ever written for an audience in a distant data centre. On December 3, 2026, Rockwell Automation showed a way to bring an agent into that room without asking the room to open its doors.</p>
+<p data-tr>The demonstration pairs FactoryTalk Conductor, Rockwell software that manages and deploys industrial Artificial Intelligence capabilities, with a Rockwell fine-tuned NVIDIA Nemotron open model and the OpenShell secure runtime. Working beside Studio 5000 Logix Designer, an agent generates programmable logic controller code on a local edge device, completely offline. Plant data and proprietary code stay on site.</p>
+<p data-tr>That design choice, local first and offline by construction, is the story. The model is not the headline. The boundary is.</p>
+<aside class="keybox"><h3 data-tr>Key points</h3><ul><li data-tr>Rockwell Automation, December 3, 2026: FactoryTalk Conductor agents generate programmable logic controller code locally, completely offline, with plant data and code staying on site.</li><li data-tr>The stack is FactoryTalk Conductor, a Rockwell fine-tuned NVIDIA Nemotron open model, and OpenShell, an open secure runtime hosted by the Cloud Native Computing Foundation.</li><li data-tr>Access is deny by default: each agent receives only the access an approved task requires, and unapproved attempts can be blocked and recorded for review.</li><li data-tr>OpenShell protections are enforced outside the agent, so the agent cannot override or bypass the limits placed on it.</li></ul></aside>
+<h2 class="sec" data-tr>01 · The announcement</h2>
+<p data-tr>Rockwell Automation announced the integration on December 3, 2026, and demonstrated it at NVIDIA GTC in Washington, D.C., held November 30 to December 3, 2026. The agent runs on an industrial edge device, named in the announcement as an NVIDIA RTX Spark or a Rockwell ASEM GPU-powered industrial PC, alongside Studio 5000 Logix Designer, the environment where controller code is written and maintained. The task chosen for the demonstration matters: generating programmable logic controller code is core engineering work, not a chat window placed next to the real system.</p>
+<p data-tr>Jordan Reynolds, SVP, Lifecycle Services at Rockwell Automation, framed the step as a move from experimentation to real-world impact, with security, reliability and control as the conditions industrial environments demand. Kari Briski, VP, open models and software at NVIDIA, pointed to keeping data within trusted, governed environments while specialised agents put the knowledge held inside existing equipment to work.</p>
+<figure class="body"><img src="ovia-inc-offline-on-the-plant-floor-body-1.webp" alt="Ovia Inc — Rows of controller modules inside an open industrial cabinet, coloured wiring below and indicator lights lit, photographed from the side at a shallow angle"><figcaption data-tr>Controller modules in an open cabinet, wiring dressed and lights lit. Code written for this hardware has to respect the hardware. Image: Ovia Inc</figcaption></figure>
+<h2 class="sec" data-tr>02 · Why it matters: the plant floor is not the cloud</h2>
+<p data-tr>Manufacturers have traditionally been cautious about letting Artificial Intelligence interact with industrial control systems, and the announcement names the three reasons plainly: cybersecurity, safety, and intellectual property. Each one is concrete on a plant floor. A control system moves physical equipment. A recipe or a tuning history can carry decades of earned advantage. A connection opened for convenience stays open for everything else that finds it.</p>
+<p data-tr>Running the agent offline answers all three concerns at the level of architecture rather than policy. Data that never leaves the site cannot be exposed in transit or retained elsewhere. Code generated beside the engineer who owns it stays inside the same trust boundary as the line it will run.</p>
+<blockquote class="pull" data-tr>The control that matters is the one the agent cannot talk its way past.</blockquote>
+<h2 class="sec" data-tr>03 · The operations angle: deny by default, enforced outside</h2>
+<p data-tr>OpenShell runs each agent in an isolated environment and controls which files, networks, credentials and systems the agent can reach. The announcement stresses where that enforcement sits: outside the agent, helping prevent the limits from being overridden or bypassed by the agent itself. Access follows a deny-by-default approach, so an agent receives only what an approved task requires, and attempts to reach unapproved files, systems or network destinations can be blocked and recorded for review.</p>
+<p data-tr>We recognise that shape from operations work. Context engineering at Ovia since December 2022 starts from the same premise: an agent should hold the context a task needs, and no more, with the boundary set by the system around the agent rather than by instructions inside it. Instructions can be argued with or carried in through the content an agent reads. A runtime limit cannot. The record of blocked attempts matters as much as the block: a review trail is how a team learns what its agents were asked to do.</p>
+<figure class="wide"><img src="ovia-inc-offline-on-the-plant-floor-body-2.webp" alt="Ovia Inc — An engineer at a rugged industrial computer on a factory workbench, code on the screen, machinery blurred behind, photographed over the shoulder from behind and to the right"><figcaption data-tr>An engineer at a rugged workstation on the floor, machinery behind. The review stays with the person who owns the line. Image: Ovia Inc</figcaption></figure>
+<h2 class="sec" data-tr>04 · The craft angle: code that has to run a line</h2>
+<p data-tr>Programmable logic controller code is unforgiving craft. It runs in real time, drives motors, valves and interlocks, and its failures are measured in stopped production before log lines. Generating that code beside Studio 5000 Logix Designer, on hardware in the plant, puts the agent inside the working habits of the engineers who will read, test and approve its output. The human review loop stays where it already lives.</p>
+<p data-tr>The hardware tells the same story. An edge device with a GPU on site, whether the NVIDIA RTX Spark or the Rockwell ASEM industrial PC, carries the fine-tuned open model locally: a model adapted by Rockwell for industrial work, rather than a general model asked to improvise in a specialised domain. Specialisation plus a hard boundary is stronger than either one alone.</p>
+<h2 class="sec" data-tr>05 · Caveats and fine print</h2>
+<p data-tr>Read the announcement at the size it was made. This is a demonstration of an integration, presented at a conference, not a production record from a named plant. The release gives no performance figures, no accuracy measure for the generated code, and no detail on how the fine-tuned model was trained or evaluated, so none can be claimed from it. Rockwell describes the work as part of a broader strategy to bring secure, industrially focused Artificial Intelligence closer to where industrial work takes place, which is direction, not deployment proof.</p>
+<p data-tr>Offline also carries costs. A local model must be updated, governed and observed without a managed cloud service, and an isolated runtime still needs owners who set the approved tasks well. Deny by default is only as good as the judgement that writes the allowances. None of that weakens the design. It defines the work that remains after the architecture is chosen.</p>
+<h2 class="sec" data-tr>06 · What to watch</h2>
+<p data-tr>Watch for three things. First, production references: a named manufacturer running Conductor agents against live controller work, with the review record to show for it. Second, OpenShell itself, because an open runtime with enforcement outside the agent could travel well beyond one vendor stack. Third, the pattern beyond manufacturing: any setting where the data is the advantage, from healthcare to finance, faces the same choice between sending work to the model and bringing the model to the work.</p>
+<p data-tr>We build agents under the same discipline the demonstration shows: least access, local first where the work demands it, and limits that hold even when an agent is persuaded otherwise. The plant floor kept its counsel for good reasons. The agents that earn a place there will be the ones designed to respect why.</p>
+
+  </div>
+  <div class="refs-sec">
+    <h2 data-tr>References</h2>
+    <ul class="refs">
+<li><span data-tr>Rockwell Automation via PR Newswire — “Rockwell Automation Demonstrates Secure, Fully Offline Agentic AI for Industrial Automation with NVIDIA”, December 3, 2026:</span> <a href="https://www.prnewswire.com/news-releases/rockwell-automation-demonstrates-secure-fully-offline-agentic-ai-for-industrial-automation-with-nvidia-302957286.html">https://www.prnewswire.com/news-releases/rockwell-automation-demonstrates-secure-fully-offline-agentic-ai-for-industrial-automation-with-nvidia-302957286.html</a></li>
+<li><span data-tr>IT Brief Canada — “Rockwell and Nvidia unveil offline AI agents for factories”, December 4, 2026:</span> <a href="https://itbrief.ca/story/rockwell-nvidia-unveil-offline-ai-agents-for-factories">https://itbrief.ca/story/rockwell-nvidia-unveil-offline-ai-agents-for-factories</a></li>
+<li><span data-tr>Plant Automation Technology — “Rockwell Automation Demonstrates Secure, Fully Offline Agentic AI for Industrial Automation with NVIDIA”, December 4, 2026:</span> <a href="https://www.plantautomation-technology.com/pressreleases/rockwell-automation-demonstrates-secure">https://www.plantautomation-technology.com/pressreleases/rockwell-automation-demonstrates-secure</a></li>
+<li><span data-tr>NVIDIA — GTC Washington, D.C.:</span> <a href="https://www.nvidia.com/gtc/dc">https://www.nvidia.com/gtc/dc</a></li>
+<li><span data-tr>Photographs: all photographs made in-house by Ovia Inc for this article.</span></li>
+<li><span data-tr>Ovia Inc — home:</span> <a href="https://oviainc.github.io/ai-services/">https://oviainc.github.io/ai-services/</a></li>
+
+    </ul>
+  </div>
+  <p class="tags">#IndustrialAI #AIAgents #Cybersecurity #AIOperations #toyoursatisfaction</p>
+  <footer>
+    <div class="frow">
+      <a href="../../" aria-label="Ovia Inc — home"><img class="flogo" src="../../assets/ovia-inc-logo-white.webp" alt="Ovia Inc — logo"></a>
+      <span><a href="../../">Ovia Inc</a> · <span data-tr>Source on GitHub:</span> <a href="https://github.com/Oviainc/ai-services">github.com/Oviainc/ai-services</a></span>
+      <span class="ftag">#toyoursatisfaction</span>
+    </div>
+  </footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var originals = [];
+  function collect() {
+    originals = [];
+    document.querySelectorAll("[data-tr]").forEach(function (el) {
+      originals.push({ el: el, text: el.textContent });
+    });
+  }
+  function restore() {
+    originals.forEach(function (o) { o.el.textContent = o.text; });
+    document.documentElement.lang = "en";
+  }
+  function langName(code) {
+    try {
+      var n = new Intl.DisplayNames(["en"], { type: "language" }).of(code);
+      return n ? n.charAt(0).toUpperCase() + n.slice(1) : code;
+    } catch (e) { return code; }
+  }
+  function setLangChip(code) {
+    var sel = document.getElementById("langPick");
+    if (!sel) return;
+    var has = false;
+    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === code) has = true;
+    if (!has) {
+      var opt = document.createElement("option");
+      opt.value = code; opt.textContent = langName(code);
+      sel.appendChild(opt);
+    }
+    sel.value = code;
+  }
+  function normalizeLang(raw) {
+    if (!raw) return null;
+    var c = String(raw).trim().replace("_", "-");
+    if (!c) return null;
+    var low = c.toLowerCase();
+    if (low.indexOf("zh") === 0) return (low.indexOf("tw") > -1 || low.indexOf("hk") > -1) ? "zh-TW" : "zh-CN";
+    if (low.indexOf("pt") === 0) return low.indexOf("br") > -1 ? "pt-BR" : "pt";
+    return low.split("-")[0];
+  }
+  function detectTargetLang() {
+    var candidates = [];
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      if (q) candidates.push(q);
+    } catch (e) {}
+    if (navigator.languages && navigator.languages.length) candidates = candidates.concat(navigator.languages);
+    if (navigator.language) candidates.push(navigator.language);
+    for (var i = 0; i < candidates.length; i++) {
+      var c = normalizeLang(candidates[i]);
+      if (c) return c;
+    }
+    return "en";
+  }
+  var translationCache = new Map();
+  var deviceTranslator = null;
+  function createDeviceTranslator(target) {
+    var spec = { sourceLanguage: "en", targetLanguage: target };
+    var attempt = null;
+    try {
+      if ("Translator" in self && typeof Translator.create === "function") {
+        attempt = (Translator.availability ? Translator.availability(spec) : Promise.resolve("available"))
+          .then(function (a) { return a === "unavailable" ? null : Translator.create(spec); });
+      } else if (self.translation && typeof self.translation.createTranslator === "function") {
+        attempt = self.translation.createTranslator(spec);
+      }
+    } catch (e) { attempt = null; }
+    if (!attempt) return Promise.resolve(null);
+    return attempt.then(function (t) { return t || null; }).catch(function () { return null; });
+  }
+  function webLangCode(target) {
+    if (target === "zh") return "zh-CN";
+    return target;
+  }
+  function translateViaWeb(text, target) {
+    var url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(text) +
+              "&langpair=" + encodeURIComponent("en|" + webLangCode(target));
+    return fetch(url).then(function (res) {
+      if (!res.ok) throw new Error("translation http " + res.status);
+      return res.json();
+    }).then(function (data) {
+      var out = data && data.responseData && data.responseData.translatedText;
+      if (!out || /MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID SOURCE|INVALID TARGET/i.test(out)) {
+        throw new Error("translation unavailable");
+      }
+      out = out.replace(/<\/?g[^>]*>/gi, "");
+      if (out.charAt(0) === "[" && out.charAt(out.length - 1) === "]" && text.charAt(0) !== "[") {
+        out = out.slice(1, -1);
+      }
+      var decoder = document.createElement("textarea");
+      decoder.innerHTML = out;
+      return decoder.value;
+    });
+  }
+  function translateChunk(text, target) {
+    if (!text || !text.trim()) return Promise.resolve(text);
+    var cacheKey = target + "\u0001" + text;
+    if (translationCache.has(cacheKey)) return Promise.resolve(translationCache.get(cacheKey));
+    var job = deviceTranslator
+      ? deviceTranslator.translate(text).catch(function () { deviceTranslator = null; return translateViaWeb(text, target); })
+      : translateViaWeb(text, target);
+    return job.then(function (out) {
+      translationCache.set(cacheKey, out);
+      return out;
+    });
+  }
+  function translateText(text, target) {
+    if (text.length <= 420) return translateChunk(text, target);
+    var chunks = [];
+    var rest = text;
+    while (rest.length > 420) {
+      var cut = rest.lastIndexOf(". ", 420);
+      if (cut < 120) cut = rest.lastIndexOf(" ", 420);
+      if (cut < 120) cut = 420;
+      chunks.push(rest.slice(0, cut + 1).trim());
+      rest = rest.slice(cut + 1).trim();
+    }
+    if (rest) chunks.push(rest);
+    return chunks.reduce(function (chain, chunk) {
+      return chain.then(function (acc) {
+        return translateChunk(chunk, target).then(function (t) { acc.push(t); return acc; });
+      });
+    }, Promise.resolve([])).then(function (parts) { return parts.join(" "); });
+  }
+  function translatePage(target) {
+    restore();
+    return createDeviceTranslator(target).then(function (t) {
+      deviceTranslator = t;
+      var index = 0;
+      var translatedAny = false;
+      function worker() {
+        if (index >= originals.length) return Promise.resolve();
+        var o = originals[index++];
+        var src = o.text;
+        if (!src.trim()) return worker();
+        return translateText(src, target).then(function (out) {
+          if (out && out !== src) { o.el.textContent = out; translatedAny = true; }
+        }).catch(function () {}).then(worker);
+      }
+      var workers = [];
+      for (var w = 0; w < 4; w++) workers.push(worker());
+      return Promise.all(workers).then(function () {
+        if (translatedAny) document.documentElement.lang = target;
+      });
+    });
+  }
+  collect();
+  var targetLang = detectTargetLang();
+  setLangChip(targetLang);
+  if (targetLang !== "en") translatePage(targetLang);
+  var langPick = document.getElementById("langPick");
+  if (langPick) {
+    langPick.addEventListener("change", function () {
+      var code = langPick.value;
+      deviceTranslator = null;
+      if (code === "en") { restore(); } else { translatePage(code); }
+    });
+  }
+})();
+</script>
+</body>
+</html>
