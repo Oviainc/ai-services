@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.mymemory.translated.net; object-src 'none'; base-uri 'self'">
+<title>Keep Knowledge Cold: Facts Live Outside the Weights — Ovia Inc</title>
+<meta name="description" content="VIDraft published ColdWeight on December 5, 2026: Darwin-35B rose from 20.0 to 56.0 exact match on Korean MultiLoKo when facts were supplied from an external store at question time, with no training and no change to the weights.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Keep Knowledge Cold: Facts Live Outside the Weights">
+<meta property="og:description" content="VIDraft published ColdWeight on December 5, 2026: Darwin-35B rose from 20.0 to 56.0 exact match on Korean MultiLoKo when facts were supplied from an external store at question time, with no training and no change to the weights.">
+<meta property="og:url" content="https://oviainc.github.io/ai-services/articles/keep-knowledge-cold/">
+<meta property="og:image" content="https://oviainc.github.io/ai-services/articles/keep-knowledge-cold/ovia-inc-keep-knowledge-cold-hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{--bg:#0A0E14;--panel:#101823;--text:#FFFFFF;--muted:#B9C4CE;--line:#22303E;--accent:#2E9BD6;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',Times,serif;line-height:1.6;}
+  a{color:var(--accent);}
+  .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  /* masthead zone over the article background image */
+  .mastzone{position:relative;overflow:hidden;border-bottom:1px solid var(--line);}
+  .mast-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.22;}
+  .mast-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,20,.52),rgba(10,14,20,.94));}
+  .mast-inner{position:relative;max-width:1180px;margin:0 auto;padding:24px 22px 42px;}
+  .masthead{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .masthead a.logo{display:block;line-height:0;}
+  .masthead img.logo{height:46px;width:auto;display:block;}
+  .wordmark{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.34em;font-size:13px;text-transform:uppercase;color:var(--text);}
+  .langbar{display:flex;align-items:center;gap:10px;margin-left:auto;}
+  .langbar label{color:var(--muted);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .langbar select{background:#101823;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.95rem;max-width:52vw;}
+  .kicker{color:var(--accent);font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;margin:44px 0 16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  h1.display{font-family:"Arial Narrow Bold","Franklin Gothic Medium",Impact,Haettenschweiler,"Helvetica Neue Condensed Bold",sans-serif;text-transform:uppercase;font-weight:700;font-size:clamp(2.5rem,6.4vw,4.7rem);line-height:.99;letter-spacing:.004em;max-width:1020px;}
+  .standfirst{font-size:clamp(1.12rem,2.3vw,1.42rem);font-style:italic;color:var(--muted);max-width:780px;line-height:1.5;margin-top:18px;}
+  .byline{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--line);margin-top:24px;padding-top:14px;}
+  /* hero */
+  .hero-zone{max-width:1180px;margin:34px auto 0;padding:0 22px;}
+  figure.hero img{width:100%;height:auto;display:block;border-radius:2px;}
+  figcaption{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.78rem;color:var(--muted);padding-top:8px;letter-spacing:.03em;}
+  /* body columns */
+  main{max-width:1180px;margin:0 auto;padding:6px 22px 30px;}
+  .cols{margin-top:30px;font-size:1.16rem;line-height:1.75;}
+  @media (min-width:1020px){.cols{column-count:2;column-gap:54px;}}
+  .cols p{margin:0 0 20px;}
+  .cols p.first::first-letter{font-family:"Arial Narrow Bold","Franklin Gothic Medium",Impact,sans-serif;font-size:5.4rem;line-height:.78;float:left;padding:.55rem .9rem 0 0;color:var(--accent);font-weight:700;}
+  h2.sec{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.88rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin:36px 0 14px;border-top:2px solid var(--accent);padding-top:14px;break-after:avoid;}
+  h2.sec:first-child{margin-top:0;}
+  blockquote.pull{column-span:all;font-size:clamp(1.55rem,3.6vw,2.35rem);line-height:1.3;font-style:italic;text-align:center;color:var(--accent);margin:42px 0;padding:4px 12px;}
+  figure.body{margin:4px 0 22px;break-inside:avoid;}
+  figure.wide{column-span:all;margin:30px 0 34px;}
+  figure.body img,figure.wide img{width:100%;height:auto;display:block;border-radius:2px;}
+  .keybox{break-inside:avoid;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);padding:18px 20px 10px;margin:0 0 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .keybox h3{font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
+  .keybox li{margin:0 0 9px 18px;font-size:.95rem;line-height:1.5;}
+  /* references + tags + footer */
+  .refs-sec{margin-top:44px;border-top:1px solid var(--line);padding-top:24px;}
+  .refs-sec h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.88rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+  ul.refs{list-style:none;}
+  ul.refs li{margin-bottom:10px;color:var(--muted);font-size:.95rem;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  ul.refs a{color:var(--accent);text-decoration:none;word-break:break-all;}
+  ul.refs a:hover{text-decoration:underline;}
+  p.tags{color:var(--accent);font-size:.95rem;margin-top:26px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  footer{border-top:1px solid var(--line);margin-top:38px;padding:22px 0 10px;font-size:.95rem;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  footer .frow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  footer img.flogo{height:30px;width:auto;display:block;}
+  footer a{color:var(--accent);text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+  footer .ftag{color:var(--text);letter-spacing:.06em;}
+  @media (max-width:640px){.mast-inner{padding:18px 16px 30px;}main,.hero-zone{padding-left:16px;padding-right:16px;}h1.display{font-size:2.35rem;}.cols{font-size:1.08rem;}}
+</style>
+<style id="arch-css">
+/* Layout archetype: quote (big-quote led) */
+body.arch-quote .mast-bg{opacity:.07;}
+body.arch-quote blockquote.opener{font-size:clamp(2.1rem,5.4vw,3.8rem);line-height:1.16;font-style:italic;color:var(--text);margin-top:36px;padding-top:24px;border-top:3px solid var(--accent);max-width:1000px;}
+body.arch-quote .cols{margin-top:26px;}
+body.arch-quote .hero-zone{max-width:1180px;margin:44px auto 4px;padding:0;}
+</style>
+</head>
+<body class="arch arch-quote">
+<header class="mastzone">
+  <div class="mast-bg" style="background-image:url('ovia-inc-keep-knowledge-cold-background.webp')"></div>
+  <div class="mast-shade"></div>
+  <div class="mast-inner">
+    <div class="masthead">
+      <a class="logo" href="../../" aria-label="Ovia Inc — home"><img class="logo" src="../../assets/ovia-inc-logo-white.webp" alt="Ovia Inc — logo"></a>
+      <span class="wordmark">Ovia Inc — Magazine</span>
+      <div class="langbar">
+        <label for="langPick" data-tr>Language</label>
+        <select id="langPick" aria-label="Choose your language">
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+            <option value="de">Deutsch</option>
+            <option value="it">Italiano</option>
+            <option value="pt">Português</option>
+            <option value="pt-BR">Português (Brasil)</option>
+            <option value="nl">Nederlands</option>
+            <option value="sv">Svenska</option>
+            <option value="nb">Norsk</option>
+            <option value="da">Dansk</option>
+            <option value="fi">Suomi</option>
+            <option value="pl">Polski</option>
+            <option value="cs">Čeština</option>
+            <option value="sk">Slovenčina</option>
+            <option value="sl">Slovenščina</option>
+            <option value="hr">Hrvatski</option>
+            <option value="sr">Srpski</option>
+            <option value="uk">Українська</option>
+            <option value="ru">Русский</option>
+            <option value="bg">Български</option>
+            <option value="el">Ελληνικά</option>
+            <option value="tr">Türkçe</option>
+            <option value="ro">Română</option>
+            <option value="hu">Magyar</option>
+            <option value="et">Eesti</option>
+            <option value="lv">Latviešu</option>
+            <option value="lt">Lietuvių</option>
+            <option value="ga">Gaeilge</option>
+            <option value="cy">Cymraeg</option>
+            <option value="is">Íslenska</option>
+            <option value="ca">Català</option>
+            <option value="eu">Euskara</option>
+            <option value="gl">Galego</option>
+            <option value="sq">Shqip</option>
+            <option value="mk">Македонски</option>
+            <option value="az">Azərbaycan</option>
+            <option value="ka">ქართული</option>
+            <option value="hy">Հայերեն</option>
+            <option value="kk">Қазақша</option>
+            <option value="uz">Oʻzbek</option>
+            <option value="ar">العربية</option>
+            <option value="he">עברית</option>
+            <option value="fa">فارسی</option>
+            <option value="ur">اردو</option>
+            <option value="hi">हिन्दी</option>
+            <option value="bn">বাংলা</option>
+            <option value="pa">ਪੰਜਾਬੀ</option>
+            <option value="ta">தமிழ்</option>
+            <option value="te">తెలుగు</option>
+            <option value="ml">മലയാളം</option>
+            <option value="mr">मराठी</option>
+            <option value="gu">ગુજરાતી</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="ne">नेपाली</option>
+            <option value="si">සිංහල</option>
+            <option value="th">ไทย</option>
+            <option value="vi">Tiếng Việt</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="ms">Bahasa Melayu</option>
+            <option value="fil">Filipino</option>
+            <option value="zh-CN">中文 (简体)</option>
+            <option value="zh-TW">中文 (繁體)</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="sw">Kiswahili</option>
+            <option value="am">አማርኛ</option>
+            <option value="ha">Hausa</option>
+            <option value="yo">Yorùbá</option>
+            <option value="ig">Igbo</option>
+            <option value="zu">IsiZulu</option>
+            <option value="af">Afrikaans</option>
+            <option value="my">မြန်မာ</option>
+            <option value="km">ខ្មែរ</option>
+            <option value="lo">ລາວ</option>
+            <option value="mn">Монгол</option>
+          </select>
+      </div>
+    </div>
+    <p class="kicker" data-tr>Ovia Inc — Context Engineering · Retrieval</p>
+    <h1 class="display" data-tr>Keep Knowledge Cold: Facts Live Outside the Weights</h1>
+    <p class="standfirst" data-tr>The weights never changed. Facts moved out of the model and into an editable store, supplied at the moment of the question, and the score rose by 36 points.</p>
+    <p class="byline" data-tr>Ovia Inc · Studio and Lab · 6 min read</p>
+    <blockquote class="pull opener" data-tr>The model did not need to remember. It needed the right fact, on time, with the source attached.</blockquote>
+  </div>
+</header>
+<div class="hero-zone">
+  <figure class="hero">
+    <img src="ovia-inc-keep-knowledge-cold-hero.webp" alt="Ovia Inc — A compact black desktop computer with a dark screen on a wooden desk in the right foreground, tall shelves of plain archival boxes and cloth-bound books behind it, photographed from a low off-centre angle at desk level">
+    <figcaption data-tr>A compact core on the desk, the record on the shelves: the knowledge sits outside the machine that reasons over it. Image: Ovia Inc</figcaption>
+  </figure>
+</div>
+<main>
+  <div class="cols">
+<p class="first" data-tr>On December 5, 2026, VIDraft published a result with the training run left out. Darwin-35B, an open model, answered factual questions in two conditions: alone, and with evidence selected from an external store and placed before the question. Alone, the model scored 20.0 exact match on the Korean split of MultiLoKo. With the store, the same weights scored 56.0, the authors report. No fine-tuning, no adapters, no new checkpoint. The only change was where the knowledge lives.</p>
+<p data-tr>The method is called ColdWeight, and the name carries the design. The weights stay hot, holding the ability to reason. Knowledge stays cold, sitting in a store that nobody touches until a question needs a fact from it. At inference time the pipeline finds the right evidence, places it before the model, and the model reasons to an answer that can point back to that evidence.</p>
+<aside class="keybox"><h3 data-tr>Key points</h3><ul><li data-tr>VIDraft published ColdWeight on December 5, 2026: facts live in an editable external store, supplied at question time, with no training and no weight change.</li><li data-tr>On the Korean development split of MultiLoKo, 250 questions, Darwin-35B rose from 20.0 closed-book to 56.0 exact match with evidence supplied, the authors report.</li><li data-tr>On HotpotQA, 150 questions with gold supporting sentences supplied, accuracy rose from 33.3 to 74.7, and bridge questions rose from 27.0 to 73.0.</li><li data-tr>The pipeline that selects the evidence is proprietary and patent pending, so the headline result cannot yet be rebuilt from the public parts alone.</li></ul></aside>
+<h2 class="sec" data-tr>01 · The announcement</h2>
+<p data-tr>The test model is compact by current standards. Darwin-35B carries 34.66 billion parameters in a mixture-of-experts layout with about 3 billion active per token, a hybrid attention stack and a context window of 262,144 tokens, and it writes an explicit reasoning trace before answering. The weights are public under the Apache-2.0 licence. The run used the 4-bit GGUF build on a single NVIDIA GB10 machine, at about 41 tokens per second and about 21 gigabytes of memory, the authors report.</p>
+<p data-tr>The measurement rules are plain, and they matter. Decoding was greedy. Scoring was exact match with answer normalisation. The answer key was never placed in the store or in the prompt, and the store was built from independent, publicly available reference text. Each question tests the same split twice: what the model recalls on its own, and what it can do once the right evidence is in front of it.</p>
+<figure class="body"><img src="ovia-inc-keep-knowledge-cold-body-1.webp" alt="Ovia Inc — An open blank notebook and a stack of plain reference cards on a dark wooden desk under a brass lamp, photographed from above at a three-quarter angle"><figcaption data-tr>Evidence on the desk, not in the memory: a small, precise set of facts beats a long pile of context. Image: Ovia Inc</figcaption></figure>
+<h2 class="sec" data-tr>02 · Why it matters: memory has a tax</h2>
+<p data-tr>The post names three costs of remembering inside weights, and none shrink with scale. Facts go stale, because the world changes and the weights do not. Facts cannot be audited, because a stated fact keeps no record of where it came from. Facts cannot be removed, because a wrong, private or withdrawn fact baked into parameters has no delete key. A bigger model pays the same three costs at a higher price.</p>
+<blockquote class="pull" data-tr>The only change was where the knowledge lives: outside the model, supplied at question time.</blockquote>
+<p data-tr>ColdWeight answers each cost with a data edit. A fact in a store can be added, corrected or deleted without retraining anything. An answer can cite the evidence it used, so a reader can check the source instead of trusting the tone. Private material never has to enter training at all, because the store can sit inside the boundary of the organisation that owns it.</p>
+<h2 class="sec" data-tr>03 · The operations angle: a fact becomes a record</h2>
+<p data-tr>Read as operations, the result turns a modelling problem into a records problem. The model is installed once. What the model knows is then maintained the way any other record is maintained: versioned, corrected, withdrawn when it expires, and checked by a named owner. Familiar work can be staffed, scheduled and priced.</p>
+<p data-tr>We have treated context as the work since December 2022. Context engineering at Ovia starts from the same split this result measures: a stable reasoning core, and knowledge that changes faster than any training cycle can follow. Prices change, procedures change, rosters change. A system holding those facts outside the weights can be corrected on the day the fact changes, and the correction can be shown, not merely asserted.</p>
+<figure class="wide"><img src="ovia-inc-keep-knowledge-cold-body-2.webp" alt="Ovia Inc — A long aisle between tall shelves of plain cloth-bound books and archival boxes, photographed at standing height with the nearest shelf sharp at the right"><figcaption data-tr>The store is the aisle: knowledge kept in order, outside the machine that reasons over it. Image: Ovia Inc</figcaption></figure>
+<h2 class="sec" data-tr>04 · The craft angle: precise evidence, in the right language</h2>
+<p data-tr>Three choices shape the method, and each is a craft decision rather than a scale decision. First, knowledge and reasoning are kept apart, so each improves on its own clock. Second, the pipeline supplies precise evidence rather than bulk context: a small amount of well targeted evidence, with room left for the model to think, beat long multi-passage context. More text was not better. Third, retrieval runs in the language of the question, removing a cross-lingual mismatch that quietly breaks retrieval outside English.</p>
+<p data-tr>The HotpotQA check guards against the easy objection that retrieval does all the work and the model only copies. Bridge questions, 122 of the 150, need two facts chained together, and the answer sits in neither sentence alone. Accuracy on those rose from 27.0 to 73.0 once the gold supporting sentences were supplied. The pattern also held across sizes: a 4B core rose from 8.4 to 66.9 with facts supplied, while the 180B core reached 79.3 at about five times the memory of the 35B core, the authors report.</p>
+<h2 class="sec" data-tr>05 · Caveats and fine print</h2>
+<p data-tr>The fine print is substantial, and the post states most of it openly. The pipeline that builds the store, selects the evidence and formats it is proprietary, patent pending, and not described in the article. The public release is the reasoning core, so the 56.0 figure is a system result that an outside team cannot yet reproduce from public parts alone. Every figure here is therefore reported by the authors, not independently verified.</p>
+<p data-tr>The benchmarks also bound the claim. MultiLoKo here is development data, 250 questions, one language split, Korean, where locally grounded facts are exactly where closed-book recall is weakest. HotpotQA supplied the gold supporting sentences, which tests reasoning over correct evidence rather than retrieval under noise. Neither result shows what happens when the store is wrong, stale or contested, and a store can be all three. The discipline that makes the method work is the discipline of keeping the store true.</p>
+<h2 class="sec" data-tr>06 · What to watch</h2>
+<p data-tr>Watch for an independent run. The closed-book numbers give any team a clean baseline for testing a retrieval store of its own against the same model, and the authors invite exactly that comparison. Watch also for the store side to become the contested ground: who owns the facts, who corrects them, and how an answer shows its evidence. Those are records questions, and records questions are where operations teams earn their keep.</p>
+<p data-tr>We read the result as a measurement of a boundary. On one side, a compact core that reasons. On the other, facts that stay editable, auditable and removable. The score moved by 36 points when the boundary was drawn in the right place, and not one weight moved with it.</p>
+
+  </div>
+  <div class="refs-sec">
+    <h2 data-tr>References</h2>
+    <ul class="refs">
+<li><span data-tr>Hugging Face Blog, SeaWolf-AI (VIDraft) — “Stop Baking Facts into Weights: ColdWeight Takes a 35B Model from 20 to 56 Without Training”, December 5, 2026:</span> <a href="https://huggingface.co/blog/SeaWolf-AI/stop-baking-facts-into-weights-coldweight-takes-a">https://huggingface.co/blog/SeaWolf-AI/stop-baking-facts-into-weights-coldweight-takes-a</a></li>
+<li><span data-tr>Hugging Face — Darwin-35B-ColdWeight model card (FINAL-Bench):</span> <a href="https://huggingface.co/FINAL-Bench/Darwin-35B-ColdWeight">https://huggingface.co/FINAL-Bench/Darwin-35B-ColdWeight</a></li>
+<li><span data-tr>Hugging Face Datasets — MultiLoKo benchmark (facebook/multiloko):</span> <a href="https://huggingface.co/datasets/facebook/multiloko">https://huggingface.co/datasets/facebook/multiloko</a></li>
+<li><span data-tr>DEV Community — “ColdWeight on Darwin-35B: Korean Factual QA Goes From 20.0 to 56.0 EM With No Fine-Tuning”, December 2026:</span> <a href="https://dev.to/ai_openfree_b23025ef075cf/coldweight-on-darwin-35b-korean-factual-qa-goes-from-200-to-560-em-with-no-fine-tuning-4408">https://dev.to/ai_openfree_b23025ef075cf/coldweight-on-darwin-35b-korean-factual-qa-goes-from-200-to-560-em-with-no-fine-tuning-4408</a></li>
+<li><span data-tr>Photographs: all photographs made in-house by Ovia Inc for this article.</span></li>
+
+    </ul>
+  </div>
+  <p class="tags">#ContextEngineering #Retrieval #OpenModels #AIOperations #toyoursatisfaction</p>
+  <footer>
+    <div class="frow">
+      <a href="../../" aria-label="Ovia Inc — home"><img class="flogo" src="../../assets/ovia-inc-logo-white.webp" alt="Ovia Inc — logo"></a>
+      <span><a href="../../">Ovia Inc</a> · <span data-tr>Source on GitHub:</span> <a href="https://github.com/Oviainc/ai-services">github.com/Oviainc/ai-services</a></span>
+      <span class="ftag">#toyoursatisfaction</span>
+    </div>
+  </footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var originals = [];
+  function collect() {
+    originals = [];
+    document.querySelectorAll("[data-tr]").forEach(function (el) {
+      originals.push({ el: el, text: el.textContent });
+    });
+  }
+  function restore() {
+    originals.forEach(function (o) { o.el.textContent = o.text; });
+    document.documentElement.lang = "en";
+  }
+  function langName(code) {
+    try {
+      var n = new Intl.DisplayNames(["en"], { type: "language" }).of(code);
+      return n ? n.charAt(0).toUpperCase() + n.slice(1) : code;
+    } catch (e) { return code; }
+  }
+  function setLangChip(code) {
+    var sel = document.getElementById("langPick");
+    if (!sel) return;
+    var has = false;
+    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === code) has = true;
+    if (!has) {
+      var opt = document.createElement("option");
+      opt.value = code; opt.textContent = langName(code);
+      sel.appendChild(opt);
+    }
+    sel.value = code;
+  }
+  function normalizeLang(raw) {
+    if (!raw) return null;
+    var c = String(raw).trim().replace("_", "-");
+    if (!c) return null;
+    var low = c.toLowerCase();
+    if (low.indexOf("zh") === 0) return (low.indexOf("tw") > -1 || low.indexOf("hk") > -1) ? "zh-TW" : "zh-CN";
+    if (low.indexOf("pt") === 0) return low.indexOf("br") > -1 ? "pt-BR" : "pt";
+    return low.split("-")[0];
+  }
+  function detectTargetLang() {
+    var candidates = [];
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      if (q) candidates.push(q);
+    } catch (e) {}
+    if (navigator.languages && navigator.languages.length) candidates = candidates.concat(navigator.languages);
+    if (navigator.language) candidates.push(navigator.language);
+    for (var i = 0; i < candidates.length; i++) {
+      var c = normalizeLang(candidates[i]);
+      if (c) return c;
+    }
+    return "en";
+  }
+  var translationCache = new Map();
+  var deviceTranslator = null;
+  function createDeviceTranslator(target) {
+    var spec = { sourceLanguage: "en", targetLanguage: target };
+    var attempt = null;
+    try {
+      if ("Translator" in self && typeof Translator.create === "function") {
+        attempt = (Translator.availability ? Translator.availability(spec) : Promise.resolve("available"))
+          .then(function (a) { return a === "unavailable" ? null : Translator.create(spec); });
+      } else if (self.translation && typeof self.translation.createTranslator === "function") {
+        attempt = self.translation.createTranslator(spec);
+      }
+    } catch (e) { attempt = null; }
+    if (!attempt) return Promise.resolve(null);
+    return attempt.then(function (t) { return t || null; }).catch(function () { return null; });
+  }
+  function webLangCode(target) {
+    if (target === "zh") return "zh-CN";
+    return target;
+  }
+  function translateViaWeb(text, target) {
+    var url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(text) +
+              "&langpair=" + encodeURIComponent("en|" + webLangCode(target));
+    return fetch(url).then(function (res) {
+      if (!res.ok) throw new Error("translation http " + res.status);
+      return res.json();
+    }).then(function (data) {
+      var out = data && data.responseData && data.responseData.translatedText;
+      if (!out || /MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID SOURCE|INVALID TARGET/i.test(out)) {
+        throw new Error("translation unavailable");
+      }
+      out = out.replace(/<\/?g[^>]*>/gi, "");
+      if (out.charAt(0) === "[" && out.charAt(out.length - 1) === "]" && text.charAt(0) !== "[") {
+        out = out.slice(1, -1);
+      }
+      var decoder = document.createElement("textarea");
+      decoder.innerHTML = out;
+      return decoder.value;
+    });
+  }
+  function translateChunk(text, target) {
+    if (!text || !text.trim()) return Promise.resolve(text);
+    var cacheKey = target + "\u0001" + text;
+    if (translationCache.has(cacheKey)) return Promise.resolve(translationCache.get(cacheKey));
+    var job = deviceTranslator
+      ? deviceTranslator.translate(text).catch(function () { deviceTranslator = null; return translateViaWeb(text, target); })
+      : translateViaWeb(text, target);
+    return job.then(function (out) {
+      translationCache.set(cacheKey, out);
+      return out;
+    });
+  }
+  function translateText(text, target) {
+    if (text.length <= 420) return translateChunk(text, target);
+    var chunks = [];
+    var rest = text;
+    while (rest.length > 420) {
+      var cut = rest.lastIndexOf(". ", 420);
+      if (cut < 120) cut = rest.lastIndexOf(" ", 420);
+      if (cut < 120) cut = 420;
+      chunks.push(rest.slice(0, cut + 1).trim());
+      rest = rest.slice(cut + 1).trim();
+    }
+    if (rest) chunks.push(rest);
+    return chunks.reduce(function (chain, chunk) {
+      return chain.then(function (acc) {
+        return translateChunk(chunk, target).then(function (t) { acc.push(t); return acc; });
+      });
+    }, Promise.resolve([])).then(function (parts) { return parts.join(" "); });
+  }
+  function translatePage(target) {
+    restore();
+    return createDeviceTranslator(target).then(function (t) {
+      deviceTranslator = t;
+      var index = 0;
+      var translatedAny = false;
+      function worker() {
+        if (index >= originals.length) return Promise.resolve();
+        var o = originals[index++];
+        var src = o.text;
+        if (!src.trim()) return worker();
+        return translateText(src, target).then(function (out) {
+          if (out && out !== src) { o.el.textContent = out; translatedAny = true; }
+        }).catch(function () {}).then(worker);
+      }
+      var workers = [];
+      for (var w = 0; w < 4; w++) workers.push(worker());
+      return Promise.all(workers).then(function () {
+        if (translatedAny) document.documentElement.lang = target;
+      });
+    });
+  }
+  collect();
+  var targetLang = detectTargetLang();
+  setLangChip(targetLang);
+  if (targetLang !== "en") translatePage(targetLang);
+  var langPick = document.getElementById("langPick");
+  if (langPick) {
+    langPick.addEventListener("change", function () {
+      var code = langPick.value;
+      deviceTranslator = null;
+      if (code === "en") { restore(); } else { translatePage(code); }
+    });
+  }
+})();
+</script>
+</body>
+</html>
