@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.mymemory.translated.net; object-src 'none'; base-uri 'self'">
+<title>The Tail Sets the Pace: Training Agents on Ten Thousand Accelerators — Ovia Inc</title>
+<meta name="description" content="MiniMax released Forge V2.0 on December 4, 2026, the reinforcement learning system behind M4, running agent training at about 3 trillion parameters on 10,000 accelerators with predictive scheduling and a fast lane for stragglers.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Tail Sets the Pace: Training Agents on Ten Thousand Accelerators">
+<meta property="og:description" content="MiniMax released Forge V2.0 on December 4, 2026, the reinforcement learning system behind M4, running agent training at about 3 trillion parameters on 10,000 accelerators with predictive scheduling and a fast lane for stragglers.">
+<meta property="og:url" content="https://oviainc.github.io/ai-services/articles/the-tail-sets-the-pace/">
+<meta property="og:image" content="https://oviainc.github.io/ai-services/articles/the-tail-sets-the-pace/ovia-inc-the-tail-sets-the-pace-hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{--bg:#0A0E14;--panel:#101823;--text:#FFFFFF;--muted:#B9C4CE;--line:#22303E;--accent:#2E9BD6;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',Times,serif;line-height:1.6;}
+  a{color:var(--accent);}
+  .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  /* masthead zone over the article background image */
+  .mastzone{position:relative;overflow:hidden;border-bottom:1px solid var(--line);}
+  .mast-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.22;}
+  .mast-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,20,.52),rgba(10,14,20,.94));}
+  .mast-inner{position:relative;max-width:1180px;margin:0 auto;padding:24px 22px 42px;}
+  .masthead{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .masthead a.logo{display:block;line-height:0;}
+  .masthead img.logo{height:46px;width:auto;display:block;}
+  .wordmark{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.34em;font-size:13px;text-transform:uppercase;color:var(--text);}
+  .langbar{display:flex;align-items:center;gap:10px;margin-left:auto;}
+  .langbar label{color:var(--muted);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .langbar select{background:#101823;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.95rem;max-width:52vw;}
+  .kicker{color:var(--accent);font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;margin:44px 0 16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  h1.display{font-family:"Arial Narrow Bold","Franklin Gothic Medium",Impact,Haettenschweiler,"Helvetica Neue Condensed Bold",sans-serif;text-transform:uppercase;font-weight:700;font-size:clamp(2.5rem,6.4vw,4.7rem);line-height:.99;letter-spacing:.004em;max-width:1020px;}
+  .standfirst{font-size:clamp(1.12rem,2.3vw,1.42rem);font-style:italic;color:var(--muted);max-width:780px;line-height:1.5;margin-top:18px;}
+  .byline{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--line);margin-top:24px;padding-top:14px;}
+  /* hero */
+  .hero-zone{max-width:1180px;margin:34px auto 0;padding:0 22px;}
+  figure.hero img{width:100%;height:auto;display:block;border-radius:2px;}
+  figcaption{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.78rem;color:var(--muted);padding-top:8px;letter-spacing:.03em;}
+  /* body columns */
+  main{max-width:1180px;margin:0 auto;padding:6px 22px 30px;}
+  .cols{margin-top:30px;font-size:1.16rem;line-height:1.75;}
+  @media (min-width:1020px){.cols{column-count:2;column-gap:54px;}}
+  .cols p{margin:0 0 20px;}
+  .cols p.first::first-letter{font-family:"Arial Narrow Bold","Franklin Gothic Medium",Impact,sans-serif;font-size:5.4rem;line-height:.78;float:left;padding:.55rem .9rem 0 0;color:var(--accent);font-weight:700;}
+  h2.sec{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.88rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin:36px 0 14px;border-top:2px solid var(--accent);padding-top:14px;break-after:avoid;}
+  h2.sec:first-child{margin-top:0;}
+  blockquote.pull{column-span:all;font-size:clamp(1.55rem,3.6vw,2.35rem);line-height:1.3;font-style:italic;text-align:center;color:var(--accent);margin:42px 0;padding:4px 12px;}
+  figure.body{margin:4px 0 22px;break-inside:avoid;}
+  figure.wide{column-span:all;margin:30px 0 34px;}
+  figure.body img,figure.wide img{width:100%;height:auto;display:block;border-radius:2px;}
+  .keybox{break-inside:avoid;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);padding:18px 20px 10px;margin:0 0 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .keybox h3{font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
+  .keybox li{margin:0 0 9px 18px;font-size:.95rem;line-height:1.5;}
+  /* references + tags + footer */
+  .refs-sec{margin-top:44px;border-top:1px solid var(--line);padding-top:24px;}
+  .refs-sec h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.88rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+  ul.refs{list-style:none;}
+  ul.refs li{margin-bottom:10px;color:var(--muted);font-size:.95rem;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  ul.refs a{color:var(--accent);text-decoration:none;word-break:break-all;}
+  ul.refs a:hover{text-decoration:underline;}
+  p.tags{color:var(--accent);font-size:.95rem;margin-top:26px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  footer{border-top:1px solid var(--line);margin-top:38px;padding:22px 0 10px;font-size:.95rem;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  footer .frow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  footer img.flogo{height:30px;width:auto;display:block;}
+  footer a{color:var(--accent);text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+  footer .ftag{color:var(--text);letter-spacing:.06em;}
+  @media (max-width:640px){.mast-inner{padding:18px 16px 30px;}main,.hero-zone{padding-left:16px;padding-right:16px;}h1.display{font-size:2.35rem;}.cols{font-size:1.08rem;}}
+</style>
+<style id="arch-css">
+/* Layout archetype: classic (diversification pass) */
+body.arch-classic main{max-width:780px;}
+body.arch-classic .mast-inner{max-width:780px;text-align:center;}
+body.arch-classic .masthead{justify-content:center;}
+body.arch-classic .langbar{margin-left:0;}
+body.arch-classic h1.display{font-size:clamp(2.1rem,4.6vw,3.3rem);margin-left:auto;margin-right:auto;text-transform:none;letter-spacing:0;}
+body.arch-classic .standfirst{margin-left:auto;margin-right:auto;}
+body.arch-classic .cols{column-count:1;font-size:1.13rem;}
+body.arch-classic .cols figure.body,body.arch-classic .cols figure.wide{max-width:500px;margin-left:auto;margin-right:auto;}
+body.arch-classic .hero-zone{max-width:780px;}
+body.arch-classic h2.sec{text-align:center;border-top:1px solid var(--line);color:var(--text);}
+body.arch-classic .keybox{max-width:540px;margin-left:auto;margin-right:auto;}
+body.arch-classic blockquote.pull{font-size:1.55rem;}
+</style>
+</head>
+<body class="arch arch-classic">
+<header class="mastzone">
+  <div class="mast-bg" style="background-image:url('ovia-inc-the-tail-sets-the-pace-background.webp')"></div>
+  <div class="mast-shade"></div>
+  <div class="mast-inner">
+    <div class="masthead">
+      <a class="logo" href="../../" aria-label="Ovia Inc — home"><img class="logo" src="../../assets/ovia-inc-logo-white.webp" alt="Ovia Inc — logo"></a>
+      <span class="wordmark">Ovia Inc — Magazine</span>
+      <div class="langbar">
+        <label for="langPick" data-tr>Language</label>
+        <select id="langPick" aria-label="Choose your language">
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+            <option value="de">Deutsch</option>
+            <option value="it">Italiano</option>
+            <option value="pt">Português</option>
+            <option value="pt-BR">Português (Brasil)</option>
+            <option value="nl">Nederlands</option>
+            <option value="sv">Svenska</option>
+            <option value="nb">Norsk</option>
+            <option value="da">Dansk</option>
+            <option value="fi">Suomi</option>
+            <option value="pl">Polski</option>
+            <option value="cs">Čeština</option>
+            <option value="sk">Slovenčina</option>
+            <option value="sl">Slovenščina</option>
+            <option value="hr">Hrvatski</option>
+            <option value="sr">Srpski</option>
+            <option value="uk">Українська</option>
+            <option value="ru">Русский</option>
+            <option value="bg">Български</option>
+            <option value="el">Ελληνικά</option>
+            <option value="tr">Türkçe</option>
+            <option value="ro">Română</option>
+            <option value="hu">Magyar</option>
+            <option value="et">Eesti</option>
+            <option value="lv">Latviešu</option>
+            <option value="lt">Lietuvių</option>
+            <option value="ga">Gaeilge</option>
+            <option value="cy">Cymraeg</option>
+            <option value="is">Íslenska</option>
+            <option value="ca">Català</option>
+            <option value="eu">Euskara</option>
+            <option value="gl">Galego</option>
+            <option value="sq">Shqip</option>
+            <option value="mk">Македонски</option>
+            <option value="az">Azərbaycan</option>
+            <option value="ka">ქართული</option>
+            <option value="hy">Հայերեն</option>
+            <option value="kk">Қазақша</option>
+            <option value="uz">Oʻzbek</option>
+            <option value="ar">العربية</option>
+            <option value="he">עברית</option>
+            <option value="fa">فارسی</option>
+            <option value="ur">اردو</option>
+            <option value="hi">हिन्दी</option>
+            <option value="bn">বাংলা</option>
+            <option value="pa">ਪੰਜਾਬੀ</option>
+            <option value="ta">தமிழ்</option>
+            <option value="te">తెలుగు</option>
+            <option value="ml">മലയാളം</option>
+            <option value="mr">मराठी</option>
+            <option value="gu">ગુજરાતી</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="ne">नेपाली</option>
+            <option value="si">සිංහල</option>
+            <option value="th">ไทย</option>
+            <option value="vi">Tiếng Việt</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="ms">Bahasa Melayu</option>
+            <option value="fil">Filipino</option>
+            <option value="zh-CN">中文 (简体)</option>
+            <option value="zh-TW">中文 (繁體)</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="sw">Kiswahili</option>
+            <option value="am">አማርኛ</option>
+            <option value="ha">Hausa</option>
+            <option value="yo">Yorùbá</option>
+            <option value="ig">Igbo</option>
+            <option value="zu">IsiZulu</option>
+            <option value="af">Afrikaans</option>
+            <option value="my">မြန်မာ</option>
+            <option value="km">ខ្មែរ</option>
+            <option value="lo">ລາວ</option>
+            <option value="mn">Монгол</option>
+          </select>
+      </div>
+    </div>
+    <p class="kicker" data-tr>Ovia Inc — Reinforcement Learning · Training Operations</p>
+    <h1 class="display" data-tr>The Tail Sets the Pace: Training Agents on Ten Thousand Accelerators</h1>
+    <p class="standfirst" data-tr>Agent training generates its own data, and one slow session can hold finished work behind it. Forge V2.0 forecasts the load, moves the stragglers, and recovers in under a minute.</p>
+    <p class="byline" data-tr>Ovia Inc · Studio and Lab · 6 min read</p>
+  </div>
+</header>
+<div class="hero-zone">
+  <figure class="hero">
+    <img src="ovia-inc-the-tail-sets-the-pace-hero.webp" alt="Ovia Inc — A vast data centre hall with long rows of black accelerator server racks and blue status lights, one distant row glowing amber, photographed from a low off-centre angle">
+    <figcaption data-tr>Rows of accelerators, one distant row still working: in agent training, the slowest session sets the pace for the whole cluster. Image: Ovia Inc</figcaption>
+  </figure>
+</div>
+<main>
+  <div class="cols">
+<p class="first" data-tr>On December 4, 2026, MiniMax published Forge V2.0 on the Hugging Face Blog, and the subject is not a model. The subject is the machine that trained one. Forge is the reinforcement learning system behind MiniMax M4, and V2.0 ran that training at a scale few stacks have described in public: about 3 trillion parameters, a context window of 1 million tokens, and a cluster of 10,000 accelerators, with dozens of runs executing in parallel every day.</p>
+<p data-tr>Reinforcement learning for agents is a different workload from ordinary training. The system generates its own data by running agents through tasks, then trains on what comes back. Generation and training share the same hardware, sessions run for very different lengths, and one slow session can hold finished work behind it. MiniMax names three problems that decide whether that loop works at scale: training stability, correctness, and cluster efficiency. Every figure in this reading is MiniMax reported from its own runs.</p>
+<aside class="keybox"><h3 data-tr>Key points</h3><ul><li data-tr>MiniMax released Forge V2.0 on December 4, 2026, the reinforcement learning system behind M4, at about 3 trillion parameters, 1 million tokens of context and 10,000 accelerators.</li><li data-tr>A predictive scheduler forecasts session load every 5 seconds and hot-switches prefill and decode roles in 5 to 10 seconds, lifting rollout throughput 51 percent over a fixed split, the company reports.</li><li data-tr>Straggling sessions move to a fast engine lane that cuts long-tail inference time by about 60 percent and speeds end-to-end rollout 1.2 to 1.3 times.</li><li data-tr>Training and rollout outputs match bitwise in production, at 95.64 percent of unaligned end-to-end efficiency, the company reports.</li></ul></aside>
+<h2 class="sec" data-tr>01 · The announcement</h2>
+<p data-tr>The architecture keeps generation and training colocated, with partial rollout, and adds three moving parts. A predictive scheduler watches live session states and reshapes serving capacity before load shifts, instead of reacting after queues form. A separate framework, AFlow, carries harness integration and task orchestration through a standard gateway, so black-box and white-box harnesses plug in without code changes. A checkpoint service moves weights at memory speed, and a standby node pool stands ready for failover while doing useful work in the meantime.</p>
+<figure class="body"><img src="ovia-inc-the-tail-sets-the-pace-body-1.webp" alt="Ovia Inc — A row of accelerator compute trays slid partly out of an open server rack, circuit boards and heatsinks visible, photographed from the side at a shallow angle"><figcaption data-tr>Trays out of the rack: the hardware is the easy part to count. The schedule is the hard part. Image: Ovia Inc</figcaption></figure>
+<h2 class="sec" data-tr>02 · Why it matters: rollout is a closed system</h2>
+<p data-tr>The post makes one observation that carries the whole design. Online serving cannot know when requests will arrive. Agent training can. The system sets total concurrency itself, knows when every session enters and exits, which turn each session is on, and how much context it has gathered. AFlow keeps a global session table, and a predictor estimates remaining tool-call time and output length, reporting forecasts every 5 seconds. When a different prefill and decode split clears a net benefit threshold, the scheduler switches proactively, and the switch takes 5 to 10 seconds on M4.</p>
+<blockquote class="pull" data-tr>The slowest session does not just finish late. It holds finished work behind it.</blockquote>
+<p data-tr>The long tail gets its own lane. Under strict training rules, a handful of slow sessions leaves most accelerators idle at the end of an iteration. Under partial rollout, the slowest unfinished session sits at the head of the window and blocks completed groups behind it. Forge answers with a semi-asynchronous mode: most nodes switch to training while a small slice keeps a fast engine running, so stragglers keep executing tool calls and decoding. The fast engine exceeds 835 tokens per second for one request and reaches 4,550 tokens per second across 32 concurrent requests, MiniMax reports.</p>
+<h2 class="sec" data-tr>03 · The operations angle: forecast, rebalance, recover</h2>
+<p data-tr>We read Forge as an operations document before a modelling document. The pattern is the one production teams learn in every field: forecast the load instead of chasing it, rebalance before the queue forms, and rehearse recovery before the fault arrives. Snapshots cap lost progress at one iteration. Weights stay resident in accelerator memory behind a small holder process, so a crashed inference instance resumes in about 7 seconds with its current weights, and recovery finishes in under a minute while sandbox connections stay up. Standby nodes run low-priority work until a failure preempts them, so resilience costs no idle capacity.</p>
+<p data-tr>That is the boundary discipline we apply in context engineering at Ovia since December 2022: the model is one component, and the schedule, the recovery path and the proof decide whether the system holds. MiniMax reports 40 or more harness and task combinations and millions of sandbox executions daily through M4 development, the scale at which these details stop being polish and become the product.</p>
+<figure class="wide"><img src="ovia-inc-the-tail-sets-the-pace-body-2.webp" alt="Ovia Inc — A data centre aisle between two rows of server racks seen from above, cable trays and cooling pipes overhead, photographed at a three-quarter angle"><figcaption data-tr>The aisle from above: every session and weight move crosses infrastructure that has to be scheduled, not assumed. Image: Ovia Inc</figcaption></figure>
+<h2 class="sec" data-tr>04 · The craft angle: alignment down to the bit</h2>
+<p data-tr>The quietest claim in the post may be the strongest. Training and rollout are two engines running the same model, and small numerical differences between them compound into doubt about every result. Forge V2.0 makes bitwise alignment between training and inference outputs the everyday production configuration, and holds 95.64 percent of unaligned end-to-end efficiency while doing it, the company reports. The same care shows in consolidation: 28 domain experts were merged into one model through multi-teacher on-policy distillation, with expert weights swapped by compressed differences that take 1 to 10 percent of a full checkpoint, cutting a 3 trillion parameter expert switch to under 10 seconds. A joint penalty on thinking length and turns closes a reward hacking loophole the team found, where shorter thinking was repaid with more tool calls.</p>
+<h2 class="sec" data-tr>05 · Caveats and fine print</h2>
+<p data-tr>The limits bind, and the post states most of them itself. Every performance figure is a MiniMax run on MiniMax workloads: AutomationBench, DeepSWE, ProgramBench and company production traffic. No independent team has reproduced the throughput, alignment or recovery numbers. M4 is described by the company as a state of the art among open-weight models, a company claim, and Forge is a system outsiders cannot inspect end to end. The recipe also assumes a closed training system with full session visibility; a serving stack facing outside traffic cannot forecast the same way, and the post does not claim otherwise.</p>
+<h2 class="sec" data-tr>06 · What to watch</h2>
+<p data-tr>Watch whether other training teams publish the same three numbers: forecast cadence, switch cost and tail cost. Those figures tell a buyer how a system behaves on an ordinary bad day. Watch whether the AFlow separation spreads, because harness integration through a gateway is the part smaller teams can adopt first. And watch the consolidation pattern: specialists trained apart, then merged with dense per-token supervision, with over 97 percent of generated tokens turning into training updates, the company reports. If that pattern holds outside one cluster, the advantage moves from the largest run to the best operated loop, and operation is a discipline any serious team can build.</p>
+<p data-tr>We publish the reading because the deciding question in agent work keeps arriving in the same form: not what the model can do once, but what the system does ten thousand times, under load, after a fault, with proof. Forge V2.0 answers that question for one very large training loop, in public, with mechanisms and measurements on the same page.</p>
+
+  </div>
+  <div class="refs-sec">
+    <h2 data-tr>References</h2>
+    <ul class="refs">
+<li><span data-tr>MiniMax — “Forge V2.0: Cluster-Scale Agentic RL Systems and Algorithms Behind MiniMax M4”, December 4, 2026:</span> <a href="https://huggingface.co/blog/MiniMaxAI/forge-v2">https://huggingface.co/blog/MiniMaxAI/forge-v2</a></li>
+<li><span data-tr>AI.info — “MiniMax details Forge V2.0 training system behind M4”, December 4, 2026:</span> <a href="http://ai.info/news/minimax-forge-v2-agentic-rl-m4">http://ai.info/news/minimax-forge-v2-agentic-rl-m4</a></li>
+<li><span data-tr>Plushcap — “Hugging Face Blog Summaries December 2026”, December 2026:</span> <a href="https://www.plushcap.com/companies/huggingface/blog/summaries/2026/12">https://www.plushcap.com/companies/huggingface/blog/summaries/2026/12</a></li>
+<li><span data-tr>Photographs: all photographs made in-house by Ovia Inc for this article.</span></li>
+
+    </ul>
+  </div>
+  <p class="tags">#ReinforcementLearning #AIAgents #AIInfrastructure #AIOperations #toyoursatisfaction</p>
+  <footer>
+    <div class="frow">
+      <a href="../../" aria-label="Ovia Inc — home"><img class="flogo" src="../../assets/ovia-inc-logo-white.webp" alt="Ovia Inc — logo"></a>
+      <span><a href="../../">Ovia Inc</a> · <span data-tr>Source on GitHub:</span> <a href="https://github.com/Oviainc/ai-services">github.com/Oviainc/ai-services</a></span>
+      <span class="ftag">#toyoursatisfaction</span>
+    </div>
+  </footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var originals = [];
+  function collect() {
+    originals = [];
+    document.querySelectorAll("[data-tr]").forEach(function (el) {
+      originals.push({ el: el, text: el.textContent });
+    });
+  }
+  function restore() {
+    originals.forEach(function (o) { o.el.textContent = o.text; });
+    document.documentElement.lang = "en";
+  }
+  function langName(code) {
+    try {
+      var n = new Intl.DisplayNames(["en"], { type: "language" }).of(code);
+      return n ? n.charAt(0).toUpperCase() + n.slice(1) : code;
+    } catch (e) { return code; }
+  }
+  function setLangChip(code) {
+    var sel = document.getElementById("langPick");
+    if (!sel) return;
+    var has = false;
+    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === code) has = true;
+    if (!has) {
+      var opt = document.createElement("option");
+      opt.value = code; opt.textContent = langName(code);
+      sel.appendChild(opt);
+    }
+    sel.value = code;
+  }
+  function normalizeLang(raw) {
+    if (!raw) return null;
+    var c = String(raw).trim().replace("_", "-");
+    if (!c) return null;
+    var low = c.toLowerCase();
+    if (low.indexOf("zh") === 0) return (low.indexOf("tw") > -1 || low.indexOf("hk") > -1) ? "zh-TW" : "zh-CN";
+    if (low.indexOf("pt") === 0) return low.indexOf("br") > -1 ? "pt-BR" : "pt";
+    return low.split("-")[0];
+  }
+  function detectTargetLang() {
+    var candidates = [];
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      if (q) candidates.push(q);
+    } catch (e) {}
+    if (navigator.languages && navigator.languages.length) candidates = candidates.concat(navigator.languages);
+    if (navigator.language) candidates.push(navigator.language);
+    for (var i = 0; i < candidates.length; i++) {
+      var c = normalizeLang(candidates[i]);
+      if (c) return c;
+    }
+    return "en";
+  }
+  var translationCache = new Map();
+  var deviceTranslator = null;
+  function createDeviceTranslator(target) {
+    var spec = { sourceLanguage: "en", targetLanguage: target };
+    var attempt = null;
+    try {
+      if ("Translator" in self && typeof Translator.create === "function") {
+        attempt = (Translator.availability ? Translator.availability(spec) : Promise.resolve("available"))
+          .then(function (a) { return a === "unavailable" ? null : Translator.create(spec); });
+      } else if (self.translation && typeof self.translation.createTranslator === "function") {
+        attempt = self.translation.createTranslator(spec);
+      }
+    } catch (e) { attempt = null; }
+    if (!attempt) return Promise.resolve(null);
+    return attempt.then(function (t) { return t || null; }).catch(function () { return null; });
+  }
+  function webLangCode(target) {
+    if (target === "zh") return "zh-CN";
+    return target;
+  }
+  function translateViaWeb(text, target) {
+    var url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(text) +
+              "&langpair=" + encodeURIComponent("en|" + webLangCode(target));
+    return fetch(url).then(function (res) {
+      if (!res.ok) throw new Error("translation http " + res.status);
+      return res.json();
+    }).then(function (data) {
+      var out = data && data.responseData && data.responseData.translatedText;
+      if (!out || /MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID SOURCE|INVALID TARGET/i.test(out)) {
+        throw new Error("translation unavailable");
+      }
+      out = out.replace(/<\/?g[^>]*>/gi, "");
+      if (out.charAt(0) === "[" && out.charAt(out.length - 1) === "]" && text.charAt(0) !== "[") {
+        out = out.slice(1, -1);
+      }
+      var decoder = document.createElement("textarea");
+      decoder.innerHTML = out;
+      return decoder.value;
+    });
+  }
+  function translateChunk(text, target) {
+    if (!text || !text.trim()) return Promise.resolve(text);
+    var cacheKey = target + "\u0001" + text;
+    if (translationCache.has(cacheKey)) return Promise.resolve(translationCache.get(cacheKey));
+    var job = deviceTranslator
+      ? deviceTranslator.translate(text).catch(function () { deviceTranslator = null; return translateViaWeb(text, target); })
+      : translateViaWeb(text, target);
+    return job.then(function (out) {
+      translationCache.set(cacheKey, out);
+      return out;
+    });
+  }
+  function translateText(text, target) {
+    if (text.length <= 420) return translateChunk(text, target);
+    var chunks = [];
+    var rest = text;
+    while (rest.length > 420) {
+      var cut = rest.lastIndexOf(". ", 420);
+      if (cut < 120) cut = rest.lastIndexOf(" ", 420);
+      if (cut < 120) cut = 420;
+      chunks.push(rest.slice(0, cut + 1).trim());
+      rest = rest.slice(cut + 1).trim();
+    }
+    if (rest) chunks.push(rest);
+    return chunks.reduce(function (chain, chunk) {
+      return chain.then(function (acc) {
+        return translateChunk(chunk, target).then(function (t) { acc.push(t); return acc; });
+      });
+    }, Promise.resolve([])).then(function (parts) { return parts.join(" "); });
+  }
+  function translatePage(target) {
+    restore();
+    return createDeviceTranslator(target).then(function (t) {
+      deviceTranslator = t;
+      var index = 0;
+      var translatedAny = false;
+      function worker() {
+        if (index >= originals.length) return Promise.resolve();
+        var o = originals[index++];
+        var src = o.text;
+        if (!src.trim()) return worker();
+        return translateText(src, target).then(function (out) {
+          if (out && out !== src) { o.el.textContent = out; translatedAny = true; }
+        }).catch(function () {}).then(worker);
+      }
+      var workers = [];
+      for (var w = 0; w < 4; w++) workers.push(worker());
+      return Promise.all(workers).then(function () {
+        if (translatedAny) document.documentElement.lang = target;
+      });
+    });
+  }
+  collect();
+  var targetLang = detectTargetLang();
+  setLangChip(targetLang);
+  if (targetLang !== "en") translatePage(targetLang);
+  var langPick = document.getElementById("langPick");
+  if (langPick) {
+    langPick.addEventListener("change", function () {
+      var code = langPick.value;
+      deviceTranslator = null;
+      if (code === "en") { restore(); } else { translatePage(code); }
+    });
+  }
+})();
+</script>
+</body>
+</html>
