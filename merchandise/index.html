@@ -347,17 +347,23 @@ header#family-house img.mark{height:2.25rem}
 }
 @media (max-width:640px){
 .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-5) var(--sp-3);padding:0 var(--sp-3) var(--sp-6)}
+/* First screen belongs to products: square stage on small screens, so the
+   whole garment, the name and Quick view land inside it. */
+.pgrid .stage{aspect-ratio:auto}
+.pgrid .stage img{height:auto;aspect-ratio:1/1}
+/* Family jump links stay on desktop; the full index covers them here. */
+.deptnav{display:none}
 .stickybar-in{padding:0 var(--sp-2);gap:var(--sp-1) var(--sp-2);flex-wrap:wrap}
 .stickybar .sb-views button{font-size:.6rem;letter-spacing:.08em;padding:0 5px}
 .stickybar .langbar{margin-left:0}
 .stickybar .langbar label{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .stickybar .langbar select{max-width:7.5rem}
 .stickybar .sb-name{font-size:.68rem}
-header#family-house{padding:6px var(--sp-3);gap:2px var(--sp-3)}
+header#family-house{padding:4px var(--sp-3);gap:2px var(--sp-3)}
 header#family-house img.mark{height:1.7rem}
 header#family-house h1{font-size:1.55rem;line-height:1.1}
 header#family-house .sub{flex-basis:100%;text-align:center;font-size:.58rem;letter-spacing:.3em;padding-left:.3em;margin:0}
-.filterbar{padding:var(--sp-2) var(--sp-3);gap:6px var(--sp-3);margin-top:var(--sp-1)}
+.filterbar{padding:var(--sp-2) var(--sp-3);gap:6px var(--sp-3);margin-top:0}
 .fb-main{gap:6px}
 .fb-field{flex:1 1 30%;min-width:0}
 .fb-field select{width:100%;padding:0 1px;font-size:.71rem}
@@ -366,9 +372,9 @@ header#family-house .sub{flex-basis:100%;text-align:center;font-size:.58rem;lett
 .fb-field:nth-child(3){flex-grow:.85}
 .filterbar #vx-index-toggle{flex:1 1 100%;font-size:.62rem;letter-spacing:.14em}
 .filterbar .sb-act{gap:6px}
-.filterbar .sb-note{font-size:.8rem;line-height:1.35;flex:1 1 100%}
+.filterbar .sb-note{font-size:.78rem;line-height:1.3;flex:1 1 100%}
 .filterbar .sb-status{flex:1 1 100%;font-size:.8rem}
-.depthead{padding-left:var(--sp-3);padding-right:var(--sp-3);padding-top:var(--sp-2);margin-top:var(--sp-2)}
+.depthead{padding-left:var(--sp-3);padding-right:var(--sp-3);padding-top:var(--sp-1);margin-top:0}
 .depthead h2{font-size:1.3rem}
 .deptnav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;max-width:none;margin-top:2px;gap:0 var(--sp-4);scrollbar-width:none}
 .deptnav::-webkit-scrollbar{display:none}
@@ -676,7 +682,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <p>Sleeveless jumpsuit with a scoop neckline and adjustable straps, fitted through the bodice and flaring wide below the knee, cotton and hemp jersey, black or white. The OVIA logo in white at the centre of the chest.</p>
 <div class="buy"><div class="buy-row"><span class="buy-field"><label for="col-flare-jumpsuit">Colourway</label><select id="col-flare-jumpsuit" class="buy-colour"><option value="Black" selected>Black</option><option value="White">White</option></select></span><span class="buy-field"><label for="siz-flare-jumpsuit">Size</label><select id="siz-flare-jumpsuit" class="buy-size"><option value="XS">XS</option><option value="S">S</option><option value="M" selected>M</option><option value="L">L</option><option value="XL">XL</option></select></span><span class="buy-field"><label for="len-flare-jumpsuit">Length</label><select id="len-flare-jumpsuit" class="buy-length"><option value="Long" selected>Long</option><option value="Regular">Regular</option><option value="Short">Short</option></select></span></div><button type="button" class="add-btn" data-name="Flare Jumpsuit, Hiroge" data-dept="Women">Add to Cart</button><p class="added" aria-live="polite"></p></div></div></section><section id="the-romper" data-dept="Women" class="card" data-ord="62" data-type="Romper" data-name="Amari"><h3>Romper, <span class="notranslate" translate="no">Amari</span></h3><div class="piece">
-<div class="stage"><img src="images/img-045.webp" alt="Ovia Inc — Romper, Amari" loading="lazy" decoding="async" width="1000" height="1333"></div>
+<div class="stage"><img src="images/img-532.webp" alt="Ovia Inc — Romper, Amari" loading="lazy" decoding="async" width="1000" height="1333"> <img src="images/img-045.webp" alt="Ovia Inc — Romper, Amari, White" loading="lazy" decoding="async" width="1000" height="1333"></div>
 <button type="button" class="qv-btn">Quick view</button>
 
 <p>Fitted romper with a square neckline and wide straps, shorts in one piece with the top, cotton and hemp rib knit, white or black. The OVIA logo in black at the centre of the chest.</p>
@@ -1928,6 +1934,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   document.getElementById("cartClose").addEventListener("click", closeCart);
   scrim.addEventListener("click", closeCart);
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeCart(); });
+  function fillAdded(added, item) {
+    added.textContent = cs().added + ", " + item.name + " \u00b7 " + csMap(cs().colour, item.colour) + " \u00b7 " + cs().size + " " + item.size + (item.length ? " \u00b7 " + cs().lengthLabel + " " + csMap(cs().length, item.length) : "");
+    var viewBtn = document.createElement("button");
+    viewBtn.type = "button";
+    viewBtn.className = "added-view";
+    viewBtn.textContent = cs().viewCart;
+    viewBtn.addEventListener("click", openCart);
+    added.appendChild(document.createTextNode(" · "));
+    added.appendChild(viewBtn);
+  }
+  /* A language change re-renders every visible Added notice from the
+     cart strings of the newly active language. */
+  window.__refreshAdded = function () {
+    document.querySelectorAll(".added").forEach(function (el) {
+      if (el.__item) fillAdded(el, el.__item);
+    });
+  };
   var addBtns = document.querySelectorAll(".buy .add-btn");
   for (var a = 0; a < addBtns.length; a++) {
     addBtns[a].addEventListener("click", function () {
@@ -1947,15 +1970,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       if (found) found.qty++; else cart.push(item);
       save(); render();
       var added = buy.querySelector(".added");
-      added.textContent = cs().added + ", " + item.name + " \u00b7 " + csMap(cs().colour, item.colour) + " \u00b7 " + cs().size + " " + item.size + (item.length ? " \u00b7 " + cs().lengthLabel + " " + csMap(cs().length, item.length) : "");
+      added.__item = item;
+      fillAdded(added, item);
       added.classList.add("show");
-      var viewBtn = document.createElement("button");
-      viewBtn.type = "button";
-      viewBtn.className = "added-view";
-      viewBtn.textContent = cs().viewCart;
-      viewBtn.addEventListener("click", openCart);
-      added.appendChild(document.createTextNode(" · "));
-      added.appendChild(viewBtn);
     });
   }
   form.addEventListener("submit", function (ev) {
@@ -2079,6 +2096,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   var view = "All", act = "all", query = "", sort = "featured", colour = "all", size = "all";
 
+  /* Shop state survives the reload a language pick can trigger, so a
+     language change never resets the visitor's place. */
+  function saveState() {
+    try {
+      sessionStorage.setItem("ovia-vx-state", JSON.stringify({
+        view: view, act: act, sort: sort, colour: colour, size: size, query: query
+      }));
+    } catch (e) {}
+  }
+  (function restoreState() {
+    var st = null;
+    try { st = JSON.parse(sessionStorage.getItem("ovia-vx-state") || "null"); } catch (e) {}
+    if (!st) return;
+    if (["All", "Women", "Men", "Kids", "Animals"].indexOf(st.view) !== -1) view = st.view;
+    if (typeof st.act === "string") act = st.act;
+    if (typeof st.query === "string") { query = st.query; if (q) q.value = st.query; }
+    if (sortSel && st.sort) { sort = st.sort; sortSel.value = st.sort; }
+    if (colourSel && st.colour) { colour = st.colour; colourSel.value = st.colour; }
+    if (sizeSel && st.size) { size = st.size; sizeSel.value = st.size; }
+  })();
+
   function show(el, on) { el.classList.toggle("vx-hide", !on); }
   function secName(s) {
     var h = s.querySelector("h3");
@@ -2198,6 +2236,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       });
     }
     syncActRow();
+    saveState();
   }
 
   /* Sort: featured keeps the family grouping; a sort flattens the grid. */
@@ -2299,17 +2338,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   /* Sort and filters. */
   if (sortSel) sortSel.addEventListener("change", function () { sort = sortSel.value; applySort(); applyAll(); });
+  function paintColour() {
+    if (colour === "all") return;
+    sections.forEach(function (s) {
+      var sel = s.querySelector(".buy-colour");
+      if (sel && Array.prototype.some.call(sel.options, function (o) { return o.value === colour; })) {
+        sel.value = colour;
+        stageShow(s);
+      }
+    });
+  }
   if (colourSel) colourSel.addEventListener("change", function () {
     colour = colourSel.value;
-    if (colour !== "all") {
-      sections.forEach(function (s) {
-        var sel = s.querySelector(".buy-colour");
-        if (sel && Array.prototype.some.call(sel.options, function (o) { return o.value === colour; })) {
-          sel.value = colour;
-          stageShow(s);
-        }
-      });
-    }
+    paintColour();
+    saveState();
   });
   if (sizeSel) sizeSel.addEventListener("change", function () { size = sizeSel.value; applyAll(); });
 
@@ -2392,13 +2434,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
   window.addEventListener("resize", fitBar);
 
-  /* Status line follows the hand-set language. */
+  /* Status line follows the hand-set language. A pick that reloads the
+     page (a machine language, or a hand-set language while a translate
+     cookie is still set) first stores the scroll place for the reload. */
   var langSel = document.getElementById("langPick");
-  if (langSel) langSel.addEventListener("change", function () { setTimeout(applyAll, 0); });
+  if (langSel) langSel.addEventListener("change", function () {
+    var v = langSel.value;
+    var dictLang = v === "en" || v === "fr" || v === "es";
+    var gtSet = /googtrans=\/en\//.test(document.cookie);
+    if (!dictLang || gtSet) {
+      try { sessionStorage.setItem("ovia-vx-scroll", String(window.scrollY || 0)); } catch (e) {}
+    }
+    setTimeout(applyAll, 0);
+  });
 
+  applySort();
+  paintColour();
   applyAll();
   syncActRow();
   fitBar();
+  (function restoreScroll() {
+    var y = null;
+    try {
+      y = sessionStorage.getItem("ovia-vx-scroll");
+      if (y !== null) sessionStorage.removeItem("ovia-vx-scroll");
+    } catch (e) {}
+    if (y === null) return;
+    var target = parseInt(y, 10) || 0;
+    requestAnimationFrame(function () { window.scrollTo(0, target); });
+    setTimeout(function () { window.scrollTo(0, target); }, 350);
+  })();
 })();
 </script>
 
@@ -2437,6 +2502,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     });
     document.documentElement.setAttribute("lang", target);
     localizeChrome(target);
+    if (window.__refreshAdded) window.__refreshAdded();
     ["vx-q", "sticky-q"].forEach(function (id) {
       var q = document.getElementById(id);
       if (q && DICT.searchph) {
