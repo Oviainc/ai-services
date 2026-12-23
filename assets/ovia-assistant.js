@@ -726,6 +726,32 @@
       var adj = r.score > 0 ? r.score + signalCount(lk, q) * 4 : 0;
       if (adj > best.score + 4) { best = r; bestLang = lk; }
     });
+    /* A question naming two or more parts of the operation at once
+       (phones, mail, files) and asking whether they come together, or
+       asking for them to be handled, is asking about the whole operation
+       as one engagement: it lands on Carte Blanche, never on one part
+       alone, and never on a door that merely shares a word. A price
+       question naming parts stays a price question, and a strong match
+       on one named solution keeps its answer. */
+    var BUNDLE_GROUPS = [
+      ["phone", "phones", "telephone", "telephones", "call", "calls", "appel", "appels", "telefono", "telefonos", "llamada", "llamadas", "telefon", "anruf", "anrufe", "chiamata", "chiamate", "oproep", "oproepen", "电话", "電話", "전화"],
+      ["email", "emails", "mail", "mails", "inbox", "courriel", "courriels", "correo", "correos", "e-mail", "posta", "posteingang", "电子邮件", "邮箱", "メール", "이메일"],
+      ["file", "files", "document", "documents", "fichier", "fichiers", "archivo", "archivos", "documento", "documentos", "datei", "dateien", "dokument", "dokumente", "bestand", "bestanden", "文件", "ファイル", "파일"]
+    ];
+    var BUNDLE_JOIN = ["one", "single", "together", "separate", "separately", "three", "both", "handle", "handles", "handling", "manage", "manages", "help with", "ensemble", "separe", "separee", "separees", "separement", "gerer", "un seul", "une seule", "junto", "juntos", "juntas", "separado", "separados", "separada", "separadas", "encargarse", "ocuparse", "mismo", "misma", "zusammen", "getrennt", "gemeinsam", "insieme", "separati", "separate", "samen", "apart", "gescheiden"];
+    var PRICE_WORDS = ["price", "prices", "pricing", "cost", "costs", "prix", "cout", "coute", "combien", "precio", "precios", "cuesta", "cuestan", "cuanto", "kosten", "preis", "prezzo", "prezzi", "quanto costa"];
+    function bundleToken(tok) {
+      if (/[^\x00-\x7F]/.test(tok)) return q.indexOf(tok) !== -1;
+      return (" " + q + " ").indexOf(" " + tok + " ") !== -1 || (" " + q + " ").indexOf(" " + tok + ",") !== -1 || (" " + q + " ").indexOf(" " + tok + "?") !== -1;
+    }
+    var bundleGroups = 0;
+    BUNDLE_GROUPS.forEach(function (g) { for (var bi = 0; bi < g.length; bi++) { if (bundleToken(g[bi])) { bundleGroups++; break; } } });
+    var bundleJoin = BUNDLE_JOIN.some(bundleToken);
+    var bundlePrice = PRICE_WORDS.some(bundleToken);
+    if (bundleGroups >= 2 && bundleJoin && !bundlePrice && !(best.hit && best.hit.id.indexOf("sol-") === 0 && best.score >= 10)) {
+      var bhit = KB[pl].intents.filter(function (it) { return it.id === "carte"; })[0] || KB.en.intents.filter(function (it) { return it.id === "carte"; })[0];
+      if (bhit && (!best.hit || best.hit.id !== "carte")) return { lang: pl, hit: bhit };
+    }
     if (best.score < 10) {
       /* The core doors are scored across English, French and Spanish
          together: a core question in any of them, typed on any page,
