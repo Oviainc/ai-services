@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.mymemory.translated.net; object-src 'none'; base-uri 'self'">
+<title>A Repo Per Task — Ovia Inc</title>
+<meta name="description" content="Cloudflare published the Artifacts general availability story on December 10, 2026: more than 40 million repositories in 90 days, a median repository of about 120 KB, one Durable Object and one scoped token per repository.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A Repo Per Task">
+<meta property="og:description" content="Cloudflare published the Artifacts general availability story on December 10, 2026: more than 40 million repositories in 90 days, a median repository of about 120 KB, one Durable Object and one scoped token per repository.">
+<meta property="og:url" content="https://oviainc.github.io/ai-services/articles/a-repo-per-task/">
+<meta property="og:image" content="https://oviainc.github.io/ai-services/articles/a-repo-per-task/ovia-inc-a-repo-per-task-hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{--bg:#0A0E14;--ink:#14171A;--paper:#FFFFFF;--muted:#5B6570;--line:#D9DEE3;--accent:#2E9BD6;--red:#E71316;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',Times,serif;line-height:1.6;}
+  a{color:var(--accent);}
+  .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  /* top band: paper-edge photograph under a black masthead bar */
+  .topband{position:relative;overflow:hidden;border-bottom:6px solid var(--red);}
+  .topband .band-bg{position:absolute;inset:0;background-size:cover;background-position:center 38%;opacity:.5;}
+  .topband .band-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,20,.78),rgba(10,14,20,.9));}
+  .topbar{position:relative;max-width:1180px;margin:0 auto;padding:20px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .topbar a.logo{display:block;line-height:0;}
+  .topbar img.logo{height:44px;width:auto;display:block;}
+  .wordmark{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.34em;font-size:13px;text-transform:uppercase;color:#FFFFFF;}
+  .langbar{display:flex;align-items:center;gap:10px;margin-left:auto;}
+  .langbar label{color:#C7D0D8;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .langbar select{background:#101823;color:#FFFFFF;border:1px solid #22303E;border-radius:8px;padding:6px 10px;font-size:.95rem;max-width:52vw;}
+  /* the sheet: white paper, red frame, TIME measure */
+  .sheet{position:relative;max-width:1060px;margin:30px auto 0;background:var(--paper);border-top:10px solid var(--red);padding:0 clamp(20px,6vw,84px) 58px;}
+  .sheet::after{content:"";position:absolute;inset:12px;border:1px solid rgba(231,19,22,.55);pointer-events:none;}
+  .opener{padding-top:46px;}
+  .kicker{color:var(--red);font-size:.82rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .kicker::before{content:"";display:block;width:52px;height:5px;background:var(--red);margin-bottom:16px;}
+  h1.display{font-family:Georgia,'Times New Roman',Times,serif;font-weight:700;font-size:clamp(2.7rem,6vw,4.6rem);line-height:1.0;letter-spacing:-.015em;color:var(--ink);max-width:900px;margin-top:14px;}
+  .standfirst{font-size:clamp(1.14rem,2.2vw,1.36rem);font-style:italic;color:#3D454D;max-width:660px;line-height:1.5;margin-top:18px;}
+  .byline{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:26px;padding:11px 0;}
+  figure.hero{margin:30px calc(-1 * clamp(20px,6vw,84px)) 0;}
+  figure.hero img{width:100%;height:auto;display:block;}
+  figcaption{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.76rem;color:var(--muted);padding-top:8px;letter-spacing:.02em;}
+  figure.hero figcaption{padding-left:clamp(20px,6vw,84px);padding-right:clamp(20px,6vw,84px);}
+  main{max-width:664px;margin:0 auto;}
+  .cols{margin-top:34px;font-size:1.08rem;line-height:1.68;text-align:justify;hyphens:auto;}
+  .cols p{margin:0 0 19px;}
+  .cols p.first::first-letter{font-family:Georgia,'Times New Roman',Times,serif;font-weight:700;font-size:4.9rem;line-height:.8;float:left;padding:.4rem .8rem 0 0;color:var(--red);}
+  h2.sec{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);border-top:3px solid var(--red);padding-top:12px;margin:38px 0 14px;text-align:left;}
+  blockquote.pull{font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.32;font-style:italic;text-align:center;color:var(--ink);border-top:1px solid var(--red);border-bottom:1px solid var(--red);margin:40px 0;padding:24px 14px;}
+  blockquote.pull::before{content:"\201C";display:block;font-size:3.2rem;line-height:.6;color:var(--red);font-style:normal;margin-bottom:12px;}
+  figure.body{float:right;width:47%;margin:6px 0 16px 24px;}
+  figure.wide{clear:both;margin:26px 0 30px;}
+  figure.body img,figure.wide img{width:100%;height:auto;display:block;}
+  .keybox{background:#F4F5F6;border-top:4px solid var(--red);padding:18px 20px 10px;margin:0 0 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);}
+  .keybox h3{font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin-bottom:10px;}
+  .keybox li{margin:0 0 9px 18px;font-size:.95rem;line-height:1.5;}
+  .refs-sec{margin-top:46px;border-top:4px double var(--ink);padding-top:20px;}
+  .refs-sec h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.88rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink);margin-bottom:14px;}
+  ul.refs{list-style:none;}
+  @media (min-width:760px){ul.refs{column-count:2;column-gap:36px;}}
+  ul.refs li{margin-bottom:10px;color:#454E57;font-size:.88rem;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;break-inside:avoid;}
+  ul.refs a{color:var(--accent);text-decoration:none;word-break:break-all;}
+  ul.refs a:hover{text-decoration:underline;}
+  p.tags{color:var(--red);font-size:.95rem;margin-top:28px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  footer{max-width:1060px;margin:20px auto 34px;padding:0 6px;font-size:.95rem;color:#B9C4CE;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  footer .frow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  footer img.flogo{height:30px;width:auto;display:block;}
+  footer a{color:var(--accent);text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+  footer .ftag{color:#FFFFFF;letter-spacing:.06em;}
+  @media (max-width:640px){.sheet{margin-top:16px;}.opener{padding-top:30px;}figure.body{float:none;width:100%;margin:0 0 18px;}.cols{text-align:left;hyphens:none;}footer{padding:0 16px;}}
+</style>
+</head>
+<body class="arch arch-time">
+<div class="topband">
+  <div class="band-bg" style="background-image:url('ovia-inc-a-repo-per-task-background.webp')"></div>
+  <div class="band-shade"></div>
+  <div class="topbar">
+    <a class="logo" href="../../" aria-label="Ovia Inc — home"><img class="logo" src="../../assets/ovia-inc-logo-white.webp" alt="Ovia Inc — logo"></a>
+    <span class="wordmark">Ovia Inc — Magazine</span>
+    <div class="langbar">
+      <label for="langPick" data-tr>Language</label>
+      <select id="langPick" aria-label="Choose your language">
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+            <option value="de">Deutsch</option>
+            <option value="it">Italiano</option>
+            <option value="pt">Português</option>
+            <option value="pt-BR">Português (Brasil)</option>
+            <option value="nl">Nederlands</option>
+            <option value="sv">Svenska</option>
+            <option value="nb">Norsk</option>
+            <option value="da">Dansk</option>
+            <option value="fi">Suomi</option>
+            <option value="pl">Polski</option>
+            <option value="cs">Čeština</option>
+            <option value="sk">Slovenčina</option>
+            <option value="sl">Slovenščina</option>
+            <option value="hr">Hrvatski</option>
+            <option value="sr">Srpski</option>
+            <option value="uk">Українська</option>
+            <option value="ru">Русский</option>
+            <option value="bg">Български</option>
+            <option value="el">Ελληνικά</option>
+            <option value="tr">Türkçe</option>
+            <option value="ro">Română</option>
+            <option value="hu">Magyar</option>
+            <option value="et">Eesti</option>
+            <option value="lv">Latviešu</option>
+            <option value="lt">Lietuvių</option>
+            <option value="ga">Gaeilge</option>
+            <option value="cy">Cymraeg</option>
+            <option value="is">Íslenska</option>
+            <option value="ca">Català</option>
+            <option value="eu">Euskara</option>
+            <option value="gl">Galego</option>
+            <option value="sq">Shqip</option>
+            <option value="mk">Македонски</option>
+            <option value="az">Azərbaycan</option>
+            <option value="ka">ქართული</option>
+            <option value="hy">Հայերեն</option>
+            <option value="kk">Қазақша</option>
+            <option value="uz">Oʻzbek</option>
+            <option value="ar">العربية</option>
+            <option value="he">עברית</option>
+            <option value="fa">فارسی</option>
+            <option value="ur">اردو</option>
+            <option value="hi">हिन्दी</option>
+            <option value="bn">বাংলা</option>
+            <option value="pa">ਪੰਜਾਬੀ</option>
+            <option value="ta">தமிழ்</option>
+            <option value="te">తెలుగు</option>
+            <option value="ml">മലയാളം</option>
+            <option value="mr">मराठी</option>
+            <option value="gu">ગુજરાતી</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="ne">नेपाली</option>
+            <option value="si">සිංහල</option>
+            <option value="th">ไทย</option>
+            <option value="vi">Tiếng Việt</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="ms">Bahasa Melayu</option>
+            <option value="fil">Filipino</option>
+            <option value="zh-CN">中文 (简体)</option>
+            <option value="zh-TW">中文 (繁體)</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="sw">Kiswahili</option>
+            <option value="am">አማርኛ</option>
+            <option value="ha">Hausa</option>
+            <option value="yo">Yorùbá</option>
+            <option value="ig">Igbo</option>
+            <option value="zu">IsiZulu</option>
+            <option value="af">Afrikaans</option>
+            <option value="my">မြန်မာ</option>
+            <option value="km">ខ្មែរ</option>
+            <option value="lo">ລາວ</option>
+            <option value="mn">Монгол</option>
+          </select>
+    </div>
+  </div>
+</div>
+<div class="sheet">
+  <header class="opener">
+    <p class="kicker" data-tr>Ovia Inc — AI Operations · Agent Infrastructure</p>
+    <h1 class="display" data-tr>A Repo Per Task</h1>
+    <p class="standfirst" data-tr>More than 40 million repositories in 90 days, a median size of about 120 KB, and a design that gives every task its own repository, its own storage and its own token.</p>
+    <p class="byline" data-tr>Ovia Inc · Studio and Lab · 6 min read</p>
+  </header>
+  <figure class="hero">
+    <img src="ovia-inc-a-repo-per-task-hero.webp" alt="Ovia Inc — Rows of black server racks down a tiled data centre aisle from a low off-centre position, overhead cable tray curving across the top of the frame">
+    <figcaption data-tr>One aisle, many separate racks: the unit of scale is the single repository. Image: Ovia Inc</figcaption>
+  </figure>
+  <main>
+    <div class="cols">
+<p class="first" data-tr>Scale in software usually means one large thing growing larger. Cloudflare published the opposite lesson on December 10, 2026. Artifacts, the versioned storage service that speaks Git, reached general availability after growing roughly fivefold in 90 days to more than 40 million repositories, Cloudflare reports. The unit that scaled was not a giant codebase. It was one small repository, created on demand, for one project, one session, or one task.</p>
+<p data-tr>The contrast is deliberate. Cloudflare notes that major providers are rearchitecting Git around one massive monorepo for thousands of agents, developers and CI runners. Artifacts customers took the other road. At tens of millions of repositories, the priorities invert: near instant creation, strict isolation, zero overhead while idle, and fast programmatic access that never boots a sandbox.</p>
+<p data-tr>We recognise the shape from context engineering at Ovia since December 2022: A task with its own bounded space, credential and record can be checked, forked or discarded without touching the work beside it. The repository plays the role context plays in an agent run: the smallest complete unit of work, held apart on purpose.</p>
+<blockquote class="pull" data-tr>Scale, this time, came from making the unit smaller, not the system bigger.</blockquote>
+<aside class="keybox"><h3 data-tr>Key points</h3><ul><li data-tr>Artifacts grew roughly 5x in 90 days to more than 40 million repositories, over 500,000 created a day, about 1.5 billion operations a month, Cloudflare reported.</li><li data-tr>The median repository holds about 120 KB, and platforms fork repositories more than 60,000 times a day, often from the same starter template.</li><li data-tr>Each repository is its own Durable Object with a private embedded SQLite database, and each sandbox holds a token scoped to one repository alone.</li><li data-tr>Direct API reads passed 30 million a day at about 42 ms p50, now used by more accounts than git pull, Cloudflare reports.</li></ul></aside>
+<h2 class="sec" data-tr>01 · The announcement</h2>
+<p data-tr>General availability is the headline, and the free tier is part of it. Artifacts is open to all Cloudflare customers, including Workers Free, at 1,000 operations a day and 100 MB of total storage, up to 32 MB per repository, Cloudflare reports. Two features arrived with it: local development with production lifecycle events, and a shallow fork API that copies one commit tree into a new repository as a single commit, without history, branches or tags.</p>
+<p data-tr>The workload numbers describe a new shape of work, all Cloudflare reported. Creation peaked at up to 750,000 new repositories in a single day. Most are far smaller and shorter lived than traditional codebases, median size about 120 KB. A large share never start empty: platforms fork the same starter template over and over, more than 60,000 forks a day.</p>
+<h2 class="sec" data-tr>02 · Why it matters: two front doors</h2>
+<p data-tr>Git now gets used through two different doors. Inside a sandbox, coding agents use standard git clone and git push, because every model and developer tool already knows Git. Outside it, the application rarely wants to boot a container just to inspect a file or check a commit. Direct API reads, readFile, readTree and readCommit, have grown over 200x since early September to more than 30 million operations a day at around 42 ms p50, and are now used by more accounts than git pull.</p>
+<p data-tr>That split is the operational story. The agent works in the medium it knows, while the platform reads the record directly. Holding an NVIDIA-Certified Professional: AI Operations credential, we read the read path as the product: a record that costs a sandbox boot to inspect gets inspected rarely, and one that answers in milliseconds joins every check.</p>
+<blockquote class="pull" data-tr>Isolation is not a feature added later. Isolation is the unit itself.</blockquote>
+<figure class="body"><img src="ovia-inc-a-repo-per-task-body-1.webp" alt="Ovia Inc — A close up of network patch cables and small LED lights on server fronts, photographed at a shallow angle along the rack face"><figcaption data-tr>Close work at the rack face: cables and lights, one unit at a time. Image: Ovia Inc</figcaption></figure>
+<h2 class="sec" data-tr>03 · The operations angle: one object per repo</h2>
+<p data-tr>Every Artifacts repository is backed by its own Durable Object, a lightweight single threaded server with a private embedded SQLite database, addressable by name from anywhere on the Cloudflare network. A heavy push to one never slows another. Writes run one at a time, so two agents updating the same branch resolve cleanly: one push succeeds, the other is rejected, and no separate lock service is needed. Idle objects cost nothing beyond storage, the only economics that survives tens of millions of mostly idle repositories. Pin a namespace to the EU or the US, and its repositories live and process data there.</p>
+<p data-tr>Storage follows the same logic. SQLite holds raw compressed Git objects beside structured tables for commits, trees and history, so an API read queries the tables instead of unpacking blobs. Pushes stream into SQLite in small batches; incoming rows stay hidden until the full stream arrives and verifies, so no reader sees half a push.</p>
+<figure class="wide"><img src="ovia-inc-a-repo-per-task-body-2.webp" alt="Ovia Inc — Server racks with green and blue status lights in a dark server room, photographed close from the front at a slight angle"><figcaption data-tr>Rack after rack, each unit separate: scale counted in repositories, not in size. Image: Ovia Inc</figcaption></figure>
+<h2 class="sec" data-tr>04 · The craft angle: the credential and the engine</h2>
+<p data-tr>Access is scoped to the unit as well. A developer laptop often holds one long lived key that unlocks every repository its owner can reach. Cloudflare argues that pattern fails with autonomous agents: a compromised sandbox must not wander into another project or keep access after the session ends. Every sandbox gets a short lived token locked to one repository alone, and Cloudflare now mints hundreds of millions a month, making authentication its second busiest operation behind reads.</p>
+<p data-tr>The engine rewrite carries the craft lesson. The first engine, gitty, was written in Zig and compiled to a WebAssembly binary of about 100 KB, to parse packfiles inside a 128 MB memory limit. The team learned the limit owed less to the language than to designing the push and fetch path around true end to end streaming, so memory depends on one object, not the push. The new engine, gitty-js, is TypeScript on the same Workers primitives as the rest of the service, shipped side by side with the old engine behind a feature flag across tens of millions of repositories, with no data migration.</p>
+<h2 class="sec" data-tr>05 · Caveats and fine print</h2>
+<p data-tr>Four cautions travel with the numbers. First, every figure here is Cloudflare reported, from 40 million repositories to the 42 ms read latency; no independent measurement has been published. Second, the totals span every Artifacts workload, user projects and templates alongside agent sessions, so the counts prove the shape of demand, not an agent only census. Third, a median repository of about 120 KB suits short lived task work; nothing here retires the shared monorepo for a large, long lived codebase. Fourth, the free tier is a starting allowance, with repository count limits listed as coming soon.</p>
+<h2 class="sec" data-tr>06 · What to watch</h2>
+<p data-tr>Watch whether other Git hosts answer with a repo per task model or keep scaling the shared monorepo; the two designs optimise for opposite things. Watch the shallow fork: one commit without its history is how an agent session branches to try a different direction.</p>
+<p data-tr>We close with the standard the release sets. Give each task a small, complete, verifiable unit of record, scope the credential to that unit alone, and let the platform read the record directly. Scale then becomes a counting problem, and counting is a problem operations knows how to solve.</p>
+    </div>
+    <div class="refs-sec">
+    <h2 data-tr>References</h2>
+    <ul class="refs">
+<li><span data-tr>Cloudflare Blog — “What we learned from scaling Git to 40 million repos in 3 months”, December 10, 2026:</span> <a href="https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/">https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/</a></li>
+<li><span data-tr>Cloudflare Developers — “Artifacts”, product documentation, accessed December 10, 2026:</span> <a href="https://developers.cloudflare.com/artifacts/">https://developers.cloudflare.com/artifacts/</a></li>
+<li><span data-tr>DEV Community, Paul Lovelace — “Cloudflare Artifacts Is Generally Available: Git Storage for AI Agents, Free Tier Included”, December 10, 2026:</span> <a href="https://dev.to/paullovelace/cloudflare-artifacts-is-generally-available-git-storage-for-ai-agents-free-tier-included-3odh">https://dev.to/paullovelace/cloudflare-artifacts-is-generally-available-git-storage-for-ai-agents-free-tier-included-3odh</a></li>
+<li><span data-tr>Rews — “Cloudflare's Git host hits 40 million repos by going small, not big”, December 10, 2026:</span> <a href="https://rews.cc/a/cloudflare-s-git-host-hits-40-million-repos-by-going-small-n-2f70aa">https://rews.cc/a/cloudflare-s-git-host-hits-40-million-repos-by-going-small-n-2f70aa</a></li>
+<li><span data-tr>Photographs: Ovia Inc — All photographs in this article were created in-house at Ovia Inc for this article and are credited to Ovia Inc.</span></li>
+<li><span data-tr>Ovia Inc — home:</span> <a href="https://oviainc.github.io/ai-services/">https://oviainc.github.io/ai-services/</a></li>
+
+    </ul>
+  </div>
+    <p class="tags">#Git #AIAgents #AIOperations #toyoursatisfaction</p>
+  </main>
+</div>
+<footer>
+    <div class="frow">
+      <a href="../../" aria-label="Ovia Inc — home"><img class="flogo" src="../../assets/ovia-inc-logo-white.webp" alt="Ovia Inc — logo"></a>
+      <span><a href="../../">Ovia Inc</a> · <span data-tr>Source on GitHub:</span> <a href="https://github.com/Oviainc/ai-services">github.com/Oviainc/ai-services</a></span>
+      <span class="ftag">#toyoursatisfaction</span>
+    </div>
+  </footer>
+<script>
+(function () {
+  "use strict";
+  var originals = [];
+  function collect() {
+    originals = [];
+    document.querySelectorAll("[data-tr]").forEach(function (el) {
+      originals.push({ el: el, text: el.textContent });
+    });
+  }
+  function restore() {
+    originals.forEach(function (o) { o.el.textContent = o.text; });
+    document.documentElement.lang = "en";
+  }
+  function langName(code) {
+    try {
+      var n = new Intl.DisplayNames(["en"], { type: "language" }).of(code);
+      return n ? n.charAt(0).toUpperCase() + n.slice(1) : code;
+    } catch (e) { return code; }
+  }
+  function setLangChip(code) {
+    var sel = document.getElementById("langPick");
+    if (!sel) return;
+    var has = false;
+    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === code) has = true;
+    if (!has) {
+      var opt = document.createElement("option");
+      opt.value = code; opt.textContent = langName(code);
+      sel.appendChild(opt);
+    }
+    sel.value = code;
+  }
+  function normalizeLang(raw) {
+    if (!raw) return null;
+    var c = String(raw).trim().replace("_", "-");
+    if (!c) return null;
+    var low = c.toLowerCase();
+    if (low.indexOf("zh") === 0) return (low.indexOf("tw") > -1 || low.indexOf("hk") > -1) ? "zh-TW" : "zh-CN";
+    if (low.indexOf("pt") === 0) return low.indexOf("br") > -1 ? "pt-BR" : "pt";
+    return low.split("-")[0];
+  }
+  function detectTargetLang() {
+    var candidates = [];
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      if (q) candidates.push(q);
+    } catch (e) {}
+    if (navigator.languages && navigator.languages.length) candidates = candidates.concat(navigator.languages);
+    if (navigator.language) candidates.push(navigator.language);
+    for (var i = 0; i < candidates.length; i++) {
+      var c = normalizeLang(candidates[i]);
+      if (c) return c;
+    }
+    return "en";
+  }
+  var translationCache = new Map();
+  var deviceTranslator = null;
+  function createDeviceTranslator(target) {
+    var spec = { sourceLanguage: "en", targetLanguage: target };
+    var attempt = null;
+    try {
+      if ("Translator" in self && typeof Translator.create === "function") {
+        attempt = (Translator.availability ? Translator.availability(spec) : Promise.resolve("available"))
+          .then(function (a) { return a === "unavailable" ? null : Translator.create(spec); });
+      } else if (self.translation && typeof self.translation.createTranslator === "function") {
+        attempt = self.translation.createTranslator(spec);
+      }
+    } catch (e) { attempt = null; }
+    if (!attempt) return Promise.resolve(null);
+    return attempt.then(function (t) { return t || null; }).catch(function () { return null; });
+  }
+  function webLangCode(target) {
+    if (target === "zh") return "zh-CN";
+    return target;
+  }
+  function translateViaWeb(text, target) {
+    var url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(text) +
+              "&langpair=" + encodeURIComponent("en|" + webLangCode(target));
+    return fetch(url).then(function (res) {
+      if (!res.ok) throw new Error("translation http " + res.status);
+      return res.json();
+    }).then(function (data) {
+      var out = data && data.responseData && data.responseData.translatedText;
+      if (!out || /MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID SOURCE|INVALID TARGET/i.test(out)) {
+        throw new Error("translation unavailable");
+      }
+      out = out.replace(/<\/?g[^>]*>/gi, "");
+      if (out.charAt(0) === "[" && out.charAt(out.length - 1) === "]" && text.charAt(0) !== "[") {
+        out = out.slice(1, -1);
+      }
+      var decoder = document.createElement("textarea");
+      decoder.innerHTML = out;
+      return decoder.value;
+    });
+  }
+  function translateChunk(text, target) {
+    if (!text || !text.trim()) return Promise.resolve(text);
+    var cacheKey = target + "\u0001" + text;
+    if (translationCache.has(cacheKey)) return Promise.resolve(translationCache.get(cacheKey));
+    var job = deviceTranslator
+      ? deviceTranslator.translate(text).catch(function () { deviceTranslator = null; return translateViaWeb(text, target); })
+      : translateViaWeb(text, target);
+    return job.then(function (out) {
+      translationCache.set(cacheKey, out);
+      return out;
+    });
+  }
+  function translateText(text, target) {
+    if (text.length <= 420) return translateChunk(text, target);
+    var chunks = [];
+    var rest = text;
+    while (rest.length > 420) {
+      var cut = rest.lastIndexOf(". ", 420);
+      if (cut < 120) cut = rest.lastIndexOf(" ", 420);
+      if (cut < 120) cut = 420;
+      chunks.push(rest.slice(0, cut + 1).trim());
+      rest = rest.slice(cut + 1).trim();
+    }
+    if (rest) chunks.push(rest);
+    return chunks.reduce(function (chain, chunk) {
+      return chain.then(function (acc) {
+        return translateChunk(chunk, target).then(function (t) { acc.push(t); return acc; });
+      });
+    }, Promise.resolve([])).then(function (parts) { return parts.join(" "); });
+  }
+  function translatePage(target) {
+    restore();
+    return createDeviceTranslator(target).then(function (t) {
+      deviceTranslator = t;
+      var index = 0;
+      var translatedAny = false;
+      function worker() {
+        if (index >= originals.length) return Promise.resolve();
+        var o = originals[index++];
+        var src = o.text;
+        if (!src.trim()) return worker();
+        return translateText(src, target).then(function (out) {
+          if (out && out !== src) { o.el.textContent = out; translatedAny = true; }
+        }).catch(function () {}).then(worker);
+      }
+      var workers = [];
+      for (var w = 0; w < 4; w++) workers.push(worker());
+      return Promise.all(workers).then(function () {
+        if (translatedAny) document.documentElement.lang = target;
+      });
+    });
+  }
+  collect();
+  var targetLang = detectTargetLang();
+  setLangChip(targetLang);
+  if (targetLang !== "en") translatePage(targetLang);
+  var langPick = document.getElementById("langPick");
+  if (langPick) {
+    langPick.addEventListener("change", function () {
+      var code = langPick.value;
+      deviceTranslator = null;
+      if (code === "en") { restore(); } else { translatePage(code); }
+    });
+  }
+})();
+</script>
+</body>
+</html>
