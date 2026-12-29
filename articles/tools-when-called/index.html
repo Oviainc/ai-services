@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.mymemory.translated.net; object-src 'none'; base-uri 'self'">
+<title>Tools When Called: Keep the Catalog Out of the Context — Ovia Inc</title>
+<meta name="description" content="DeepSeek documents deferred tool loading: an agent client declares a full tool catalog and loads each definition only when the work calls for it, keeping the context small and the cache valid.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tools When Called: Keep the Catalog Out of the Context">
+<meta property="og:description" content="DeepSeek documents deferred tool loading: an agent client declares a full tool catalog and loads each definition only when the work calls for it, keeping the context small and the cache valid.">
+<meta property="og:url" content="https://oviainc.github.io/ai-services/articles/tools-when-called/">
+<meta property="og:image" content="https://oviainc.github.io/ai-services/articles/tools-when-called/ovia-inc-tools-when-called-hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{--bg:#0A0E14;--panel:#101823;--text:#FFFFFF;--muted:#B9C4CE;--line:#22303E;--accent:#2E9BD6;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',Times,serif;line-height:1.6;}
+  a{color:var(--accent);}
+  .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  /* masthead zone over the article background image */
+  .mastzone{position:relative;overflow:hidden;border-bottom:1px solid var(--line);}
+  .mast-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.22;}
+  .mast-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,20,.52),rgba(10,14,20,.94));}
+  .mast-inner{position:relative;max-width:1180px;margin:0 auto;padding:24px 22px 42px;}
+  .masthead{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .masthead a.logo{display:block;line-height:0;}
+  .masthead img.logo{height:46px;width:auto;display:block;}
+  .wordmark{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.34em;font-size:13px;text-transform:uppercase;color:var(--text);}
+  .langbar{display:flex;align-items:center;gap:10px;margin-left:auto;}
+  .langbar label{color:var(--muted);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .langbar select{background:#101823;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.95rem;max-width:52vw;}
+  .kicker{color:var(--accent);font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;margin:44px 0 16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  h1.display{font-family:"Arial Narrow Bold","Franklin Gothic Medium",Impact,Haettenschweiler,"Helvetica Neue Condensed Bold",sans-serif;text-transform:uppercase;font-weight:700;font-size:clamp(2.5rem,6.4vw,4.7rem);line-height:.99;letter-spacing:.004em;max-width:1020px;}
+  .standfirst{font-size:clamp(1.12rem,2.3vw,1.42rem);font-style:italic;color:var(--muted);max-width:780px;line-height:1.5;margin-top:18px;}
+  .byline{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--line);margin-top:24px;padding-top:14px;}
+  /* hero */
+  .hero-zone{max-width:1180px;margin:34px auto 0;padding:0 22px;}
+  figure.hero img{width:100%;height:auto;display:block;border-radius:2px;}
+  figcaption{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.78rem;color:var(--muted);padding-top:8px;letter-spacing:.03em;}
+  /* body columns */
+  main{max-width:1180px;margin:0 auto;padding:6px 22px 30px;}
+  .cols{margin-top:30px;font-size:1.16rem;line-height:1.75;}
+  @media (min-width:1020px){.cols{column-count:2;column-gap:54px;}}
+  .cols p{margin:0 0 20px;}
+  .cols p.first::first-letter{font-family:"Arial Narrow Bold","Franklin Gothic Medium",Impact,sans-serif;font-size:5.4rem;line-height:.78;float:left;padding:.55rem .9rem 0 0;color:var(--accent);font-weight:700;}
+  h2.sec{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.88rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin:36px 0 14px;border-top:2px solid var(--accent);padding-top:14px;break-after:avoid;}
+  h2.sec:first-child{margin-top:0;}
+  blockquote.pull{column-span:all;font-size:clamp(1.55rem,3.6vw,2.35rem);line-height:1.3;font-style:italic;text-align:center;color:var(--accent);margin:42px 0;padding:4px 12px;}
+  figure.body{margin:4px 0 22px;break-inside:avoid;}
+  figure.wide{column-span:all;margin:30px 0 34px;}
+  figure.body img,figure.wide img{width:100%;height:auto;display:block;border-radius:2px;}
+  .keybox{break-inside:avoid;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);padding:18px 20px 10px;margin:0 0 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .keybox h3{font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
+  .keybox li{margin:0 0 9px 18px;font-size:.95rem;line-height:1.5;}
+  /* references + tags + footer */
+  .refs-sec{margin-top:44px;border-top:1px solid var(--line);padding-top:24px;}
+  .refs-sec h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.88rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+  ul.refs{list-style:none;}
+  ul.refs li{margin-bottom:10px;color:var(--muted);font-size:.95rem;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  ul.refs a{color:var(--accent);text-decoration:none;word-break:break-all;}
+  ul.refs a:hover{text-decoration:underline;}
+  p.tags{color:var(--accent);font-size:.95rem;margin-top:26px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  footer{border-top:1px solid var(--line);margin-top:38px;padding:22px 0 10px;font-size:.95rem;color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  footer .frow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  footer img.flogo{height:30px;width:auto;display:block;}
+  footer a{color:var(--accent);text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+  footer .ftag{color:var(--text);letter-spacing:.06em;}
+  @media (max-width:640px){.mast-inner{padding:18px 16px 30px;}main,.hero-zone{padding-left:16px;padding-right:16px;}h1.display{font-size:2.35rem;}.cols{font-size:1.08rem;}}
+</style>
+<style id="arch-css">
+/* Layout archetype: bands (diversification pass) */
+/* 5 — Horizontal bands */
+body.arch-bands main{max-width:none;padding-left:0;padding-right:0;}
+body.arch-bands .cols{column-count:1;max-width:none;}
+body.arch-bands .cols p,body.arch-bands .cols .keybox{max-width:800px;margin-left:auto;margin-right:auto;}
+body.arch-bands .cols h2.sec{background:var(--accent);color:#0A0E14;border-top:none;padding:18px 22px;text-align:center;font-size:1rem;margin:48px 0 30px;}
+body.arch-bands .cols figure.body,body.arch-bands .cols figure.wide{width:100%;margin:34px 0;}
+body.arch-bands .cols figure img{width:100%;max-height:72vh;object-fit:cover;}
+body.arch-bands .cols figure figcaption{padding-left:22px;}
+body.arch-bands .cols blockquote.pull{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:46px 22px;margin:44px 0;}
+body.arch-bands .refs-sec,body.arch-bands p.tags,body.arch-bands footer{max-width:1136px;margin-left:auto;margin-right:auto;padding-left:22px;padding-right:22px;}
+
+</style>
+</head>
+<body class="arch arch-bands">
+<header class="mastzone">
+  <div class="mast-bg" style="background-image:url('ovia-inc-tools-when-called-background.webp')"></div>
+  <div class="mast-shade"></div>
+  <div class="mast-inner">
+    <div class="masthead">
+      <a class="logo" href="../../" aria-label="Ovia Inc — home"><img class="logo" src="../../assets/ovia-inc-logo-white.webp" alt="Ovia Inc — logo"></a>
+      <span class="wordmark">Ovia Inc — Magazine</span>
+      <div class="langbar">
+        <label for="langPick" data-tr>Language</label>
+        <select id="langPick" aria-label="Choose your language">
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+            <option value="de">Deutsch</option>
+            <option value="it">Italiano</option>
+            <option value="pt">Português</option>
+            <option value="pt-BR">Português (Brasil)</option>
+            <option value="nl">Nederlands</option>
+            <option value="sv">Svenska</option>
+            <option value="nb">Norsk</option>
+            <option value="da">Dansk</option>
+            <option value="fi">Suomi</option>
+            <option value="pl">Polski</option>
+            <option value="cs">Čeština</option>
+            <option value="sk">Slovenčina</option>
+            <option value="sl">Slovenščina</option>
+            <option value="hr">Hrvatski</option>
+            <option value="sr">Srpski</option>
+            <option value="uk">Українська</option>
+            <option value="ru">Русский</option>
+            <option value="bg">Български</option>
+            <option value="el">Ελληνικά</option>
+            <option value="tr">Türkçe</option>
+            <option value="ro">Română</option>
+            <option value="hu">Magyar</option>
+            <option value="et">Eesti</option>
+            <option value="lv">Latviešu</option>
+            <option value="lt">Lietuvių</option>
+            <option value="ga">Gaeilge</option>
+            <option value="cy">Cymraeg</option>
+            <option value="is">Íslenska</option>
+            <option value="ca">Català</option>
+            <option value="eu">Euskara</option>
+            <option value="gl">Galego</option>
+            <option value="sq">Shqip</option>
+            <option value="mk">Македонски</option>
+            <option value="az">Azərbaycan</option>
+            <option value="ka">ქართული</option>
+            <option value="hy">Հայերեն</option>
+            <option value="kk">Қазақша</option>
+            <option value="uz">Oʻzbek</option>
+            <option value="ar">العربية</option>
+            <option value="he">עברית</option>
+            <option value="fa">فارسی</option>
+            <option value="ur">اردو</option>
+            <option value="hi">हिन्दी</option>
+            <option value="bn">বাংলা</option>
+            <option value="pa">ਪੰਜਾਬੀ</option>
+            <option value="ta">தமிழ்</option>
+            <option value="te">తెలుగు</option>
+            <option value="ml">മലയാളം</option>
+            <option value="mr">मराठी</option>
+            <option value="gu">ગુજરાતી</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="ne">नेपाली</option>
+            <option value="si">සිංහල</option>
+            <option value="th">ไทย</option>
+            <option value="vi">Tiếng Việt</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="ms">Bahasa Melayu</option>
+            <option value="fil">Filipino</option>
+            <option value="zh-CN">中文 (简体)</option>
+            <option value="zh-TW">中文 (繁體)</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="sw">Kiswahili</option>
+            <option value="am">አማርኛ</option>
+            <option value="ha">Hausa</option>
+            <option value="yo">Yorùbá</option>
+            <option value="ig">Igbo</option>
+            <option value="zu">IsiZulu</option>
+            <option value="af">Afrikaans</option>
+            <option value="my">မြန်မာ</option>
+            <option value="km">ខ្មែរ</option>
+            <option value="lo">ລາວ</option>
+            <option value="mn">Монгол</option>
+          </select>
+      </div>
+    </div>
+    <p class="kicker" data-tr>Ovia Inc — Context Engineering · Agent Tooling</p>
+    <h1 class="display" data-tr>Tools When Called: Keep the Catalog Out of the Context</h1>
+    <p class="standfirst" data-tr>DeepSeek now lets an agent client declare a full tool catalog and load each definition only when the work calls for it. The context stays small, the cache stays valid, and the catalog becomes an index instead of a payload.</p>
+    <p class="byline" data-tr>Ovia Inc · Studio and Lab · 7 min read</p>
+  </div>
+</header>
+<div class="hero-zone">
+  <figure class="hero">
+    <img src="ovia-inc-tools-when-called-hero.webp" alt="Ovia Inc — a tool wall in a workshop, hand tools hanging in rows on a perforated board">
+    <figcaption data-tr>A workshop tool wall: the full catalog in view, and none of it on the bench until the job calls for it. Image: Ovia Inc</figcaption>
+  </figure>
+</div>
+<main>
+  <div class="cols">
+<p class="first" data-tr>A workshop keeps every tool on the wall and almost none of them on the bench. An agent client, until this week, worked the other way round: every tool definition sat in the prompt from the first message, paid for in tokens on every request, whether the step needed a weather lookup or a database write. DeepSeek has now documented a different arrangement: declare the whole catalog, show the model almost none of it, and load each tool when the work calls for it.</p>
+<p data-tr>The mechanism is called deferred tool loading, also called dynamic tool loading or tool search. The client marks most tools as deferred, and their definitions stay out of the prompt until a search result or a system note loads them mid-conversation. Read closely, the change is a position on what context is for: a working surface for the current step, not a warehouse for every step the session might take.</p>
+<aside class="keybox"><h3 data-tr>Key points</h3><ul><li data-tr>DeepSeek documents deferred tool loading: the catalog is declared up front, and definitions enter the context only when loaded.</li><li data-tr>Loading appends a schema after the history, so the cached prefix at the front of the request stays valid.</li><li data-tr>Loading is addition only, and a loaded tool stays available for the rest of the conversation.</li><li data-tr>Support is narrow for now: one model, two API formats, and none in the Chat Completion format.</li></ul></aside>
+<h2 class="sec" data-tr>01 · The announcement</h2>
+<p data-tr>On November 27, DeepSeek updated its API documentation and gave deferred tool loading a full section of the Tool Calls guide. The client declares the catalog in the usual tools array and marks each deferred tool with defer_loading set to true. At least one tool must stay non-deferred, and in practice that tool is usually a search tool: the model calls it with a query, the client answers with references to the matching tools, and those definitions enter the context at that point in the history. A second path skips the search: a system message placed mid-conversation carries a tool addition block that loads a named tool directly.</p>
+<p data-tr>One design detail decides whether the pattern works at all. The deferred schemas are invisible to the model, so the model needs another way to learn what can be loaded: describe the catalog inside the search tool description, or add a system message listing the available deferred tools. The catalog survives as an index, short names and honest descriptions, while the full schemas wait outside the prompt.</p>
+<figure class="body"><img src="ovia-inc-tools-when-called-body-1.webp" alt="Ovia Inc — an open card catalog drawer at the University Library of Graz, index cards standing in rows"><figcaption data-tr>An open catalog drawer at the University Library of Graz: the index stays light so the collection behind it can stay large. Image: Ovia Inc</figcaption></figure>
+<h2 class="sec" data-tr>02 · Why a full catalog is a context problem</h2>
+<p data-tr>A large tool catalog taxes a session three times. The first tax is size: hundreds of definitions ride at the front of every request. The second tax is selection: a model choosing among hundreds of similar tools spends attention on tools the task will never touch, and near-duplicate names invite near-miss calls. The third tax is the quietest: definitions sit in the leading prompt, so adding or removing one tool rewrites the front of the request and can break the cached prefix that made earlier turns cheap.</p>
+<p data-tr>Context engineering at Ovia since December 2022 starts from the same accounting. Context is a budget, and every line in it earns its place from the current step. A catalog is reference material, and reference material belongs behind an index, fetched when the step arrives.</p>
+<blockquote class="pull" data-tr>Context is a working surface for the current step, not a warehouse for every step the session might take.</blockquote>
+<h2 class="sec" data-tr>03 · The operations angle: append, never rewrite</h2>
+<p data-tr>The strongest argument in the guide is about caching. Deferred definitions are left out of the leading system prompt. When a tool loads, its schema is appended after the existing history instead of rewriting the beginning of the request, so previously cached prefixes stay valid and only the appended part counts as new input. Change the set of ordinary, non-deferred tools instead, and the leading prompt changes with it, and the cached prefix may no longer match. Deferred loading turns a tool change from a rewrite of page one into a new page at the back of the file.</p>
+<p data-tr>The API is stateless, so the discipline lands on the client: replay the full history in every later request, including the loading record. That record is worth more than its token cost: the history shows when each capability entered the room and what the model could see at each step, an audit trail written by the mechanism itself. Experience in AI operations, including the NVIDIA-Certified Professional: AI Operations credential held at Ovia, keeps teaching the same lesson: systems stay debuggable when state changes are written down where the work happens.</p>
+<figure class="wide"><img src="ovia-inc-tools-when-called-body-2.webp" alt="Ovia Inc — tools and parts spread across a garage workbench, seen from above at an angle"><figcaption data-tr>The bench holds the tools the current job named; the wall holds the rest. Image: Ovia Inc</figcaption></figure>
+<h2 class="sec" data-tr>04 · The craft angle: the index is part of the interface</h2>
+<p data-tr>Deferred loading moves the craft problem, it does not remove it. A model that cannot see a schema can only ask for a tool by the name and description the index gives it, so catalog writing becomes interface writing. Names need to say what the tool does in plain words, and descriptions need to state when the tool applies.</p>
+<p data-tr>Agent work at Ovia, shaped by the Hugging Face Agents programme and by four years of context engineering practice, returns to this point: the model chooses from what the context shows it. When the full catalog leaves the context, the quality of the short catalog that remains decides what gets found. A vague index entry is now a functional defect, as real as a wrong parameter.</p>
+<h2 class="sec" data-tr>05 · Caveats and fine print</h2>
+<p data-tr>The limits are printed in the same guide, and they matter. Deferred loading works with one model, deepseek-flash, through the Messages format and the Responses format. The Chat Completion format has no deferred loading: every declared tool is available from the start. On the larger deepseek-v4-pro model the loading markers are ignored and every declared tool is available from the start, so a client that assumes deferral there gets the full catalog, with no warning.</p>
+<p data-tr>Loading is addition only. Tool removal is not supported, inline definitions are not supported, and deferred loading cannot be combined with the built-in web search and page reading tools. A loaded tool stays loaded, so a long session still accumulates definitions; deferral orders the cost, it does not abolish it. Every behaviour described here rests on vendor documentation: no independent measurements were published with the update.</p>
+<h2 class="sec" data-tr>06 · What to watch</h2>
+<p data-tr>Three developments will show whether deferred loading becomes standard practice. The first is convergence: tool search patterns are appearing across the agent ecosystem, and a shared shape would let one catalog serve several clients. The second is removal: a loading mechanism without an unloading mechanism is a ratchet, and long-running agents will need to hand tools back. The third is measurement: deployments worth copying will publish tokens per request, cache hit rates and selection accuracy.</p>
+<p data-tr>The wall still holds every tool. The bench holds the two the job needs. Deferred loading moves agent clients one step closer to the bench.</p>
+
+  </div>
+  <div class="refs-sec">
+    <h2 data-tr>References</h2>
+    <ul class="refs">
+<li><span data-tr>DeepSeek API Docs — “Tool Calls”, deferred tool loading section, documentation updated November 27, 2026:</span> <a href="https://api-docs.deepseek.com/guides/tool_calls/">https://api-docs.deepseek.com/guides/tool_calls/</a></li>
+<li><span data-tr>DeepSeek API Docs — “Messages API”, defer_loading field reference:</span> <a href="https://api-docs.deepseek.com/api/create-message/">https://api-docs.deepseek.com/api/create-message/</a></li>
+<li><span data-tr>KuCoin News, ME AI News via BlockBeats — “DeepSeek Launches Deferred Tool Loading API Mechanism”, November 27, 2026:</span> <a href="https://www.kucoin.com/news/flash/deepseek-launches-deferred-tool-loading-api-mechanism">https://www.kucoin.com/news/flash/deepseek-launches-deferred-tool-loading-api-mechanism</a></li>
+<li><span data-tr>Photographs: a tool wall in a workshop (hero and post picture) — Tom.koehler, Creative Commons Attribution-Share Alike 3.0, via Wikimedia Commons:</span> <a href="https://commons.wikimedia.org/wiki/File:Werkzeugwand.jpg">https://commons.wikimedia.org/wiki/File:Werkzeugwand.jpg</a></li>
+<li><span data-tr>Photographs: wall mounted tools at the Tyssedal hydroelectric power plant (background) — David40226543, Creative Commons Attribution-Share Alike 3.0, via Wikimedia Commons:</span> <a href="https://commons.wikimedia.org/wiki/File:Tyssedal_tools.JPG">https://commons.wikimedia.org/wiki/File:Tyssedal_tools.JPG</a></li>
+<li><span data-tr>Photographs: an open card catalog drawer at the University Library of Graz (body 1) — Dr. Marcus Gossler, Creative Commons Attribution-Share Alike 3.0, via Wikimedia Commons:</span> <a href="https://commons.wikimedia.org/wiki/File:Schlagwortkatalog.jpg">https://commons.wikimedia.org/wiki/File:Schlagwortkatalog.jpg</a></li>
+<li><span data-tr>Photographs: tools and parts on a garage workbench (body 2) — Shixart1985, Creative Commons Attribution 2.0, via Wikimedia Commons:</span> <a href="https://commons.wikimedia.org/wiki/File:Tools_and_parts_are_scattered_on_a_workbench_in_a_garage.jpg">https://commons.wikimedia.org/wiki/File:Tools_and_parts_are_scattered_on_a_workbench_in_a_garage.jpg</a></li>
+<li><span data-tr>OVIA Inc Studio Lab — AI operations and context engineering, managed end to end:</span> <a href="https://oviainc.github.io/ai-services/">https://oviainc.github.io/ai-services/</a></li>
+
+    </ul>
+  </div>
+  <p class="tags">#ArtificialIntelligence #ContextEngineering #AIAgents #MCP #AIOperations #toyoursatisfaction</p>
+  <footer>
+    <div class="frow">
+      <a href="../../" aria-label="Ovia Inc — home"><img class="flogo" src="../../assets/ovia-inc-logo-white.webp" alt="Ovia Inc — logo"></a>
+      <span><a href="../../">Ovia Inc</a> · <span data-tr>Source on GitHub:</span> <a href="https://github.com/Oviainc/ai-services">github.com/Oviainc/ai-services</a></span>
+      <span class="ftag">#toyoursatisfaction</span>
+    </div>
+  </footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var originals = [];
+  function collect() {
+    originals = [];
+    document.querySelectorAll("[data-tr]").forEach(function (el) {
+      originals.push({ el: el, text: el.textContent });
+    });
+  }
+  function restore() {
+    originals.forEach(function (o) { o.el.textContent = o.text; });
+    document.documentElement.lang = "en";
+  }
+  function langName(code) {
+    try {
+      var n = new Intl.DisplayNames(["en"], { type: "language" }).of(code);
+      return n ? n.charAt(0).toUpperCase() + n.slice(1) : code;
+    } catch (e) { return code; }
+  }
+  function setLangChip(code) {
+    var sel = document.getElementById("langPick");
+    if (!sel) return;
+    var has = false;
+    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === code) has = true;
+    if (!has) {
+      var opt = document.createElement("option");
+      opt.value = code; opt.textContent = langName(code);
+      sel.appendChild(opt);
+    }
+    sel.value = code;
+  }
+  function normalizeLang(raw) {
+    if (!raw) return null;
+    var c = String(raw).trim().replace("_", "-");
+    if (!c) return null;
+    var low = c.toLowerCase();
+    if (low.indexOf("zh") === 0) return (low.indexOf("tw") > -1 || low.indexOf("hk") > -1) ? "zh-TW" : "zh-CN";
+    if (low.indexOf("pt") === 0) return low.indexOf("br") > -1 ? "pt-BR" : "pt";
+    return low.split("-")[0];
+  }
+  function detectTargetLang() {
+    var candidates = [];
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      if (q) candidates.push(q);
+    } catch (e) {}
+    if (navigator.languages && navigator.languages.length) candidates = candidates.concat(navigator.languages);
+    if (navigator.language) candidates.push(navigator.language);
+    for (var i = 0; i < candidates.length; i++) {
+      var c = normalizeLang(candidates[i]);
+      if (c) return c;
+    }
+    return "en";
+  }
+  var translationCache = new Map();
+  var deviceTranslator = null;
+  function createDeviceTranslator(target) {
+    var spec = { sourceLanguage: "en", targetLanguage: target };
+    var attempt = null;
+    try {
+      if ("Translator" in self && typeof Translator.create === "function") {
+        attempt = (Translator.availability ? Translator.availability(spec) : Promise.resolve("available"))
+          .then(function (a) { return a === "unavailable" ? null : Translator.create(spec); });
+      } else if (self.translation && typeof self.translation.createTranslator === "function") {
+        attempt = self.translation.createTranslator(spec);
+      }
+    } catch (e) { attempt = null; }
+    if (!attempt) return Promise.resolve(null);
+    return attempt.then(function (t) { return t || null; }).catch(function () { return null; });
+  }
+  function webLangCode(target) {
+    if (target === "zh") return "zh-CN";
+    return target;
+  }
+  function translateViaWeb(text, target) {
+    var url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(text) +
+              "&langpair=" + encodeURIComponent("en|" + webLangCode(target));
+    return fetch(url).then(function (res) {
+      if (!res.ok) throw new Error("translation http " + res.status);
+      return res.json();
+    }).then(function (data) {
+      var out = data && data.responseData && data.responseData.translatedText;
+      if (!out || /MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID SOURCE|INVALID TARGET/i.test(out)) {
+        throw new Error("translation unavailable");
+      }
+      out = out.replace(/<\/?g[^>]*>/gi, "");
+      if (out.charAt(0) === "[" && out.charAt(out.length - 1) === "]" && text.charAt(0) !== "[") {
+        out = out.slice(1, -1);
+      }
+      var decoder = document.createElement("textarea");
+      decoder.innerHTML = out;
+      return decoder.value;
+    });
+  }
+  function translateChunk(text, target) {
+    if (!text || !text.trim()) return Promise.resolve(text);
+    var cacheKey = target + "\u0001" + text;
+    if (translationCache.has(cacheKey)) return Promise.resolve(translationCache.get(cacheKey));
+    var job = deviceTranslator
+      ? deviceTranslator.translate(text).catch(function () { deviceTranslator = null; return translateViaWeb(text, target); })
+      : translateViaWeb(text, target);
+    return job.then(function (out) {
+      translationCache.set(cacheKey, out);
+      return out;
+    });
+  }
+  function translateText(text, target) {
+    if (text.length <= 420) return translateChunk(text, target);
+    var chunks = [];
+    var rest = text;
+    while (rest.length > 420) {
+      var cut = rest.lastIndexOf(". ", 420);
+      if (cut < 120) cut = rest.lastIndexOf(" ", 420);
+      if (cut < 120) cut = 420;
+      chunks.push(rest.slice(0, cut + 1).trim());
+      rest = rest.slice(cut + 1).trim();
+    }
+    if (rest) chunks.push(rest);
+    return chunks.reduce(function (chain, chunk) {
+      return chain.then(function (acc) {
+        return translateChunk(chunk, target).then(function (t) { acc.push(t); return acc; });
+      });
+    }, Promise.resolve([])).then(function (parts) { return parts.join(" "); });
+  }
+  function translatePage(target) {
+    restore();
+    return createDeviceTranslator(target).then(function (t) {
+      deviceTranslator = t;
+      var index = 0;
+      var translatedAny = false;
+      function worker() {
+        if (index >= originals.length) return Promise.resolve();
+        var o = originals[index++];
+        var src = o.text;
+        if (!src.trim()) return worker();
+        return translateText(src, target).then(function (out) {
+          if (out && out !== src) { o.el.textContent = out; translatedAny = true; }
+        }).catch(function () {}).then(worker);
+      }
+      var workers = [];
+      for (var w = 0; w < 4; w++) workers.push(worker());
+      return Promise.all(workers).then(function () {
+        if (translatedAny) document.documentElement.lang = target;
+      });
+    });
+  }
+  collect();
+  var targetLang = detectTargetLang();
+  setLangChip(targetLang);
+  if (targetLang !== "en") translatePage(targetLang);
+  var langPick = document.getElementById("langPick");
+  if (langPick) {
+    langPick.addEventListener("change", function () {
+      var code = langPick.value;
+      deviceTranslator = null;
+      if (code === "en") { restore(); } else { translatePage(code); }
+    });
+  }
+})();
+</script>
+</body>
+</html>
