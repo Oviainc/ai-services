@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.mymemory.translated.net; object-src 'none'; base-uri 'self'">
+<title>Outgrown Instructions — Ovia Inc</title>
+<meta name="description" content="Randal S. Olson, December 12, 2026, benchmarked the Superpowers coding agent plugin on 42 real issues: the strongest model solved 65.5 percent without it and 54.8 percent with it, at close to triple the median cost.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Outgrown Instructions">
+<meta property="og:description" content="Randal S. Olson, December 12, 2026, benchmarked the Superpowers coding agent plugin on 42 real issues: the strongest model solved 65.5 percent without it and 54.8 percent with it, at close to triple the median cost.">
+<meta property="og:url" content="https://oviainc.github.io/ai-services/articles/outgrown-instructions/">
+<meta property="og:image" content="https://oviainc.github.io/ai-services/articles/outgrown-instructions/ovia-inc-outgrown-instructions-hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{--bg:#0A0E14;--ink:#14171A;--paper:#FFFFFF;--muted:#5B6570;--line:#D9DEE3;--accent:#2E9BD6;--red:#E71316;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',Times,serif;line-height:1.6;}
+  a{color:var(--accent);}
+  .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  /* top band: paper-edge photograph under a black masthead bar */
+  .topband{position:relative;overflow:hidden;border-bottom:6px solid var(--red);}
+  .topband .band-bg{position:absolute;inset:0;background-size:cover;background-position:center 38%;opacity:.5;}
+  .topband .band-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,20,.78),rgba(10,14,20,.9));}
+  .topbar{position:relative;max-width:1180px;margin:0 auto;padding:20px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .topbar a.logo{display:block;line-height:0;}
+  .topbar img.logo{height:44px;width:auto;display:block;}
+  .wordmark{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.34em;font-size:13px;text-transform:uppercase;color:#FFFFFF;}
+  .langbar{display:flex;align-items:center;gap:10px;margin-left:auto;}
+  .langbar label{color:#C7D0D8;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .langbar select{background:#101823;color:#FFFFFF;border:1px solid #22303E;border-radius:8px;padding:6px 10px;font-size:.95rem;max-width:52vw;}
+  /* the sheet: white paper, red frame, TIME measure */
+  .sheet{position:relative;max-width:1060px;margin:30px auto 0;background:var(--paper);border-top:10px solid var(--red);padding:0 clamp(20px,6vw,84px) 58px;}
+  .sheet::after{content:"";position:absolute;inset:12px;border:1px solid rgba(231,19,22,.55);pointer-events:none;}
+  .opener{padding-top:46px;}
+  .kicker{color:var(--red);font-size:.82rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .kicker::before{content:"";display:block;width:52px;height:5px;background:var(--red);margin-bottom:16px;}
+  h1.display{font-family:Georgia,'Times New Roman',Times,serif;font-weight:700;font-size:clamp(2.7rem,6vw,4.6rem);line-height:1.0;letter-spacing:-.015em;color:var(--ink);max-width:900px;margin-top:14px;}
+  .standfirst{font-size:clamp(1.14rem,2.2vw,1.36rem);font-style:italic;color:#3D454D;max-width:660px;line-height:1.5;margin-top:18px;}
+  .byline{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:26px;padding:11px 0;}
+  figure.hero{margin:30px calc(-1 * clamp(20px,6vw,84px)) 0;}
+  figure.hero img{width:100%;height:auto;display:block;}
+  figcaption{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.76rem;color:var(--muted);padding-top:8px;letter-spacing:.02em;}
+  figure.hero figcaption{padding-left:clamp(20px,6vw,84px);padding-right:clamp(20px,6vw,84px);}
+  main{max-width:664px;margin:0 auto;}
+  .cols{margin-top:34px;font-size:1.08rem;line-height:1.68;text-align:justify;hyphens:auto;}
+  .cols p{margin:0 0 19px;}
+  .cols p.first::first-letter{font-family:Georgia,'Times New Roman',Times,serif;font-weight:700;font-size:4.9rem;line-height:.8;float:left;padding:.4rem .8rem 0 0;color:var(--red);}
+  h2.sec{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);border-top:3px solid var(--red);padding-top:12px;margin:38px 0 14px;text-align:left;}
+  blockquote.pull{font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.32;font-style:italic;text-align:center;color:var(--ink);border-top:1px solid var(--red);border-bottom:1px solid var(--red);margin:40px 0;padding:24px 14px;}
+  blockquote.pull::before{content:"\201C";display:block;font-size:3.2rem;line-height:.6;color:var(--red);font-style:normal;margin-bottom:12px;}
+  figure.body{float:right;width:47%;margin:6px 0 16px 24px;}
+  figure.wide{clear:both;margin:26px 0 30px;}
+  figure.body img,figure.wide img{width:100%;height:auto;display:block;}
+  .keybox{background:#F4F5F6;border-top:4px solid var(--red);padding:18px 20px 10px;margin:0 0 24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);}
+  .keybox h3{font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin-bottom:10px;}
+  .keybox li{margin:0 0 9px 18px;font-size:.95rem;line-height:1.5;}
+  .refs-sec{margin-top:46px;border-top:4px double var(--ink);padding-top:20px;}
+  .refs-sec h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:.88rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink);margin-bottom:14px;}
+  ul.refs{list-style:none;}
+  @media (min-width:760px){ul.refs{column-count:2;column-gap:36px;}}
+  ul.refs li{margin-bottom:10px;color:#454E57;font-size:.88rem;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;break-inside:avoid;}
+  ul.refs a{color:var(--accent);text-decoration:none;word-break:break-all;}
+  ul.refs a:hover{text-decoration:underline;}
+  p.tags{color:var(--red);font-size:.95rem;margin-top:28px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  footer{max-width:1060px;margin:20px auto 34px;padding:0 6px;font-size:.95rem;color:#B9C4CE;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  footer .frow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  footer img.flogo{height:30px;width:auto;display:block;}
+  footer a{color:var(--accent);text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+  footer .ftag{color:#FFFFFF;letter-spacing:.06em;}
+  @media (max-width:640px){.sheet{margin-top:16px;}.opener{padding-top:30px;}figure.body{float:none;width:100%;margin:0 0 18px;}.cols{text-align:left;hyphens:none;}footer{padding:0 16px;}}
+</style>
+</head>
+<body class="arch arch-time">
+<div class="topband">
+  <div class="band-bg" style="background-image:url('ovia-inc-outgrown-instructions-background.webp')"></div>
+  <div class="band-shade"></div>
+  <div class="topbar">
+    <a class="logo" href="../../" aria-label="Ovia Inc — home"><img class="logo" src="../../assets/ovia-inc-logo-white.webp" alt="Ovia Inc — logo"></a>
+    <span class="wordmark">Ovia Inc — Magazine</span>
+    <div class="langbar">
+      <label for="langPick" data-tr>Language</label>
+      <select id="langPick" aria-label="Choose your language">
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+            <option value="de">Deutsch</option>
+            <option value="it">Italiano</option>
+            <option value="pt">Português</option>
+            <option value="pt-BR">Português (Brasil)</option>
+            <option value="nl">Nederlands</option>
+            <option value="sv">Svenska</option>
+            <option value="nb">Norsk</option>
+            <option value="da">Dansk</option>
+            <option value="fi">Suomi</option>
+            <option value="pl">Polski</option>
+            <option value="cs">Čeština</option>
+            <option value="sk">Slovenčina</option>
+            <option value="sl">Slovenščina</option>
+            <option value="hr">Hrvatski</option>
+            <option value="sr">Srpski</option>
+            <option value="uk">Українська</option>
+            <option value="ru">Русский</option>
+            <option value="bg">Български</option>
+            <option value="el">Ελληνικά</option>
+            <option value="tr">Türkçe</option>
+            <option value="ro">Română</option>
+            <option value="hu">Magyar</option>
+            <option value="et">Eesti</option>
+            <option value="lv">Latviešu</option>
+            <option value="lt">Lietuvių</option>
+            <option value="ga">Gaeilge</option>
+            <option value="cy">Cymraeg</option>
+            <option value="is">Íslenska</option>
+            <option value="ca">Català</option>
+            <option value="eu">Euskara</option>
+            <option value="gl">Galego</option>
+            <option value="sq">Shqip</option>
+            <option value="mk">Македонски</option>
+            <option value="az">Azərbaycan</option>
+            <option value="ka">ქართული</option>
+            <option value="hy">Հայերեն</option>
+            <option value="kk">Қазақша</option>
+            <option value="uz">Oʻzbek</option>
+            <option value="ar">العربية</option>
+            <option value="he">עברית</option>
+            <option value="fa">فارسی</option>
+            <option value="ur">اردو</option>
+            <option value="hi">हिन्दी</option>
+            <option value="bn">বাংলা</option>
+            <option value="pa">ਪੰਜਾਬੀ</option>
+            <option value="ta">தமிழ்</option>
+            <option value="te">తెలుగు</option>
+            <option value="ml">മലയാളം</option>
+            <option value="mr">मराठी</option>
+            <option value="gu">ગુજરાતી</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="ne">नेपाली</option>
+            <option value="si">සිංහල</option>
+            <option value="th">ไทย</option>
+            <option value="vi">Tiếng Việt</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="ms">Bahasa Melayu</option>
+            <option value="fil">Filipino</option>
+            <option value="zh-CN">中文 (简体)</option>
+            <option value="zh-TW">中文 (繁體)</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="sw">Kiswahili</option>
+            <option value="am">አማርኛ</option>
+            <option value="ha">Hausa</option>
+            <option value="yo">Yorùbá</option>
+            <option value="ig">Igbo</option>
+            <option value="zu">IsiZulu</option>
+            <option value="af">Afrikaans</option>
+            <option value="my">မြန်မာ</option>
+            <option value="km">ខ្មែរ</option>
+            <option value="lo">ລາວ</option>
+            <option value="mn">Монгол</option>
+          </select>
+    </div>
+  </div>
+</div>
+<div class="sheet">
+  <header class="opener">
+    <p class="kicker" data-tr>Ovia Inc — Context Engineering · AI Agents</p>
+    <h1 class="display" data-tr>Outgrown Instructions</h1>
+    <p class="standfirst" data-tr>A favourite plugin, a public benchmark and an unwelcome result: the process that helped weaker models taxed the strongest one. The instruction file is a dependency, and dependencies get retested.</p>
+    <p class="byline" data-tr>Ovia Inc · Studio and Lab · 6 min read</p>
+  </header>
+  <figure class="hero">
+    <img src="ovia-inc-outgrown-instructions-hero.webp" alt="Ovia Inc — An ancient stone temple wrapped in restoration scaffolding, photographed from below at a low three-quarter angle">
+    <figcaption data-tr>Scaffolding earns its place while the structure grows. Past that point it is weight the structure carries. Image: Ovia Inc</figcaption>
+  </figure>
+  <main>
+    <div class="cols">
+<p class="first" data-tr>On December 12, 2026, Dr. Randal S. Olson published a test he expected to win. Superpowers, a popular plugin that gives coding agents a set of skills and requires a fixed development process, had been his favourite plugin for ages. He ran it against the plain agent on 42 real coding issues, and the extra structure lost. The strongest model solved fewer issues with the plugin than without it, every model took longer, and every model cost more, in one case close to three times as much per issue.</p>
+<p data-tr>Superpowers requires the agent to write a specification and an implementation plan before coding starts, then to test and review the patch. None of that is exotic: it reads like the process a careful engineering shop would write down on purpose, which is why the result matters for anyone who maintains instruction files, skills or agent rules. Every figure here is reported by Olson, from his own benchmark, and the fine print keeps that in view.</p>
+<aside class="keybox"><h3 data-tr>Key points</h3><ul><li data-tr>On 42 real coding issues in Codex, the strongest model, Sol, solved 65.5 percent without the Superpowers plugin and 54.8 percent with it.</li><li data-tr>Median runtime rose with the plugin for all three models tested, and median estimated token cost rose for all three as well.</li><li data-tr>With Sol, median estimated cost per issue rose from $0.75 to $2.19, counting the main session and subagents.</li><li data-tr>The weakest model, Luna, was the only one that improved with the plugin, from 27.4 percent to 34.5 percent solved.</li></ul></aside>
+<h2 class="sec" data-tr>01 · The announcement</h2>
+<p data-tr>Olson picked his test set to discriminate. Thirty issues came from the hard split of Longtail-SWE, covering programming languages that show up less often in coding benchmarks, because many standard benchmarks already carry frontier scores near 100 percent. He added 12 Python, TypeScript and Go issues from SWE-bench-Live to check the comparison on common languages. Every issue ran in Codex with three models, Sol, Terra and Luna, each with and without Superpowers, and a patch counted as a solve only when it passed all the required checks. The benchmark repository is public, with results, methods and rerun instructions for a different skill set.</p>
+<figure class="body"><img src="ovia-inc-outgrown-instructions-body-1.webp" alt="Ovia Inc — A programmer at a vintage terminal, photographed over the shoulder from behind in black and white, the screen glowing with unreadable lines"><figcaption data-tr>The test ran on real issues with a hard pass mark: a patch solved an issue only when every required check passed. Image: Ovia Inc</figcaption></figure>
+<h2 class="sec" data-tr>02 · Why it matters: help that shrinks as the model grows</h2>
+<p data-tr>The pooled solve rates split cleanly by model strength. Sol, the strongest of the three, fell from 65.5 percent solved without the plugin to 54.8 percent with it, a drop of 10.7 percentage points. Terra, the middle model, slipped from 56.0 percent to 53.6 percent. Luna, the weakest, moved the other way, from 27.4 percent to 34.5 percent. Olson draws the line where the data puts it: the plugin may suit smaller, less performant models, and it is best left on the shelf when the budget allows a Sol level model or better. A workflow is not good or bad in the abstract. It is good or bad for the model that has to carry it, and that answer can flip at the next upgrade.</p>
+<blockquote class="pull" data-tr>A workflow is not good or bad in the abstract. It is good or bad for the model that has to carry it.</blockquote>
+<h2 class="sec" data-tr>03 · The operations angle: slower, and dearer, on every model</h2>
+<p data-tr>The solve rate is only one of three readings, and the other two point the same way. Median runtime rose with Superpowers for all three models: a process that spends time on specifications, plans, testing and review spends time. The cost reading is the one Olson calls the most troublesome finding. Median estimated token cost rose for all three models, including the main session and subagents, and with Sol it rose from $0.75 to $2.19 per issue, close to triple. A team paying by the token is therefore buying a longer, more expensive run in exchange for fewer solved issues at the frontier, and a better solve rate only at the small end. That is a procurement fact as much as a research result.</p>
+<figure class="wide"><img src="ovia-inc-outgrown-instructions-body-2.webp" alt="Ovia Inc — A vintage stopwatch with a completely blank dial photographed in close up at a slight angle against a black background"><figcaption data-tr>Time is a measured output of the workflow, not a side effect: median runtime rose for all three models under the plugin. Image: Ovia Inc</figcaption></figure>
+<h2 class="sec" data-tr>04 · The craft angle: state what good is, not how to get there</h2>
+<p data-tr>Olson is careful about the mechanism. His best guess is that parts of the workflow tell stronger models how to do things they can already decide for themselves, and he states plainly that he has not tested each step alone, so no single step can be blamed. His working distinction is the durable part. Instructions that lock in how an agent solves a problem leave little room for the agent to find a better route as models improve. Instructions that state what needs doing, and what good looks like, age better: the model supplies a stronger how at every generation. We work the same distinction in context engineering at Ovia, practised since December 2022: context carries the facts, the constraints and the standard of the finished work, and the route stays with the model. Olson also cites a vendor report of a coding agent system prompt cut by over 80 percent for newer models with no measurable loss: accumulated instruction text is a liability until a fresh test proves it still earns its tokens.</p>
+<h2 class="sec" data-tr>05 · Caveats and fine print</h2>
+<p data-tr>One author, one plugin, one host and 42 issues: the benchmark is a single experiment, not a general rule about process. Olson works as an Applied AI Engineer at OpenAI, the maker of the Codex host he tested in, so the figures are author-reported and vendor-adjacent, and no independent replication has been published. Costs are estimated token costs, not invoices. The test covers fixing one issue at a time, which is narrower than shipping a feature, where a written specification and plan may earn more. No per step ablation exists, so the result cannot say whether the specification, the plan, the testing rule or the review step did the damage, and the Terra and Luna differences are smaller than the Sol difference. Bleen, reporting on December 13, notes it has not run the benchmark. A follow-up the same day from a builder of a separate skill set makes the matching point from practice: checks on the result may serve frontier models better than long written rules, also untested against this benchmark.</p>
+<h2 class="sec" data-tr>06 · What to watch</h2>
+<p data-tr>Watch for the retests. The benchmark repository invites anyone to rerun the comparison against a different plugin or a home grown skill set, and the next data point that matters is a second team publishing with and without numbers after a model upgrade. Watch also whether plugin authors start shipping per model guidance, lighter process for frontier models and fuller scaffolding for small ones: the Luna result says the scaffolding is not worthless, only misassigned. The standing rule for every shop that maintains agent instructions is the one Olson closes with: when the model changes, test the instructions again, because the file that raised last year's score can be the file taxing this year's run.</p>
+    </div>
+    <div class="refs-sec">
+    <h2 data-tr>References</h2>
+    <ul class="refs">
+<li><span data-tr>Randal S. Olson — “The Superpowers plugin is probably making your AI coding agent worse”, December 12, 2026:</span> <a href="https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/">https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/</a></li>
+<li><span data-tr>Bleen — “Randal Olson says retest coding agent skills after model upgrades, as Superpowers slowed Codex”, December 13, 2026:</span> <a href="https://bleen.au/articles/randal-olson-says-retest-coding-agent-skills-after-model-upg-f6d70">https://bleen.au/articles/randal-olson-says-retest-coding-agent-skills-after-model-upg-f6d70</a></li>
+<li><span data-tr>Today for AI — “Benchmark Shows Superpowers Skills Hurt Stronger Coding Models”, December 13, 2026:</span> <a href="https://todayforai.com/en/items/art-4c244a7c-b10">https://todayforai.com/en/items/art-4c244a7c-b10</a></li>
+<li><span data-tr>Superpowers — plugin repository:</span> <a href="https://github.com/obra/superpowers">https://github.com/obra/superpowers</a></li>
+<li><span data-tr>Superpowers benchmark — results, methods and rerun instructions:</span> <a href="https://github.com/rhiever/superpowers-benchmark">https://github.com/rhiever/superpowers-benchmark</a></li>
+<li><span data-tr>Photographs: Ovia Inc — All photographs in this article were created in-house at Ovia Inc for this article and are credited to Ovia Inc.</span></li>
+<li><span data-tr>Ovia Inc — home:</span> <a href="https://oviainc.github.io/ai-services/">https://oviainc.github.io/ai-services/</a></li>
+
+    </ul>
+  </div>
+    <p class="tags">#ContextEngineering #AIAgents #AgentSecurity #toyoursatisfaction</p>
+  </main>
+</div>
+<footer>
+    <div class="frow">
+      <a href="../../" aria-label="Ovia Inc — home"><img class="flogo" src="../../assets/ovia-inc-logo-white.webp" alt="Ovia Inc — logo"></a>
+      <span><a href="../../">Ovia Inc</a> · <span data-tr>Source on GitHub:</span> <a href="https://github.com/Oviainc/ai-services">github.com/Oviainc/ai-services</a></span>
+      <span class="ftag">#toyoursatisfaction</span>
+    </div>
+  </footer>
+<script>
+(function () {
+  "use strict";
+  var originals = [];
+  function collect() {
+    originals = [];
+    document.querySelectorAll("[data-tr]").forEach(function (el) {
+      originals.push({ el: el, text: el.textContent });
+    });
+  }
+  function restore() {
+    originals.forEach(function (o) { o.el.textContent = o.text; });
+    document.documentElement.lang = "en";
+  }
+  function langName(code) {
+    try {
+      var n = new Intl.DisplayNames(["en"], { type: "language" }).of(code);
+      return n ? n.charAt(0).toUpperCase() + n.slice(1) : code;
+    } catch (e) { return code; }
+  }
+  function setLangChip(code) {
+    var sel = document.getElementById("langPick");
+    if (!sel) return;
+    var has = false;
+    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === code) has = true;
+    if (!has) {
+      var opt = document.createElement("option");
+      opt.value = code; opt.textContent = langName(code);
+      sel.appendChild(opt);
+    }
+    sel.value = code;
+  }
+  function normalizeLang(raw) {
+    if (!raw) return null;
+    var c = String(raw).trim().replace("_", "-");
+    if (!c) return null;
+    var low = c.toLowerCase();
+    if (low.indexOf("zh") === 0) return (low.indexOf("tw") > -1 || low.indexOf("hk") > -1) ? "zh-TW" : "zh-CN";
+    if (low.indexOf("pt") === 0) return low.indexOf("br") > -1 ? "pt-BR" : "pt";
+    return low.split("-")[0];
+  }
+  function detectTargetLang() {
+    var candidates = [];
+    try {
+      var q = new URLSearchParams(location.search).get("lang");
+      if (q) candidates.push(q);
+    } catch (e) {}
+    if (navigator.languages && navigator.languages.length) candidates = candidates.concat(navigator.languages);
+    if (navigator.language) candidates.push(navigator.language);
+    for (var i = 0; i < candidates.length; i++) {
+      var c = normalizeLang(candidates[i]);
+      if (c) return c;
+    }
+    return "en";
+  }
+  var translationCache = new Map();
+  var deviceTranslator = null;
+  function createDeviceTranslator(target) {
+    var spec = { sourceLanguage: "en", targetLanguage: target };
+    var attempt = null;
+    try {
+      if ("Translator" in self && typeof Translator.create === "function") {
+        attempt = (Translator.availability ? Translator.availability(spec) : Promise.resolve("available"))
+          .then(function (a) { return a === "unavailable" ? null : Translator.create(spec); });
+      } else if (self.translation && typeof self.translation.createTranslator === "function") {
+        attempt = self.translation.createTranslator(spec);
+      }
+    } catch (e) { attempt = null; }
+    if (!attempt) return Promise.resolve(null);
+    return attempt.then(function (t) { return t || null; }).catch(function () { return null; });
+  }
+  function webLangCode(target) {
+    if (target === "zh") return "zh-CN";
+    return target;
+  }
+  function translateViaWeb(text, target) {
+    var url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(text) +
+              "&langpair=" + encodeURIComponent("en|" + webLangCode(target));
+    return fetch(url).then(function (res) {
+      if (!res.ok) throw new Error("translation http " + res.status);
+      return res.json();
+    }).then(function (data) {
+      var out = data && data.responseData && data.responseData.translatedText;
+      if (!out || /MYMEMORY WARNING|QUERY LENGTH LIMIT|INVALID SOURCE|INVALID TARGET/i.test(out)) {
+        throw new Error("translation unavailable");
+      }
+      out = out.replace(/<\/?g[^>]*>/gi, "");
+      if (out.charAt(0) === "[" && out.charAt(out.length - 1) === "]" && text.charAt(0) !== "[") {
+        out = out.slice(1, -1);
+      }
+      var decoder = document.createElement("textarea");
+      decoder.innerHTML = out;
+      return decoder.value;
+    });
+  }
+  function translateChunk(text, target) {
+    if (!text || !text.trim()) return Promise.resolve(text);
+    var cacheKey = target + "\u0001" + text;
+    if (translationCache.has(cacheKey)) return Promise.resolve(translationCache.get(cacheKey));
+    var job = deviceTranslator
+      ? deviceTranslator.translate(text).catch(function () { deviceTranslator = null; return translateViaWeb(text, target); })
+      : translateViaWeb(text, target);
+    return job.then(function (out) {
+      translationCache.set(cacheKey, out);
+      return out;
+    });
+  }
+  function translateText(text, target) {
+    if (text.length <= 420) return translateChunk(text, target);
+    var chunks = [];
+    var rest = text;
+    while (rest.length > 420) {
+      var cut = rest.lastIndexOf(". ", 420);
+      if (cut < 120) cut = rest.lastIndexOf(" ", 420);
+      if (cut < 120) cut = 420;
+      chunks.push(rest.slice(0, cut + 1).trim());
+      rest = rest.slice(cut + 1).trim();
+    }
+    if (rest) chunks.push(rest);
+    return chunks.reduce(function (chain, chunk) {
+      return chain.then(function (acc) {
+        return translateChunk(chunk, target).then(function (t) { acc.push(t); return acc; });
+      });
+    }, Promise.resolve([])).then(function (parts) { return parts.join(" "); });
+  }
+  function translatePage(target) {
+    restore();
+    return createDeviceTranslator(target).then(function (t) {
+      deviceTranslator = t;
+      var index = 0;
+      var translatedAny = false;
+      function worker() {
+        if (index >= originals.length) return Promise.resolve();
+        var o = originals[index++];
+        var src = o.text;
+        if (!src.trim()) return worker();
+        return translateText(src, target).then(function (out) {
+          if (out && out !== src) { o.el.textContent = out; translatedAny = true; }
+        }).catch(function () {}).then(worker);
+      }
+      var workers = [];
+      for (var w = 0; w < 4; w++) workers.push(worker());
+      return Promise.all(workers).then(function () {
+        if (translatedAny) document.documentElement.lang = target;
+      });
+    });
+  }
+  collect();
+  var targetLang = detectTargetLang();
+  setLangChip(targetLang);
+  if (targetLang !== "en") translatePage(targetLang);
+  var langPick = document.getElementById("langPick");
+  if (langPick) {
+    langPick.addEventListener("change", function () {
+      var code = langPick.value;
+      deviceTranslator = null;
+      if (code === "en") { restore(); } else { translatePage(code); }
+    });
+  }
+})();
+</script>
+</body>
+</html>
